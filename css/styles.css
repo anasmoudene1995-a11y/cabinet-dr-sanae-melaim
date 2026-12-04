@@ -2671,11 +2671,11 @@ html[dir="rtl"] .footer-heading {
 }
 
 .footer-qr-img {
-  width: 136px;
+  width: 142px;
   height: auto;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 8px 22px rgba(40, 10, 26, 0.22);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .footer-essential-bottom {
