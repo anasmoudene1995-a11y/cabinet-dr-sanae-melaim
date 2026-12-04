@@ -41,7 +41,7 @@ window.CLINIC_CONFIG = {
     },
     {
       src: "assets/images/cabinet-bureau.jpg",
-      position: "55% center",
+      position: "50% center",
       captionFr: "Bureau de Consultation — Makatib Manarat Fès",
       captionEn: "Consultation Office — Makatib Manarat Fès",
       captionAr: "مكتب الاستشارة الطبية — مكاتب منارة فاس"
