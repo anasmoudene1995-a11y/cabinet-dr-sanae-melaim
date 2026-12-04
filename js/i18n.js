@@ -11,13 +11,19 @@ window.CLINIC_CONFIG = {
   /* Numéro fixe de la Clinique RYAD – Urgences (carte de visite) */
   phoneDisplay: "05 35 65 65 65",
   phoneHref: "tel:+212535656565",
-  /* Numéro fixe du cabinet principal (Makatib Manarat Fès) — remplacez par le numéro exact */
-  cabinetFixeDisplay: "05 35 00 00 00",
-  cabinetFixeHref: "tel:+212535000000",
-  /* Numéro personnel / GSM du médecin — remplacez par le numéro exact */
-  phonePersoDisplay: "06 00 00 00 00",
-  phonePersoHref: "tel:+212600000000",
-  whatsappNumber: "212535656565",
+  /* Numéro fixe du cabinet principal (Makatib Manarat Fès) — À RENSEIGNER.
+     Laissé vide : le bouton « Fixe Cabinet » du pied de page est masqué.
+     Format : cabinetFixeDisplay: "05 35 xx xx xx", cabinetFixeHref: "tel:+212535xxxxxx" */
+  cabinetFixeDisplay: "",
+  cabinetFixeHref: "",
+  /* Numéro personnel / GSM du médecin — À RENSEIGNER.
+     Laissé vide : le bouton « GSM » du pied de page est masqué.
+     Format : phonePersoDisplay: "06 xx xx xx xx", phonePersoHref: "tel:+2126xxxxxxxx" */
+  phonePersoDisplay: "",
+  phonePersoHref: "",
+  /* WhatsApp confirmé : 06 55 37 71 26 */
+  whatsappNumber: "212655377126",
+  whatsappDisplay: "06 55 37 71 26",
   instagramUrl: "https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl",
   instagramHandle: "@sanae.melaim",
   email: "contact@dr-sanae-melaim.ma",

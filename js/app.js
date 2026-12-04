@@ -161,19 +161,24 @@
                     <span class="contact-icon-btn__label" data-i18n="footer.btnWhatsapp">WhatsApp</span>
                   </button>
 
+                  <!-- « Fixe Cabinet » et « GSM » : affichés seulement si le numéro est renseigné dans CLINIC_CONFIG -->
+                  ${CONFIG.cabinetFixeHref ? `
                   <button type="button" class="contact-icon-btn" data-contact-key="fixe" aria-expanded="false">
                     <span class="contact-icon-btn__circle" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     </span>
                     <span class="contact-icon-btn__label" data-i18n="footer.btnCabinetFixe">Fixe Cabinet</span>
                   </button>
+                  ` : ""}
 
+                  ${CONFIG.phonePersoHref ? `
                   <button type="button" class="contact-icon-btn" data-contact-key="gsm" aria-expanded="false">
                     <span class="contact-icon-btn__circle" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.4" stroke-linecap="round"/></svg>
                     </span>
                     <span class="contact-icon-btn__label" data-i18n="footer.btnPerso">GSM</span>
                   </button>
+                  ` : ""}
 
                   <button type="button" class="contact-icon-btn contact-icon-btn--urgent" data-contact-key="urgence" aria-expanded="false">
                     <span class="contact-icon-btn__circle" aria-hidden="true">
@@ -1100,7 +1105,7 @@
     const map = {
       whatsapp: {
         label: f.labelWhatsapp,
-        display: CONFIG.phonePersoDisplay || CONFIG.phoneDisplay,
+        display: CONFIG.whatsappDisplay || CONFIG.phonePersoDisplay || CONFIG.phoneDisplay,
         href: buildWhatsAppUrl(
           state.lang === "ar"
             ? "السلام عليكم، أرغب في حجز موعد بعيادة الدكتورة سناء ملايم."
