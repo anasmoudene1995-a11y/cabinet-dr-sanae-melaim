@@ -2672,12 +2672,11 @@ html[dir="rtl"] .footer-heading {
 }
 
 .footer-qr-img {
-  width: 112px;
+  width: 136px;
   height: auto;
   border-radius: 10px;
   background: #ffffff;
-  padding: 5px;
-  box-shadow: 0 8px 22px rgba(40, 10, 26, 0.2);
+  box-shadow: 0 8px 22px rgba(40, 10, 26, 0.22);
 }
 
 .footer-essential-bottom {

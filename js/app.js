@@ -187,11 +187,11 @@
                 <div class="footer-contact-reveal" id="footer-contact-reveal" hidden></div>
               </div>
 
-              <!-- 3. Code QR Instagram seul (sans cadran ni texte à côté) -->
+              <!-- 3. Code QR Instagram seul (vectoriel haute netteté 100% scannable) -->
               <div class="footer-col footer-col--qr">
                 <h4 class="footer-heading" data-i18n="footer.qrTitle">Instagram</h4>
                 <a class="footer-qr-bare" data-config-href="instagramUrl" href="https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl" target="_blank" rel="noopener noreferrer" aria-label="Scanner ou ouvrir Instagram @sanae.melaim">
-                  <img src="assets/images/qr-instagram.png" alt="Code QR Instagram @sanae.melaim" class="footer-qr-img" width="361" height="361" />
+                  <img src="assets/images/qr-instagram.svg" alt="Code QR Instagram @sanae.melaim" class="footer-qr-img" width="136" height="156" />
                 </a>
               </div>
             </div>
@@ -589,6 +589,35 @@
       }
       deltaX = 0;
     };
+
+    // Hover-to-advance: moving the mouse cursor over a side photo smoothly brings it to center
+    let hoverTimer = null;
+    let lastHoverMoveAt = 0;
+
+    root.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse" || dragging) return;
+      const card = e.target.closest(".gallery-card");
+      if (!card) return;
+      const targetIdx = Number(card.getAttribute("data-gallery-goto"));
+      if (Number.isNaN(targetIdx) || targetIdx === galleryIndex) return;
+
+      const now = Date.now();
+      if (now - lastHoverMoveAt < 420) return;
+
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => {
+        if (!dragging && targetIdx !== galleryIndex) {
+          lastHoverMoveAt = Date.now();
+          goToGallerySlide(targetIdx);
+        }
+      }, 95);
+    });
+
+    root.addEventListener("pointerout", (e) => {
+      if (e.target.closest(".gallery-card")) {
+        clearTimeout(hoverTimer);
+      }
+    });
 
     window.addEventListener("pointerup", endDrag);
     window.addEventListener("pointercancel", endDrag);
