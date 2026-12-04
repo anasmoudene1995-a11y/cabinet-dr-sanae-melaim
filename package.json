@@ -1,0 +1,18 @@
+{
+  "name": "cabinet-dr-sanae-melaim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine statique multilingue (FR / EN / AR) du cabinet du Dr Sanae Melaim, Fès",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "preview": "npm run build && npx --yes serve dist"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
