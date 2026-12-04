@@ -57,13 +57,13 @@ function header(ctx) {
   const { dict, page, href } = ctx;
   const current = (id) => (page.id === id ? " is-current" : "");
   return `
-  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <a class="skip-link" href="#main-content">${esc(dict.nav.skipLink)}</a>
 
   <header class="site-header" id="site-header">
     <div class="container header__centered">
       <div class="header__top-row">
         <div class="header__side header__side--start">
-          <div class="lang-switcher lang-switcher--header" role="group" aria-label="Choisir la langue">
+          <div class="lang-switcher lang-switcher--header" role="group" aria-label="${esc(dict.nav.langSwitcher)}">
                   ${langLinks(ctx, "header")}
           </div>
         </div>
@@ -74,7 +74,7 @@ function header(ctx) {
 
         <div class="header__side header__side--end">
           <a href="${href("rendez-vous/")}" class="btn btn--primary btn--sm">${esc(dict.nav.bookCta)}</a>
-          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(dict.nav.menuOpen)}">
             <span class="menu-toggle__line"></span>
             <span class="menu-toggle__line"></span>
             <span class="menu-toggle__line"></span>
@@ -96,7 +96,7 @@ function header(ctx) {
         </nav>
         <div class="mobile-menu__footer">
           <a href="${href("rendez-vous/")}" class="btn btn--primary btn--full">${esc(dict.nav.bookCta)}</a>
-          <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="Langue">
+          <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="${esc(dict.nav.langSwitcher)}">
                   ${langLinks(ctx, "mobile")}
           </div>
         </div>

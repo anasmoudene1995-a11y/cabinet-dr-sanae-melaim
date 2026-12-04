@@ -80,7 +80,11 @@ window.I18N = {
       specialties: "Spécialités",
       articles: "Conseils & FAQ",
       practical: "Accès & Urgences",
-      bookCta: "Prendre rendez-vous"
+      bookCta: "Prendre rendez-vous",
+      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
+      skipLink: "Aller au contenu principal",
+      menuOpen: "Ouvrir le menu",
+      langSwitcher: "Choisir la langue"
     },
 
     pages: {
@@ -538,7 +542,11 @@ window.I18N = {
       specialties: "Specialties",
       articles: "Guides & FAQ",
       practical: "Access & Urgent Care",
-      bookCta: "Book Appointment"
+      bookCta: "Book Appointment",
+      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
+      skipLink: "Skip to main content",
+      menuOpen: "Open menu",
+      langSwitcher: "Choose language"
     },
 
     pages: {
@@ -996,7 +1004,11 @@ window.I18N = {
       specialties: "التخصصات",
       articles: "نصائح وأسئلة",
       practical: "الوصول والطوارئ",
-      bookCta: "حجز موعد"
+      bookCta: "حجز موعد",
+      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
+      skipLink: "الانتقال إلى المحتوى الرئيسي",
+      menuOpen: "فتح القائمة",
+      langSwitcher: "اختيار اللغة"
     },
 
     pages: {

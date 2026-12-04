@@ -48,7 +48,7 @@ dist/                      Sortie du build (ignorée par git)
 
 `window.CLINIC_CONFIG` : téléphone (`phoneDisplay`, `phoneHref`, `phoneE164`), `whatsappNumber` (**seule clé** à changer pour le numéro WhatsApp, numéro à confirmer), `whatsappBookingMessage` (libellés du message WhatsApp du formulaire, toujours en français car destiné au secrétariat), `address` structurée pour le JSON-LD (`postalCode` vide tant qu'il n'est pas vérifié), `geo` (vide tant que les coordonnées ne sont pas vérifiées : non publié dans le JSON-LD), URLs de carte, numéros d'urgence. `email` est **à confirmer** : volontairement affiché nulle part.
 
-`window.I18N.fr|en|ar` ont **exactement la même structure de clés** : toute clé ajoutée ou supprimée doit l'être dans les trois langues. Sections : `dir`, `metaTitle`/`metaDesc` (accueil), `topBar.urgencyLink`, `nav`, `pages` (titres `*Title` et meta descriptions `*Desc` par page), `contact` (lignes d'adresse affichées + message WhatsApp d'accueil), `hero`, `practice`, `specialties`, `booking`, `articles`, `faq`, `practical` (`hours` : lundi = index 0), `footer`.
+`window.I18N.fr|en|ar` ont **exactement la même structure de clés** : toute clé ajoutée ou supprimée doit l'être dans les trois langues. Sections : `dir`, `metaTitle`/`metaDesc` (accueil), `topBar.urgencyLink`, `nav` (dont les libellés d'accessibilité `skipLink`, `menuOpen`, `langSwitcher`), `pages` (titres `*Title` et meta descriptions `*Desc` par page), `contact` (lignes d'adresse affichées + message WhatsApp d'accueil), `hero`, `practice`, `specialties`, `booking`, `articles`, `faq`, `practical` (`hours` : lundi = index 0), `footer`.
 
 Ne jamais inventer d'information médicale ou de coordonnée : n'utiliser que ce qui figure dans ce fichier.
 
@@ -92,6 +92,5 @@ Sections commentées : tokens (`:root`), base, boutons, sélecteur de langue, he
 ## Points connus / à faire
 
 - E-mail, numéro WhatsApp, code postal et coordonnées GPS : à confirmer avant publication dans le JSON-LD. La carte OpenStreetMap (`mapEmbedSrc`) utilise déjà des coordonnées non vérifiées.
-- Les libellés d'accessibilité du header (lien d'évitement, « Ouvrir le menu », « Choisir la langue ») sont en français dans les 3 langues (comportement d'origine, non traduits dans `i18n.js`).
-- Après validation du formulaire, `form.hidden = true` n'a pas d'effet visible car `.booking-form` a `display: grid` (comportement d'origine conservé).
+- Libellés d'accessibilité encore en français dans les 3 langues : `aria-label` des navigations (« Navigation principale », « Navigation mobile »), du logo, des barres de filtres, du bouton de fermeture de la modale et titre de l'iframe de carte. Ceux du header (lien d'évitement, menu, sélecteur de langue) sont traduits via `nav.skipLink`, `nav.menuOpen`, `nav.langSwitcher`.
 - Étape suivante prévue : une page par article (aujourd'hui dans la modale).

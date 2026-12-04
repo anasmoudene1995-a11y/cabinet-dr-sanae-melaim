@@ -1332,6 +1332,11 @@ html[dir="rtl"] .team-card__role {
   gap: 18px;
 }
 
+/* Formulaire masqué après validation (remplacé par le message de succès) */
+.booking-form[hidden] {
+  display: none;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
