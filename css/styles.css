@@ -43,6 +43,12 @@
   --container-max: 1200px;
   --container-narrow: 860px;
   --transition: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --whatsapp-green: #25d366;
+  --fab-size: 58px;
+  --fab-offset: 20px;
+  --mobile-bar-height: 68px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ============================================================================
@@ -68,6 +74,8 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* viewport-fit=cover : garder le contenu hors des encoches en paysage */
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 
 html[dir="rtl"] body {
@@ -1914,6 +1922,91 @@ html[dir="rtl"] .emergency-badge {
   border-radius: 14px;
   margin-bottom: 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* ============================================================================
+   QUICK CONTACTS — WhatsApp flottant & barre d'actions mobile
+   ============================================================================ */
+.whatsapp-fab {
+  position: fixed;
+  z-index: 110; /* sous le header (120) et la modale (200) */
+  inset-inline-end: calc(var(--fab-offset) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--fab-offset) + var(--safe-bottom));
+  width: var(--fab-size);
+  height: var(--fab-size);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--whatsapp-green);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.32), var(--shadow-md);
+  transition: opacity 0.2s ease, visibility 0s linear 0s, transform var(--transition), box-shadow var(--transition);
+}
+html[dir="rtl"] .whatsapp-fab {
+  inset-inline-end: calc(var(--fab-offset) + env(safe-area-inset-left, 0px));
+}
+.whatsapp-fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.4), var(--shadow-md);
+}
+.whatsapp-fab__icon {
+  width: 31px;
+  height: 31px;
+}
+/* Masqué tant qu'il recouvrirait le pied de page ou les boutons du formulaire (js/app.js) */
+.whatsapp-fab.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .mobile-action-bar {
+    position: fixed;
+    z-index: 110;
+    inset-inline: 0;
+    bottom: 0;
+    height: calc(var(--mobile-bar-height) + var(--safe-bottom));
+    display: grid;
+    /* « Appeler » est court : plus de place pour « Prendre rendez-vous » */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 10px;
+    padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(10px + var(--safe-bottom)) calc(14px + env(safe-area-inset-left, 0px));
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: 0 -8px 24px rgba(51, 17, 37, 0.08);
+  }
+  .mobile-action-bar__btn {
+    min-width: 0;
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+  .mobile-action-bar__btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Le bouton WhatsApp reste au-dessus de la barre */
+  .whatsapp-fab {
+    --fab-size: 54px;
+    --fab-offset: 16px;
+    bottom: calc(var(--mobile-bar-height) + var(--fab-offset) + var(--safe-bottom));
+  }
+  /* Très petits écrans : on retire les icônes pour garder les libellés entiers */
+  @media (max-width: 380px) {
+    .mobile-action-bar__btn svg {
+      display: none;
+    }
+  }
+  /* Espace en bas de page : la barre ne cache jamais la fin du pied de page */
+  .site-footer--compact {
+    padding-bottom: calc(26px + var(--mobile-bar-height) + var(--safe-bottom));
+  }
 }
 
 /* ============================================================================

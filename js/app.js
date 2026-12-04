@@ -4,7 +4,8 @@
  * Le contenu est entièrement présent dans le HTML généré par scripts/build.mjs.
  * Ce script gère : menu mobile, filtres spécialités & FAQ, accordéon FAQ,
  * lecteur d'articles (modale), formulaire RDV + WhatsApp, jour courant des
- * horaires, ombre du header et animations d'apparition.
+ * horaires, bouton WhatsApp flottant, ombre du header et animations
+ * d'apparition.
  * ============================================================================
  */
 (function () {
@@ -234,6 +235,27 @@
   }
 
   /* --------------------------------------------------------------------------
+   * Bouton WhatsApp flottant : masqué uniquement tant qu'il recouvrirait
+   * le pied de page ou les boutons d'envoi du formulaire de rendez-vous.
+   * -------------------------------------------------------------------------- */
+  const FAB_AVOID = [".site-footer", ".form-actions", ".booking-success__actions"];
+
+  function updateWhatsappFab() {
+    const fab = document.getElementById("whatsapp-fab");
+    if (!fab) return;
+    const r = fab.getBoundingClientRect();
+    const margin = 8;
+    const overlaps = FAB_AVOID.some((selector) =>
+      Array.from(document.querySelectorAll(selector)).some((el) => {
+        const b = el.getBoundingClientRect();
+        if (!b.width || !b.height) return false; // élément masqué
+        return r.left - margin < b.right && r.right + margin > b.left && r.top - margin < b.bottom && r.bottom + margin > b.top;
+      })
+    );
+    fab.classList.toggle("is-hidden", overlaps);
+  }
+
+  /* --------------------------------------------------------------------------
    * Événements & finitions UX
    * -------------------------------------------------------------------------- */
   function bindEvents() {
@@ -293,10 +315,16 @@
       if (e.key === "Escape") closeArticleModal();
     });
 
-    // Ombre du header au défilement
+    // Ombre du header au défilement + bouton WhatsApp flottant
     const header = document.getElementById("site-header");
-    const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+    const onScroll = () => {
+      header?.classList.toggle("is-scrolled", window.scrollY > 24);
+      updateWhatsappFab();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    document.getElementById("booking-form")?.addEventListener("submit", () => requestAnimationFrame(updateWhatsappFab));
+    document.getElementById("booking-reset-btn")?.addEventListener("click", () => requestAnimationFrame(updateWhatsappFab));
     onScroll();
 
     // Animations d'apparition

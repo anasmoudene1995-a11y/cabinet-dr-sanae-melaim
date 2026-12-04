@@ -14,9 +14,10 @@ window.CLINIC_CONFIG = {
   phoneHref: "tel:+212535656565",
   phoneE164: "+212535656565",
 
-  // WhatsApp : numéro À CONFIRMER. C'est la seule clé à modifier pour changer
-  // le numéro utilisé par tous les liens WhatsApp du site (chiffres uniquement).
-  whatsappNumber: "212535656565",
+  // WhatsApp (confirmé : 06 55 37 71 26). Seule clé à modifier pour changer le
+  // numéro de tous les liens WhatsApp du site (format international, chiffres uniquement).
+  // Le numéro d'appel du cabinet reste phoneDisplay / phoneHref.
+  whatsappNumber: "212655377126",
 
   // Libellés du message WhatsApp généré par le formulaire de rendez-vous.
   // Le message est destiné au secrétariat : il reste en français quelle que soit la langue du site.
@@ -80,11 +81,7 @@ window.I18N = {
       specialties: "Spécialités",
       articles: "Conseils & FAQ",
       practical: "Accès & Urgences",
-      bookCta: "Prendre rendez-vous",
-      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
-      skipLink: "Aller au contenu principal",
-      menuOpen: "Ouvrir le menu",
-      langSwitcher: "Choisir la langue"
+      bookCta: "Prendre rendez-vous"
     },
 
     pages: {
@@ -104,7 +101,24 @@ window.I18N = {
     contact: {
       addressLine1: "Bureau 2, 1er étage, Makatib Manarat Fès",
       addressLine2: "Avenue Lalla Aïcha, Ville Nouvelle, Fès",
-      whatsappGreeting: "Bonjour, je souhaite prendre rendez-vous au cabinet du Dr Sanae Melaim (Makatib Manarat Fès, Ville Nouvelle)."
+      whatsappGreeting: "Bonjour, je souhaite prendre rendez-vous au cabinet du Dr Sanae Melaim (Makatib Manarat Fès, Ville Nouvelle).",
+      callCta: "Appeler"
+    },
+
+    // Libellés d'accessibilité (lecteurs d'écran, navigation clavier) — non affichés
+    a11y: {
+      skipLink: "Aller au contenu principal",
+      menuOpen: "Ouvrir le menu",
+      langSwitcher: "Choisir la langue",
+      mainNav: "Navigation principale",
+      mobileNav: "Navigation mobile",
+      logoLabel: "Dr Sanae Melaim — Gynécologie - Obstétrique",
+      specialtyFilters: "Filtrer par spécialité",
+      faqFilters: "Filtrer la FAQ",
+      modalClose: "Fermer",
+      mapTitle: "Carte d'accès — Makatib Manarat Fès, Avenue Lalla Aïcha",
+      whatsappButton: "Écrire au cabinet sur WhatsApp",
+      mobileActions: "Actions rapides"
     },
 
     hero: {
@@ -542,11 +556,7 @@ window.I18N = {
       specialties: "Specialties",
       articles: "Guides & FAQ",
       practical: "Access & Urgent Care",
-      bookCta: "Book Appointment",
-      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
-      skipLink: "Skip to main content",
-      menuOpen: "Open menu",
-      langSwitcher: "Choose language"
+      bookCta: "Book Appointment"
     },
 
     pages: {
@@ -566,7 +576,24 @@ window.I18N = {
     contact: {
       addressLine1: "Office 2, 1st Floor, Makatib Manarat Fès",
       addressLine2: "Avenue Lalla Aïcha, Ville Nouvelle, Fès",
-      whatsappGreeting: "Hello, I would like to schedule an appointment at Dr Sanae Melaim's practice (Makatib Manarat Fès, Ville Nouvelle)."
+      whatsappGreeting: "Hello, I would like to schedule an appointment at Dr Sanae Melaim's practice (Makatib Manarat Fès, Ville Nouvelle).",
+      callCta: "Call"
+    },
+
+    // Libellés d'accessibilité (lecteurs d'écran, navigation clavier) — non affichés
+    a11y: {
+      skipLink: "Skip to main content",
+      menuOpen: "Open menu",
+      langSwitcher: "Choose language",
+      mainNav: "Main navigation",
+      mobileNav: "Mobile navigation",
+      logoLabel: "Dr Sanae Melaim — Gynecology & Obstetrics",
+      specialtyFilters: "Filter by specialty",
+      faqFilters: "Filter the FAQ",
+      modalClose: "Close",
+      mapTitle: "Access map — Makatib Manarat Fès, Avenue Lalla Aïcha",
+      whatsappButton: "Message the practice on WhatsApp",
+      mobileActions: "Quick actions"
     },
 
     hero: {
@@ -1004,11 +1031,7 @@ window.I18N = {
       specialties: "التخصصات",
       articles: "نصائح وأسئلة",
       practical: "الوصول والطوارئ",
-      bookCta: "حجز موعد",
-      // Libellés d'accessibilité (lecteurs d'écran, navigation clavier)
-      skipLink: "الانتقال إلى المحتوى الرئيسي",
-      menuOpen: "فتح القائمة",
-      langSwitcher: "اختيار اللغة"
+      bookCta: "حجز موعد"
     },
 
     pages: {
@@ -1028,7 +1051,24 @@ window.I18N = {
     contact: {
       addressLine1: "مكتب 2، الطابق الأول، مكاتب منارة فاس",
       addressLine2: "شارع للا عائشة، المدينة الجديدة، فاس",
-      whatsappGreeting: "السلام عليكم، أرغب في حجز موعد بعيادة الدكتورة سناء ملايم (مكاتب منارة فاس، المدينة الجديدة)."
+      whatsappGreeting: "السلام عليكم، أرغب في حجز موعد بعيادة الدكتورة سناء ملايم (مكاتب منارة فاس، المدينة الجديدة).",
+      callCta: "اتصال"
+    },
+
+    // Libellés d'accessibilité (lecteurs d'écran, navigation clavier) — non affichés
+    a11y: {
+      skipLink: "الانتقال إلى المحتوى الرئيسي",
+      menuOpen: "فتح القائمة",
+      langSwitcher: "اختيار اللغة",
+      mainNav: "القائمة الرئيسية",
+      mobileNav: "قائمة التنقل على الهاتف",
+      logoLabel: "الدكتورة سناء ملايم — أمراض النساء والتوليد",
+      specialtyFilters: "تصفية حسب التخصص",
+      faqFilters: "تصفية الأسئلة الشائعة",
+      modalClose: "إغلاق",
+      mapTitle: "خريطة الوصول — مكاتب منارة فاس، شارع للا عائشة",
+      whatsappButton: "مراسلة العيادة عبر واتساب",
+      mobileActions: "إجراءات سريعة"
     },
 
     hero: {

@@ -2,7 +2,7 @@
  * Gabarit commun : <head> (SEO), en-tête, pied de page et document complet.
  * Le balisage reprend à l'identique l'ancien mountSharedLayout() de js/app.js.
  */
-import { esc } from "./helpers.mjs";
+import { esc, icons, whatsappUrl } from "./helpers.mjs";
 
 const LANG_LABELS = {
   header: { fr: "FR", en: "EN", ar: "ع" },
@@ -57,24 +57,24 @@ function header(ctx) {
   const { dict, page, href } = ctx;
   const current = (id) => (page.id === id ? " is-current" : "");
   return `
-  <a class="skip-link" href="#main-content">${esc(dict.nav.skipLink)}</a>
+  <a class="skip-link" href="#main-content">${esc(dict.a11y.skipLink)}</a>
 
   <header class="site-header" id="site-header">
     <div class="container header__centered">
       <div class="header__top-row">
         <div class="header__side header__side--start">
-          <div class="lang-switcher lang-switcher--header" role="group" aria-label="${esc(dict.nav.langSwitcher)}">
+          <div class="lang-switcher lang-switcher--header" role="group" aria-label="${esc(dict.a11y.langSwitcher)}">
                   ${langLinks(ctx, "header")}
           </div>
         </div>
 
-        <a href="${href("")}" class="brand brand--centered" aria-label="Accueil - Dr Sanae Melaim — Gynécologie - Obstétrique">
+        <a href="${href("")}" class="brand brand--centered" aria-label="${esc(`${dict.nav.home} - ${dict.a11y.logoLabel}`)}">
           ${brandLockup(ctx)}
         </a>
 
         <div class="header__side header__side--end">
           <a href="${href("rendez-vous/")}" class="btn btn--primary btn--sm">${esc(dict.nav.bookCta)}</a>
-          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(dict.nav.menuOpen)}">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(dict.a11y.menuOpen)}">
             <span class="menu-toggle__line"></span>
             <span class="menu-toggle__line"></span>
             <span class="menu-toggle__line"></span>
@@ -82,7 +82,7 @@ function header(ctx) {
         </div>
       </div>
 
-      <nav class="main-nav main-nav--centered" aria-label="Navigation principale">
+      <nav class="main-nav main-nav--centered" aria-label="${esc(dict.a11y.mainNav)}">
         ${NAV.map((n) => `<a href="${href(n.slug)}" class="nav-link${current(n.id)}">${esc(dict.nav[n.key])}</a>`).join("\n        ")}
         <a href="${href("rendez-vous/")}#infos" class="nav-link${current("rendez-vous")}">${esc(dict.nav.practical)}</a>
       </nav>
@@ -90,13 +90,13 @@ function header(ctx) {
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="container mobile-menu__inner">
-        <nav class="mobile-nav" aria-label="Navigation mobile">
+        <nav class="mobile-nav" aria-label="${esc(dict.a11y.mobileNav)}">
           ${NAV.map((n) => `<a href="${href(n.slug)}" class="mobile-nav__link">${esc(dict.nav[n.key])}</a>`).join("\n          ")}
           <a href="${href("rendez-vous/")}#urgences" class="mobile-nav__link">${esc(dict.topBar.urgencyLink)}</a>
         </nav>
         <div class="mobile-menu__footer">
           <a href="${href("rendez-vous/")}" class="btn btn--primary btn--full">${esc(dict.nav.bookCta)}</a>
-          <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="${esc(dict.nav.langSwitcher)}">
+          <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="${esc(dict.a11y.langSwitcher)}">
                   ${langLinks(ctx, "mobile")}
           </div>
         </div>
@@ -110,7 +110,7 @@ function footer(ctx) {
   return `
   <footer class="site-footer site-footer--compact">
     <div class="container footer-compact">
-      <a href="${href("")}" class="footer-brand__logo-wrap" aria-label="Dr Sanae Melaim — Gynécologie - Obstétrique">
+      <a href="${href("")}" class="footer-brand__logo-wrap" aria-label="${esc(dict.a11y.logoLabel)}">
         ${brandLockup(ctx, "brand-lockup--footer")}
       </a>
 
@@ -129,6 +129,30 @@ function footer(ctx) {
   </footer>`;
 }
 
+/**
+ * Contacts rapides, présents sur toutes les pages :
+ * - bouton WhatsApp rond (mobile et ordinateur), message d'accueil de la langue de la page ;
+ * - barre fixe « Appeler / Prendre rendez-vous » (mobile uniquement, via CSS).
+ */
+function quickContacts(ctx) {
+  const { dict, config, href } = ctx;
+  return `
+  <a class="whatsapp-fab" id="whatsapp-fab" href="${esc(whatsappUrl(config.whatsappNumber, dict.contact.whatsappGreeting))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(dict.a11y.whatsappButton)}">
+    ${icons.whatsapp}
+  </a>
+
+  <div class="mobile-action-bar" role="group" aria-label="${esc(dict.a11y.mobileActions)}">
+    <a class="btn btn--outline mobile-action-bar__btn" href="${esc(config.phoneHref)}">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${icons.phonePath}</svg>
+      <span>${esc(dict.contact.callCta)}</span>
+    </a>
+    <a class="btn btn--primary mobile-action-bar__btn" href="${href("rendez-vous/")}">
+      ${icons.calendar}
+      <span>${esc(dict.nav.bookCta)}</span>
+    </a>
+  </div>`;
+}
+
 function head(ctx) {
   const { seo } = ctx;
   const alternates = ctx.langs
@@ -144,7 +168,7 @@ function head(ctx) {
 
   return `<head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${esc(seo.title)}</title>
   <meta name="description" content="${esc(seo.description)}" />
   <link rel="canonical" href="${seo.url}" />
@@ -191,6 +215,7 @@ ${main}
 ${afterMain}
   <div id="site-chrome-footer">${footer(ctx)}
   </div>
+${quickContacts(ctx)}
 ${dataScript}
   <script src="/js/app.js"></script>
 </body>

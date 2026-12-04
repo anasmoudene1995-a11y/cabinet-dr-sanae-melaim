@@ -46,9 +46,9 @@ dist/                      Sortie du build (ignorée par git)
 
 **Toute modification de texte, de coordonnées ou d'horaires se fait ici**, puis `npm run build`.
 
-`window.CLINIC_CONFIG` : téléphone (`phoneDisplay`, `phoneHref`, `phoneE164`), `whatsappNumber` (**seule clé** à changer pour le numéro WhatsApp, numéro à confirmer), `whatsappBookingMessage` (libellés du message WhatsApp du formulaire, toujours en français car destiné au secrétariat), `address` structurée pour le JSON-LD (`postalCode` vide tant qu'il n'est pas vérifié), `geo` (vide tant que les coordonnées ne sont pas vérifiées : non publié dans le JSON-LD), URLs de carte, numéros d'urgence. `email` est **à confirmer** : volontairement affiché nulle part.
+`window.CLINIC_CONFIG` : téléphone (`phoneDisplay`, `phoneHref`, `phoneE164`), `whatsappNumber` (**seule clé** du numéro WhatsApp, confirmé : 06 55 37 71 26 → `212655377126` ; distinct du numéro d'appel du cabinet `phoneDisplay` 05 35 65 65 65), `whatsappBookingMessage` (libellés du message WhatsApp du formulaire, toujours en français car destiné au secrétariat), `address` structurée pour le JSON-LD (`postalCode` vide tant qu'il n'est pas vérifié), `geo` (vide tant que les coordonnées ne sont pas vérifiées : non publié dans le JSON-LD), URLs de carte, numéros d'urgence. `email` est **à confirmer** : volontairement affiché nulle part.
 
-`window.I18N.fr|en|ar` ont **exactement la même structure de clés** : toute clé ajoutée ou supprimée doit l'être dans les trois langues. Sections : `dir`, `metaTitle`/`metaDesc` (accueil), `topBar.urgencyLink`, `nav` (dont les libellés d'accessibilité `skipLink`, `menuOpen`, `langSwitcher`), `pages` (titres `*Title` et meta descriptions `*Desc` par page), `contact` (lignes d'adresse affichées + message WhatsApp d'accueil), `hero`, `practice`, `specialties`, `booking`, `articles`, `faq`, `practical` (`hours` : lundi = index 0), `footer`.
+`window.I18N.fr|en|ar` ont **exactement la même structure de clés** : toute clé ajoutée ou supprimée doit l'être dans les trois langues. Sections : `dir`, `metaTitle`/`metaDesc` (accueil), `topBar.urgencyLink`, `nav`, `pages` (titres `*Title` et meta descriptions `*Desc` par page), `contact` (lignes d'adresse affichées, message WhatsApp d'accueil, libellé `callCta` de la barre mobile), `a11y` (tous les libellés non affichés : lien d'évitement, menu, sélecteur de langue, navigations, logo, filtres, fermeture de la modale, titre de la carte, bouton WhatsApp, barre mobile), `hero`, `practice`, `specialties`, `booking`, `articles`, `faq`, `practical` (`hours` : lundi = index 0), `footer`.
 
 Ne jamais inventer d'information médicale ou de coordonnée : n'utiliser que ce qui figure dans ce fichier.
 
@@ -70,6 +70,7 @@ Le contenu est déjà dans le HTML ; le script ne fait qu'ajouter du comportemen
 - modale d'article : copie le contenu de `#article-source-<id>` (texte intégral présent mais masqué dans la page, donc indexable) ; Échap, clic sur le fond, retour du focus ;
 - jour courant surligné dans `#hours-list` ;
 - formulaire de rendez-vous : `?motif=` pré-sélectionne un motif, validation, message de succès, liens WhatsApp. Les textes nécessaires sont fournis par la page dans `<script type="application/json" id="page-data">` ;
+- bouton WhatsApp flottant (`#whatsapp-fab`) : classe `is-hidden` tant qu'il recouvrirait le pied de page ou les boutons du formulaire (`FAB_AVOID`) ;
 - menu mobile, ombre du header (`is-scrolled`), animations `.reveal` → `.is-revealed`, année du footer.
 
 Aucun backend : le formulaire ne transmet rien, il prépare un message WhatsApp.
@@ -81,6 +82,7 @@ Sections commentées : tokens (`:root`), base, boutons, sélecteur de langue, he
 - Nommage BEM (`block__element--modifier`), états `is-*`.
 - RTL via `html[dir="rtl"]` et propriétés logiques. Les numéros de téléphone utilisent la classe `.ltr-number` pour rester lisibles de gauche à droite en arabe.
 - Les en-têtes `#site-chrome-header` / `#site-chrome-footer` sont conservés autour du header et du footer (le header est `position: sticky`).
+- Contacts rapides (`quickContacts()` dans `layout.mjs`, section « QUICK CONTACTS » du CSS) : bouton WhatsApp rond `#25D366` sur toutes les pages (en bas à droite, à gauche en arabe via `inset-inline-end`) et, sous 720 px, barre fixe « Appeler / Prendre rendez-vous » ; le bouton rond reste au-dessus de la barre et le footer reçoit un espace bas équivalent. Zone sûre iPhone : `viewport-fit=cover` + `env(safe-area-inset-*)` (`--safe-bottom`). z-index 110 : sous le header (120) et la modale (200).
 
 ## Ajouter une page
 
@@ -91,6 +93,5 @@ Sections commentées : tokens (`:root`), base, boutons, sélecteur de langue, he
 
 ## Points connus / à faire
 
-- E-mail, numéro WhatsApp, code postal et coordonnées GPS : à confirmer avant publication dans le JSON-LD. La carte OpenStreetMap (`mapEmbedSrc`) utilise déjà des coordonnées non vérifiées.
-- Libellés d'accessibilité encore en français dans les 3 langues : `aria-label` des navigations (« Navigation principale », « Navigation mobile »), du logo, des barres de filtres, du bouton de fermeture de la modale et titre de l'iframe de carte. Ceux du header (lien d'évitement, menu, sélecteur de langue) sont traduits via `nav.skipLink`, `nav.menuOpen`, `nav.langSwitcher`.
+- E-mail, code postal et coordonnées GPS : à confirmer avant publication dans le JSON-LD. La carte OpenStreetMap (`mapEmbedSrc`) utilise déjà des coordonnées non vérifiées.
 - Étape suivante prévue : une page par article (aujourd'hui dans la modale).

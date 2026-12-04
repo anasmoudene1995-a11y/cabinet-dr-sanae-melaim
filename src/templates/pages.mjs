@@ -207,7 +207,7 @@ function specialites(ctx) {
 
     <section class="section">
       <div class="container">
-        <div class="filter-bar reveal" id="specialty-filters" role="tablist" aria-label="Filtrer par spécialité">${filters}
+        <div class="filter-bar reveal" id="specialty-filters" role="tablist" aria-label="${esc(dict.a11y.specialtyFilters)}">${filters}
         </div>
 
         <div class="specialties-grid" id="specialties-grid">${cards}
@@ -323,7 +323,7 @@ function conseils(ctx) {
           <p class="section__subtitle">${esc(f.subtitle)}</p>
         </div>
 
-        <div class="filter-bar reveal" id="faq-filters" role="tablist" aria-label="Filtrer la FAQ">${faqFilters}
+        <div class="filter-bar reveal" id="faq-filters" role="tablist" aria-label="${esc(dict.a11y.faqFilters)}">${faqFilters}
         </div>
 
         <div class="faq-list reveal" id="faq-list">${faqItems}
@@ -336,7 +336,7 @@ function conseils(ctx) {
     <div class="modal-dialog">
       <div class="modal-header">
         <span class="article-tag" id="modal-tag"></span>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">
+        <button type="button" class="modal-close" id="modal-close" aria-label="${esc(dict.a11y.modalClose)}">
           ${icons.close}
         </button>
       </div>
@@ -553,7 +553,7 @@ function rendezVous(ctx) {
             <div class="map-frame">
               <iframe
                 id="clinic-map"
-                title="Carte d'accès — Makatib Manarat Fès, Avenue Lalla Aïcha"
+                title="${esc(dict.a11y.mapTitle)}"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 src="${esc(config.mapEmbedSrc)}"
