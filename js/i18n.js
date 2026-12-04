@@ -34,14 +34,14 @@ window.CLINIC_CONFIG = {
   gallery: [
     {
       src: "assets/images/cabinet-accueil.jpg",
-      position: "52% center",
+      position: "57% center",
       captionFr: "Accueil & Réception — Cabinet Dr Sanae Melaim",
       captionEn: "Reception & Welcome — Dr Sanae Melaim Practice",
       captionAr: "الاستقبال — عيادة الدكتورة سناء ملايم"
     },
     {
       src: "assets/images/cabinet-bureau.jpg",
-      position: "50% center",
+      position: "55% center",
       captionFr: "Bureau de Consultation — Makatib Manarat Fès",
       captionEn: "Consultation Office — Makatib Manarat Fès",
       captionAr: "مكتب الاستشارة الطبية — مكاتب منارة فاس"
