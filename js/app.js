@@ -590,33 +590,21 @@
       deltaX = 0;
     };
 
-    // Hover-to-advance: moving the mouse cursor over a side photo smoothly brings it to center
-    let hoverTimer = null;
+    // Hover-to-advance: moving the mouse cursor over any side photo immediately glides it to center
     let lastHoverMoveAt = 0;
 
-    root.addEventListener("pointerover", (e) => {
-      if (e.pointerType !== "mouse" || dragging) return;
+    root.addEventListener("mouseover", (e) => {
+      if (dragging) return;
       const card = e.target.closest(".gallery-card");
       if (!card) return;
       const targetIdx = Number(card.getAttribute("data-gallery-goto"));
       if (Number.isNaN(targetIdx) || targetIdx === galleryIndex) return;
 
       const now = Date.now();
-      if (now - lastHoverMoveAt < 420) return;
+      if (now - lastHoverMoveAt < 380) return;
 
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => {
-        if (!dragging && targetIdx !== galleryIndex) {
-          lastHoverMoveAt = Date.now();
-          goToGallerySlide(targetIdx);
-        }
-      }, 95);
-    });
-
-    root.addEventListener("pointerout", (e) => {
-      if (e.target.closest(".gallery-card")) {
-        clearTimeout(hoverTimer);
-      }
+      lastHoverMoveAt = now;
+      goToGallerySlide(targetIdx);
     });
 
     window.addEventListener("pointerup", endDrag);
