@@ -89,13 +89,7 @@
         <header class="site-header" id="site-header">
           <div class="container header__centered">
             <div class="header__top-row">
-              <div class="header__side header__side--start">
-                <div class="lang-switcher lang-switcher--header" role="group" aria-label="Choisir la langue">
-                  <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-                  <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-                  <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
-                </div>
-              </div>
+              <div class="header__side header__side--start" aria-hidden="true"></div>
 
               <a href="index.html" class="brand brand--centered" aria-label="Accueil - Dr Sanae Melaim — Gynécologie - Obstétrique">
                 ${renderBrandLockup()}
@@ -131,11 +125,6 @@
               </nav>
               <div class="mobile-menu__footer">
                 <a href="rendez-vous.html" class="btn btn--primary btn--full" data-i18n="nav.bookCta">Prendre rendez-vous</a>
-                <div class="lang-switcher lang-switcher--mobile" role="group" aria-label="Langue">
-                  <button type="button" class="lang-btn" data-lang="fr">Français</button>
-                  <button type="button" class="lang-btn" data-lang="en">English</button>
-                  <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-                </div>
               </div>
             </div>
           </div>
@@ -146,22 +135,76 @@
     const footerMount = document.getElementById("site-chrome-footer");
     if (footerMount) {
       footerMount.innerHTML = `
-        <footer class="site-footer site-footer--compact">
-          <div class="container footer-compact">
-            <a href="index.html" class="footer-brand__logo-wrap" aria-label="Dr Sanae Melaim — Gynécologie - Obstétrique">
-              ${renderBrandLockup("brand-lockup--footer")}
-            </a>
+        <footer class="site-footer site-footer--essential">
+          <div class="container">
+            <div class="footer-essential-grid">
+              <!-- 1. Adresse -->
+              <div class="footer-col">
+                <h4 class="footer-heading" data-i18n="footer.addressTitle">Adresse</h4>
+                <p class="footer-address">
+                  <strong data-config-text="addressLine1">Bureau 2, 1er étage, Makatib Manarat Fès</strong><br />
+                  <span data-config-text="addressLine2">Avenue Lalla Aïcha, Ville Nouvelle, Fès</span>
+                </p>
+                <a class="footer-map-link" data-config-href="googleMapsUrl" href="https://www.google.com/maps/search/?api=1&amp;query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="practical.directionsBtn">Itinéraire Google Maps</span> ↗
+                </a>
+              </div>
 
-            <div class="footer-compact__info">
-              <p class="footer-compact__line">
-                <strong data-config-text="addressLine1">Bureau 2, 1er étage, Makatib Manarat Fès</strong> ·
-                <span data-config-text="addressLine2">Avenue Lalla Aïcha, Ville Nouvelle, Fès</span> ·
-                <a data-config-href="phoneHref" href="tel:+212535656565" data-config-text="phoneDisplay">05 35 65 65 65</a> ·
-                <a href="rendez-vous.html#urgences" data-i18n="topBar.urgencyLink">Urgences</a>
-              </p>
-              <p class="footer-compact__copy">
-                © <span id="current-year">2026</span> <span data-i18n="nav.brandName">Dr Sanae Melaim</span> — <span data-i18n="footer.rights">Tous droits réservés.</span>
-              </p>
+              <!-- 2. Contact interactif par icônes (WhatsApp, Fixe, GSM, Urgences) -->
+              <div class="footer-col">
+                <h4 class="footer-heading" data-i18n="footer.contactTitle">Contact &amp; Urgences</h4>
+                <div class="footer-contact-icons" role="group" aria-label="Moyens de contact">
+                  <button type="button" class="contact-icon-btn contact-icon-btn--wa" data-contact-key="whatsapp" aria-expanded="false">
+                    <span class="contact-icon-btn__circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.44 1.33-2 1.42-.51.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.44 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+                    </span>
+                    <span class="contact-icon-btn__label" data-i18n="footer.btnWhatsapp">WhatsApp</span>
+                  </button>
+
+                  <button type="button" class="contact-icon-btn" data-contact-key="fixe" aria-expanded="false">
+                    <span class="contact-icon-btn__circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <span class="contact-icon-btn__label" data-i18n="footer.btnCabinetFixe">Fixe Cabinet</span>
+                  </button>
+
+                  <button type="button" class="contact-icon-btn" data-contact-key="gsm" aria-expanded="false">
+                    <span class="contact-icon-btn__circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.4" stroke-linecap="round"/></svg>
+                    </span>
+                    <span class="contact-icon-btn__label" data-i18n="footer.btnPerso">GSM</span>
+                  </button>
+
+                  <button type="button" class="contact-icon-btn contact-icon-btn--urgent" data-contact-key="urgence" aria-expanded="false">
+                    <span class="contact-icon-btn__circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+                    </span>
+                    <span class="contact-icon-btn__label" data-i18n="footer.btnClinicUrgence">Urgences Clinique</span>
+                  </button>
+                </div>
+
+                <!-- Panneau qui révèle le numéro au clic -->
+                <div class="footer-contact-reveal" id="footer-contact-reveal" hidden></div>
+              </div>
+
+              <!-- 3. Code QR Instagram seul (sans cadran ni texte à côté) -->
+              <div class="footer-col footer-col--qr">
+                <h4 class="footer-heading" data-i18n="footer.qrTitle">Instagram</h4>
+                <a class="footer-qr-bare" data-config-href="instagramUrl" href="https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl" target="_blank" rel="noopener noreferrer" aria-label="Scanner ou ouvrir Instagram @sanae.melaim">
+                  <img src="assets/images/qr-instagram.png" alt="Code QR Instagram @sanae.melaim" class="footer-qr-img" width="361" height="361" />
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-essential-bottom">
+              <p>© <span id="current-year">2026</span> <span data-i18n="nav.brandName">Dr Sanae Melaim</span> — <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+              <span class="lang-switcher lang-switcher--discreet" role="group" aria-label="Langue">
+                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+              </span>
             </div>
           </div>
         </footer>
@@ -292,6 +335,8 @@
     });
 
     // Dynamic page sections (each renders only if its mount exists on the current page)
+    renderHomeGallery();
+    renderDoctorCvCard(dict);
     renderHomeSpecialtiesPreview(dict);
     renderPractice(dict);
     renderSpecialtyFilters(dict);
@@ -301,6 +346,315 @@
     renderFaqFilters(dict);
     renderFaqList(dict);
     renderPracticalInfo(dict);
+  }
+
+  /* --------------------------------------------------------------------------
+   * Home Page: 3D Coverflow / Stacked Portrait Cards Gallery (index.html)
+   * Circular 3D perspective stack with smooth glide, click-to-focus & swipe
+   * -------------------------------------------------------------------------- */
+  let galleryIndex = 1;
+  let galleryTimer = null;
+  let galleryEventsBound = false;
+
+  function getGalleryCaption(slide) {
+    if (state.lang === "ar") return slide.captionAr || slide.captionFr;
+    if (state.lang === "en") return slide.captionEn || slide.captionFr;
+    return slide.captionFr;
+  }
+
+  function formatSlideNumber(num, total) {
+    return `${String(num + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  }
+
+  function getCircularOffset(idx, activeIdx, total) {
+    let diff = idx - activeIdx;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  function updateGalleryTransform(dragOffsetPx = 0) {
+    const root = document.getElementById("cabinet-gallery");
+    if (!root) return;
+    const stage = root.querySelector(".coverflow-stage");
+    const cards = Array.from(root.querySelectorAll(".gallery-card"));
+    if (!stage || cards.length === 0) return;
+
+    const total = cards.length;
+    const isRtl = document.documentElement.dir === "rtl";
+    const dir = isRtl ? -1 : 1;
+    const isMobile = window.innerWidth <= 720;
+    const isTablet = window.innerWidth <= 900 && !isMobile;
+
+    const step1X = isMobile ? 112 : isTablet ? 165 : 218;
+    const step2X = isMobile ? 185 : isTablet ? 285 : 378;
+    const dragShift = Math.max(-120, Math.min(120, dragOffsetPx * 0.45));
+
+    cards.forEach((card, idx) => {
+      const rawOffset = getCircularOffset(idx, galleryIndex, total);
+      const offset = rawOffset * dir;
+      const abs = Math.abs(rawOffset);
+
+      let tx = 0;
+      let ty = 0;
+      let tz = 0;
+      let ry = 0;
+      let scale = 1;
+      let opacity = 1;
+      let zIndex = 10;
+      let brightness = 1;
+      let pointer = "auto";
+
+      if (abs === 0) {
+        tx = dragShift;
+        ry = -dragShift * 0.08;
+        scale = 1;
+        zIndex = 12;
+        opacity = 1;
+        brightness = 1;
+      } else if (abs === 1) {
+        const sign = offset > 0 ? 1 : -1;
+        tx = sign * step1X + dragShift * 0.7;
+        ty = 10;
+        tz = -110;
+        ry = -sign * 28;
+        scale = 0.87;
+        zIndex = 8;
+        opacity = isMobile ? 0.65 : 0.86;
+        brightness = 0.88;
+      } else if (abs === 2) {
+        const sign = offset > 0 ? 1 : -1;
+        tx = sign * step2X + dragShift * 0.45;
+        ty = 20;
+        tz = -220;
+        ry = -sign * 42;
+        scale = 0.73;
+        zIndex = 4;
+        opacity = isMobile ? 0 : 0.52;
+        brightness = 0.76;
+        pointer = isMobile ? "none" : "auto";
+      } else {
+        const sign = offset >= 0 ? 1 : -1;
+        tx = sign * (step2X + 90);
+        ty = 26;
+        tz = -320;
+        ry = -sign * 50;
+        scale = 0.6;
+        zIndex = 1;
+        opacity = 0;
+        brightness = 0.7;
+        pointer = "none";
+      }
+
+      card.classList.toggle("is-active", abs === 0);
+      card.style.zIndex = String(zIndex);
+      card.style.opacity = String(opacity);
+      card.style.pointerEvents = pointer;
+      card.style.filter = `brightness(${brightness}) saturate(${abs === 0 ? 1 : 0.88})`;
+      card.style.transform = `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), ${tz}px) rotateY(${ry}deg) scale(${scale})`;
+    });
+  }
+
+  function renderHomeGallery() {
+    const root = document.getElementById("cabinet-gallery");
+    if (!root || !Array.isArray(CONFIG.gallery) || CONFIG.gallery.length === 0) return;
+
+    const slides = CONFIG.gallery;
+    galleryIndex = ((galleryIndex % slides.length) + slides.length) % slides.length;
+    const prevSymbol = document.documentElement.dir === "rtl" ? "›" : "‹";
+    const nextSymbol = document.documentElement.dir === "rtl" ? "‹" : "›";
+
+    root.innerHTML = `
+      <div class="coverflow-stage">
+        ${slides
+          .map(
+            (slide, idx) => `
+          <figure class="gallery-card ${idx === galleryIndex ? "is-active" : ""}" data-gallery-goto="${idx}">
+            <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(getGalleryCaption(slide))}" class="gallery-card__img" style="object-position:${escapeHtml(slide.position || "center")}" draggable="false" />
+          </figure>`
+          )
+          .join("")}
+      </div>
+      ${
+        slides.length > 1
+          ? `
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav" data-gallery-dir="-1" aria-label="Photo précédente">${prevSymbol}</button>
+          <div class="gallery-dots" role="tablist" aria-label="Photos du cabinet">
+            ${slides
+              .map(
+                (_, idx) => `
+              <button type="button" class="gallery-dot ${idx === galleryIndex ? "is-active" : ""}" data-gallery-goto="${idx}" aria-label="Photo ${idx + 1}" aria-selected="${idx === galleryIndex}">
+                <span class="gallery-dot__fill"></span>
+              </button>`
+              )
+              .join("")}
+          </div>
+          <button type="button" class="gallery-nav" data-gallery-dir="1" aria-label="Photo suivante">${nextSymbol}</button>
+        </div>`
+          : ""
+      }
+    `;
+
+    requestAnimationFrame(() => updateGalleryTransform(0));
+  }
+
+  function goToGallerySlide(nextIdx) {
+    const slides = CONFIG.gallery || [];
+    if (slides.length <= 1) return;
+    galleryIndex = ((nextIdx % slides.length) + slides.length) % slides.length;
+    const root = document.getElementById("cabinet-gallery");
+    if (!root) return;
+
+    root.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+      const active = i === galleryIndex;
+      dot.classList.remove("is-active");
+      if (active) {
+        void dot.offsetWidth;
+        dot.classList.add("is-active");
+      }
+      dot.setAttribute("aria-selected", String(active));
+    });
+
+    updateGalleryTransform(0);
+    resetGalleryAutoplay();
+  }
+
+  function stopGalleryAutoplay() {
+    if (galleryTimer) {
+      clearInterval(galleryTimer);
+      galleryTimer = null;
+    }
+  }
+
+  function resetGalleryAutoplay() {
+    const root = document.getElementById("cabinet-gallery");
+    if (!root || !CONFIG.gallery || CONFIG.gallery.length <= 1) return;
+    stopGalleryAutoplay();
+    if (!root.classList.contains("is-paused")) {
+      galleryTimer = setInterval(() => goToGallerySlide(galleryIndex + 1), 5400);
+    }
+  }
+
+  function startGalleryAutoplay() {
+    const root = document.getElementById("cabinet-gallery");
+    if (!root || !CONFIG.gallery || CONFIG.gallery.length <= 1 || galleryEventsBound) return;
+    galleryEventsBound = true;
+
+    root.addEventListener("mouseenter", () => {
+      root.classList.add("is-paused");
+      stopGalleryAutoplay();
+    });
+    root.addEventListener("mouseleave", () => {
+      root.classList.remove("is-paused");
+      resetGalleryAutoplay();
+    });
+
+    // Smooth touch & pointer 3D swipe
+    let startX = 0;
+    let deltaX = 0;
+    let dragging = false;
+
+    const getStage = () => root.querySelector(".coverflow-stage");
+
+    root.addEventListener("pointerdown", (e) => {
+      const stage = getStage();
+      if (!stage || !stage.contains(e.target)) return;
+      dragging = true;
+      startX = e.clientX;
+      deltaX = 0;
+      stage.classList.add("is-dragging");
+      root.classList.add("is-paused");
+      stopGalleryAutoplay();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      deltaX = e.clientX - startX;
+      updateGalleryTransform(deltaX);
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      const stage = getStage();
+      stage?.classList.remove("is-dragging");
+      root.classList.remove("is-paused");
+      const dirFactor = document.documentElement.dir === "rtl" ? -1 : 1;
+      if (Math.abs(deltaX) > 45) {
+        goToGallerySlide(galleryIndex + (deltaX * dirFactor < 0 ? 1 : -1));
+      } else {
+        updateGalleryTransform(0);
+        resetGalleryAutoplay();
+      }
+      deltaX = 0;
+    };
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("resize", () => updateGalleryTransform(0), { passive: true });
+
+    resetGalleryAutoplay();
+  }
+
+  /* --------------------------------------------------------------------------
+   * Home Page: Doctor Mini-CV Profile Card (index.html)
+   * -------------------------------------------------------------------------- */
+  function renderDoctorCvCard(dict) {
+    const mount = document.getElementById("doctor-cv-mount");
+    if (!mount || !dict.homeSections) return;
+
+    const hs = dict.homeSections;
+    const arrow = dict.dir === "rtl" ? "←" : "→";
+
+    mount.innerHTML = `
+      <article class="doctor-cv-card">
+        <div class="doctor-cv__profile">
+          <div class="doctor-cv__avatar-ring">
+            <img
+              src="assets/images/dr-sanae-melaim.png"
+              alt="${escapeHtml(hs.cvName)}"
+              class="doctor-cv__avatar"
+              width="175"
+              height="175"
+            />
+          </div>
+          <h2 class="doctor-cv__name">${escapeHtml(hs.cvName)}</h2>
+          <p class="doctor-cv__role">${escapeHtml(hs.cvRole)}</p>
+          <a class="doctor-cv__ig" href="${escapeHtml(CONFIG.instagramUrl)}" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>${escapeHtml(CONFIG.instagramHandle)}</span>
+          </a>
+        </div>
+
+        <div class="doctor-cv__details">
+          <h2 class="doctor-cv__section-title">${escapeHtml(hs.cvEyebrow)}</h2>
+
+          <div class="doctor-cv__columns">
+            <div class="doctor-cv__group">
+              <h3 class="doctor-cv__heading">${escapeHtml(hs.cvExpTitle)}</h3>
+              <ul class="doctor-cv__list">
+                ${hs.cvExpItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="doctor-cv__group">
+              <h3 class="doctor-cv__heading">${escapeHtml(hs.cvDipTitle)}</h3>
+              <ul class="doctor-cv__list">
+                ${hs.cvDipItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="doctor-cv__footer">
+            <a href="cabinet.html" class="specialty-card__cta">
+              <span>${escapeHtml(hs.cvMoreCta)}</span>
+              <span aria-hidden="true">${arrow}</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
   }
 
   /* --------------------------------------------------------------------------
@@ -315,9 +669,12 @@
 
     grid.innerHTML = featured
       .map(
-        (item) => `
+        (item, idx) => `
         <a href="specialites.html" class="quick-pillar-card">
-          <span class="specialty-tag">${escapeHtml(item.duration)}</span>
+          <div class="quick-pillar-card__top">
+            <span class="specialty-tag">${escapeHtml(item.duration)}</span>
+            <span class="quick-pillar-card__num" aria-hidden="true">0${idx + 1}</span>
+          </div>
           <h3 class="quick-pillar-card__title">${escapeHtml(item.title)}</h3>
           <span class="quick-pillar-card__arrow" aria-hidden="true">${arrow}</span>
         </a>`
@@ -346,10 +703,22 @@
     if (teamEl) {
       teamEl.innerHTML = dict.practice.team
         .map(
-          (member) => `
+          (member, idx) => `
           <article class="team-card">
-            <span class="team-card__role">${escapeHtml(member.role)}</span>
-            <h3 class="team-card__name">${escapeHtml(member.name)}</h3>
+            ${
+              idx === 0
+                ? `<div class="team-card__head">
+                    <div class="doctor-cv__avatar-ring doctor-cv__avatar-ring--sm">
+                      <img src="assets/images/dr-sanae-melaim.png" alt="${escapeHtml(member.name)}" class="doctor-cv__avatar" width="175" height="175" />
+                    </div>
+                    <div>
+                      <span class="team-card__role">${escapeHtml(member.role)}</span>
+                      <h3 class="team-card__name">${escapeHtml(member.name)}</h3>
+                    </div>
+                  </div>`
+                : `<span class="team-card__role">${escapeHtml(member.role)}</span>
+                   <h3 class="team-card__name">${escapeHtml(member.name)}</h3>`
+            }
             <p class="team-card__bio">${escapeHtml(member.bio)}</p>
             <ul class="team-card__creds">
               ${member.credentials.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
@@ -699,6 +1068,87 @@
   }
 
   /* --------------------------------------------------------------------------
+   * Footer Interactive Contact Icons (Reveal Number + Mobile Dialer / WhatsApp)
+   * -------------------------------------------------------------------------- */
+  function isTouchMobileDevice() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+  }
+
+  function handleFooterContactClick(key) {
+    const dict = I18N[state.lang];
+    const f = dict.footer;
+    const panel = document.getElementById("footer-contact-reveal");
+    if (!panel) return;
+
+    const map = {
+      whatsapp: {
+        label: f.labelWhatsapp,
+        display: CONFIG.phonePersoDisplay || CONFIG.phoneDisplay,
+        href: buildWhatsAppUrl(
+          state.lang === "ar"
+            ? "السلام عليكم، أرغب في حجز موعد بعيادة الدكتورة سناء ملايم."
+            : state.lang === "en"
+            ? "Hello, I would like to book an appointment with Dr Sanae Melaim."
+            : "Bonjour, je souhaite prendre rendez-vous avec le Dr Sanae Melaim."
+        ),
+        actionLabel: f.actionWhatsapp,
+        isExternal: true
+      },
+      fixe: {
+        label: f.labelCabinetFixe,
+        display: CONFIG.cabinetFixeDisplay,
+        href: CONFIG.cabinetFixeHref,
+        actionLabel: f.actionCall,
+        isExternal: false
+      },
+      gsm: {
+        label: f.labelPerso,
+        display: CONFIG.phonePersoDisplay,
+        href: CONFIG.phonePersoHref,
+        actionLabel: f.actionCall,
+        isExternal: false
+      },
+      urgence: {
+        label: f.labelClinicUrgence,
+        display: CONFIG.maternityEmergencyDisplay,
+        href: CONFIG.maternityEmergencyHref,
+        actionLabel: f.actionCall,
+        isExternal: false
+      }
+    };
+
+    const item = map[key];
+    if (!item) return;
+
+    document.querySelectorAll("[data-contact-key]").forEach((btn) => {
+      const active = btn.getAttribute("data-contact-key") === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-expanded", String(active));
+    });
+
+    panel.innerHTML = `
+      <div class="footer-reveal__top">
+        <span class="footer-reveal__label">${escapeHtml(item.label)}</span>
+        <a class="footer-reveal__num" href="${escapeHtml(item.href)}" ${item.isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(item.display)}</a>
+      </div>
+      <div class="footer-reveal__actions">
+        <a class="footer-reveal__btn footer-reveal__btn--primary" href="${escapeHtml(item.href)}" ${item.isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(item.actionLabel)}</a>
+        <button type="button" class="footer-reveal__btn" data-copy-number="${escapeHtml(item.display)}">${escapeHtml(f.actionCopy)}</button>
+      </div>
+    `;
+    panel.hidden = false;
+
+    // On mobile phones, directly open the dialer keypad (tel:) or WhatsApp app
+    if (isTouchMobileDevice()) {
+      if (item.isExternal) {
+        window.open(item.href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = item.href;
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
    * Event Listeners & UX Polish
    * -------------------------------------------------------------------------- */
   function bindEvents() {
@@ -709,6 +1159,34 @@
         if (newLang && newLang !== state.lang) {
           setLanguage(newLang);
         }
+        return;
+      }
+
+      const galleryDirBtn = e.target.closest("[data-gallery-dir]");
+      if (galleryDirBtn) {
+        goToGallerySlide(galleryIndex + Number(galleryDirBtn.getAttribute("data-gallery-dir")));
+        return;
+      }
+
+      const galleryDotBtn = e.target.closest("[data-gallery-goto]");
+      if (galleryDotBtn) {
+        goToGallerySlide(Number(galleryDotBtn.getAttribute("data-gallery-goto")));
+        return;
+      }
+
+      const contactBtn = e.target.closest("[data-contact-key]");
+      if (contactBtn) {
+        handleFooterContactClick(contactBtn.getAttribute("data-contact-key"));
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-number]");
+      if (copyBtn) {
+        const num = copyBtn.getAttribute("data-copy-number");
+        if (navigator.clipboard && num) {
+          navigator.clipboard.writeText(num).catch(() => {});
+        }
+        copyBtn.textContent = I18N[state.lang].footer.actionCopied;
         return;
       }
 
@@ -851,8 +1329,16 @@
     window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
 
-    // Scroll reveal animations
-    const revealEls = document.querySelectorAll(".reveal");
+    // Scroll reveal animations (also immediately reveals elements above/in viewport on anchor jumps)
+    const revealEls = Array.from(document.querySelectorAll(".reveal"));
+    const revealVisibleOrPassed = () => {
+      revealEls.forEach((el) => {
+        if (!el.classList.contains("is-revealed") && el.getBoundingClientRect().top <= window.innerHeight + 60) {
+          el.classList.add("is-revealed");
+        }
+      });
+    };
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -863,9 +1349,12 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.05 }
       );
       revealEls.forEach((el) => observer.observe(el));
+      window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+      window.addEventListener("hashchange", revealVisibleOrPassed);
+      revealVisibleOrPassed();
     } else {
       revealEls.forEach((el) => el.classList.add("is-revealed"));
     }
@@ -879,5 +1368,6 @@
     applyClinicConfig();
     setLanguage(getStoredLang());
     bindEvents();
+    startGalleryAutoplay();
   });
 })();

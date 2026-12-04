@@ -8,9 +8,18 @@
 window.CLINIC_CONFIG = {
   practiceShortName: "Dr Sanae Melaim",
   doctorName: "Dr Sanae Melaim",
+  /* Numéro fixe de la Clinique RYAD – Urgences (carte de visite) */
   phoneDisplay: "05 35 65 65 65",
   phoneHref: "tel:+212535656565",
+  /* Numéro fixe du cabinet principal (Makatib Manarat Fès) — remplacez par le numéro exact */
+  cabinetFixeDisplay: "05 35 00 00 00",
+  cabinetFixeHref: "tel:+212535000000",
+  /* Numéro personnel / GSM du médecin — remplacez par le numéro exact */
+  phonePersoDisplay: "06 00 00 00 00",
+  phonePersoHref: "tel:+212600000000",
   whatsappNumber: "212535656565",
+  instagramUrl: "https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl",
+  instagramHandle: "@sanae.melaim",
   email: "contact@dr-sanae-melaim.ma",
   addressLine1: "Bureau 2, 1er étage, Makatib Manarat Fès",
   addressLine2: "Avenue Lalla Aïcha, Ville Nouvelle, Fès",
@@ -20,7 +29,52 @@ window.CLINIC_CONFIG = {
   emergencySamu: "141",
   emergencyAmbulance: "15",
   maternityEmergencyDisplay: "05 35 65 65 65",
-  maternityEmergencyHref: "tel:+212535656565"
+  maternityEmergencyHref: "tel:+212535656565",
+  /* Galerie photos réelles du cabinet (6 espaces uniques) */
+  gallery: [
+    {
+      src: "assets/images/cabinet-accueil.jpg",
+      position: "52% center",
+      captionFr: "Accueil & Réception — Cabinet Dr Sanae Melaim",
+      captionEn: "Reception & Welcome — Dr Sanae Melaim Practice",
+      captionAr: "الاستقبال — عيادة الدكتورة سناء ملايم"
+    },
+    {
+      src: "assets/images/cabinet-bureau.jpg",
+      position: "50% center",
+      captionFr: "Bureau de Consultation — Makatib Manarat Fès",
+      captionEn: "Consultation Office — Makatib Manarat Fès",
+      captionAr: "مكتب الاستشارة الطبية — مكاتب منارة فاس"
+    },
+    {
+      src: "assets/images/cabinet-maternite.jpg",
+      position: "74% center",
+      captionFr: "Espace Maternité & Salon d'Accueil",
+      captionEn: "Maternity Lounge & Reception Space",
+      captionAr: "فضاء الأمومة وصالون الاستقبال"
+    },
+    {
+      src: "assets/images/cabinet-echographie.jpg",
+      position: "68% center",
+      captionFr: "Salle d'Échographie Obstétricale & Gynécologique",
+      captionEn: "Obstetric & Gynecological Ultrasound Suite",
+      captionAr: "قاعة الفحص بالصدى للمرأة والجنين"
+    },
+    {
+      src: "assets/images/cabinet-examen.jpg",
+      position: "48% center",
+      captionFr: "Salle d'Examen Gynécologique & Colposcopie",
+      captionEn: "Gynecological Examination & Colposcopy Suite",
+      captionAr: "قاعة الفحص النسائي والتنظير المهبلي"
+    },
+    {
+      src: "assets/images/salle-attente.jpg",
+      position: "46% center",
+      captionFr: "Salle d'Attente — Ville Nouvelle, Fès",
+      captionEn: "Waiting Lounge — Ville Nouvelle, Fès",
+      captionAr: "قاعة الانتظار — المدينة الجديدة، فاس"
+    }
+  ]
 };
 
 /**
@@ -55,11 +109,31 @@ window.I18N = {
     },
 
     homeSections: {
+      cvEyebrow: "Qui est Dr Sanae Melaim ?",
+      cvName: "Dr Sanae Melaim",
+      cvRole: "Gynécologue Obstétricienne",
+      cvExpTitle: "Formation & Expérience",
+      cvExpItems: [
+        "Lauréate de la Faculté de Médecine et de Pharmacie de Fès",
+        "Ancien médecin au CHU Hassan II – Fès"
+      ],
+      cvDipTitle: "Diplômes Spécialisés",
+      cvDipItems: [
+        "Échographie Gynécologique et Obstétricale (Université Paris Cité – France)",
+        "Infertilité et Aide Médicale à la Procréation (Université Paris Cité – France)",
+        "Colposcopie (Fès)"
+      ],
+      cvMoreCta: "Voir le parcours complet",
       overviewEyebrow: "Domaines d'expertise",
       overviewTitle: "Trois pôles spécialisés pour vous accompagner sereinement.",
       overviewSubtitle: "Des examens de haute précision soutenus par des diplômes universitaires de Paris Cité et de Fès.",
       allSpecialtiesCta: "Voir toutes nos spécialités",
       bannerEyebrow: "Clinique RYAD – Fès",
+      infoCabinetLabel: "Cabinet Principal",
+      infoClinicLabel: "Clinique Partenaire",
+      infoClinicValue: "Clinique RYAD – Fès",
+      infoClinicSub: "Accouchements & chirurgie",
+      infoLangLabel: "Consultations",
       bannerTitle: "Un suivi attentif, de la première consultation jusqu'à la maternité.",
       bannerText: "Ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous reçoit sur rendez-vous à Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès.",
       bannerProfileCta: "Découvrir le parcours",
@@ -269,6 +343,8 @@ window.I18N = {
       whatsappSub: "Pré-remplissez votre demande en un clic",
       locationTitle: "Makatib Manarat Fès — Ville Nouvelle",
       locationSub: "Bureau 2, 1er étage, Avenue Lalla Aïcha · Voir l'itinéraire",
+      instagramTitle: "Suivre sur Instagram",
+      instagramSub: "@sanae.melaim · Conseils & actualités du cabinet",
       noteFirstVisit: "Le cabinet accueille les nouvelles patientes pour le suivi gynécologique, les grossesses, les échographies, la colposcopie et les bilans de fertilité.",
       formTitle: "Demande de rendez-vous en ligne",
       formSubtitle: "Complétez ces quelques informations : le secrétariat vous recontacte rapidement pour confirmer votre créneau.",
@@ -501,14 +577,23 @@ window.I18N = {
     },
 
     footer: {
-      tagline: "Dr Sanae Melaim — Gynécologue Obstétricienne, ancien médecin au CHU Hassan II – Fès. Consultations, échographies, infertilité & AMP et colposcopie à la Clinique RYAD – Fès.",
-      navTitle: "Navigation",
-      contactTitle: "Contact & Accès",
-      legalTitle: "Qualifications & Confidentialité",
-      rpps: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès · Diplômes Université Paris Cité & Fès.",
-      gdpr: "Secret médical & vie privée : ce site vitrine ne stocke aucune donnée médicale personnelle.",
-      rights: "Tous droits réservés.",
-      demoNote: "Clinique RYAD – Fès · Tél. 05 35 65 65 65"
+      addressTitle: "Adresse",
+      contactTitle: "Contact & Urgences",
+      btnWhatsapp: "WhatsApp",
+      btnCabinetFixe: "Fixe Cabinet",
+      btnPerso: "GSM",
+      btnClinicUrgence: "Urgences Clinique",
+      labelWhatsapp: "WhatsApp du cabinet",
+      labelCabinetFixe: "Tél. fixe du cabinet",
+      labelPerso: "N° personnel (GSM)",
+      labelClinicUrgence: "Fixe Clinique RYAD – Urgences",
+      actionCall: "Appeler",
+      actionWhatsapp: "Ouvrir WhatsApp",
+      actionCopy: "Copier",
+      actionCopied: "Copié ✓",
+      qrTitle: "Instagram",
+      qrHint: "Scannez pour suivre @sanae.melaim",
+      rights: "Tous droits réservés."
     },
 
     floatingCta: "Prendre RDV"
@@ -543,11 +628,31 @@ window.I18N = {
     },
 
     homeSections: {
+      cvEyebrow: "Who is Dr Sanae Melaim?",
+      cvName: "Dr Sanae Melaim",
+      cvRole: "Gynecologist & Obstetrician",
+      cvExpTitle: "Education & Hospital Background",
+      cvExpItems: [
+        "Graduate of the Faculty of Medicine and Pharmacy of Fès",
+        "Former physician at CHU Hassan II University Hospital – Fès"
+      ],
+      cvDipTitle: "Specialized University Diplomas",
+      cvDipItems: [
+        "Gynecological & Obstetric Ultrasound (Université Paris Cité – France)",
+        "Infertility & Assisted Reproductive Technology (Université Paris Cité – France)",
+        "Colposcopy (Fès)"
+      ],
+      cvMoreCta: "View full profile",
       overviewEyebrow: "Core Specialties",
       overviewTitle: "Three specialized pillars dedicated to your peace of mind.",
       overviewSubtitle: "High-precision diagnostics backed by specialized university diplomas from Université Paris Cité and Fès.",
       allSpecialtiesCta: "Explore all specialties",
       bannerEyebrow: "Clinique RYAD – Fès",
+      infoCabinetLabel: "Main Practice",
+      infoClinicLabel: "Partner Clinic",
+      infoClinicValue: "Clinique RYAD – Fès",
+      infoClinicSub: "Deliveries & clinical care",
+      infoLangLabel: "Languages",
       bannerTitle: "Attentive care from your first consultation through motherhood.",
       bannerText: "Former physician at CHU Hassan II – Fès, Dr Sanae Melaim welcomes you by appointment at Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès.",
       bannerProfileCta: "Meet Dr Sanae Melaim",
@@ -757,6 +862,8 @@ window.I18N = {
       whatsappSub: "Send a pre-filled appointment request in one tap",
       locationTitle: "Makatib Manarat Fès — Ville Nouvelle",
       locationSub: "Office 2, 1st Floor, Avenue Lalla Aïcha · Get directions",
+      instagramTitle: "Follow on Instagram",
+      instagramSub: "@sanae.melaim · Practice news & patient tips",
       noteFirstVisit: "New patients are welcome for gynecology, pregnancy care, ultrasounds, colposcopy, and fertility consultations.",
       formTitle: "Online appointment request",
       formSubtitle: "Fill in your details and our reception desk will get back to you promptly to confirm your slot.",
@@ -989,14 +1096,23 @@ window.I18N = {
     },
 
     footer: {
-      tagline: "Dr Sanae Melaim — Gynecologist-Obstetrician, former physician at CHU Hassan II – Fès. Gynecology, obstetrics, ultrasound, fertility & ART, and colposcopy at Clinique RYAD – Fès.",
-      navTitle: "Navigation",
-      contactTitle: "Contact & Location",
-      legalTitle: "Qualifications & Privacy",
-      rpps: "Graduate of the Faculty of Medicine and Pharmacy of Fès · Université Paris Cité & Fès Diplomas.",
-      gdpr: "Medical Confidentiality: this showcase site stores no personal health data.",
-      rights: "All rights reserved.",
-      demoNote: "Clinique RYAD – Fès · Tel. 05 35 65 65 65"
+      addressTitle: "Address",
+      contactTitle: "Contact & Emergencies",
+      btnWhatsapp: "WhatsApp",
+      btnCabinetFixe: "Office Line",
+      btnPerso: "Mobile",
+      btnClinicUrgence: "Clinic ER",
+      labelWhatsapp: "Practice WhatsApp",
+      labelCabinetFixe: "Practice Landline",
+      labelPerso: "Personal / Mobile",
+      labelClinicUrgence: "Clinique RYAD Landline – ER",
+      actionCall: "Call",
+      actionWhatsapp: "Open WhatsApp",
+      actionCopy: "Copy",
+      actionCopied: "Copied ✓",
+      qrTitle: "Instagram",
+      qrHint: "Scan to follow @sanae.melaim",
+      rights: "All rights reserved."
     },
 
     floatingCta: "Book Visit"
@@ -1031,11 +1147,31 @@ window.I18N = {
     },
 
     homeSections: {
+      cvEyebrow: "من هي الدكتورة سناء ملايم؟",
+      cvName: "الدكتورة سناء ملايم",
+      cvRole: "اختصاصية في أمراض النساء و التوليد",
+      cvExpTitle: "التكوين والتجربة الاستشفائية",
+      cvExpItems: [
+        "خريجة كلية الطب و الصيدلة فاس",
+        "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس"
+      ],
+      cvDipTitle: "الدبلومات الجامعية المتخصصة",
+      cvDipItems: [
+        "الفحص بالصدى للمرأة و الجنين (جامعة باريس سيتي – فرنسا)",
+        "علاج العقم و المساعدة على الإنجاب (جامعة باريس سيتي – فرنسا)",
+        "التنظير المهبلي و أمراض عنق الرحم و المهبل (فاس)"
+      ],
+      cvMoreCta: "عرض المسار الكامل",
       overviewEyebrow: "مجالات التخصص الرئيسية",
       overviewTitle: "ثلاثة أقطاب متخصصة لمرافقتكِ بكل طمأنينة.",
       overviewSubtitle: "فحوصات دقيقة مدعومة بدبلومات جامعية متخصصة من جامعة باريس سيتي وفاس.",
       allSpecialtiesCta: "استعراض جميع التخصصات",
       bannerEyebrow: "مصحة الرياض – فاس",
+      infoCabinetLabel: "العيادة الرئيسية",
+      infoClinicLabel: "المصحة الشريكة",
+      infoClinicValue: "مصحة الرياض – فاس",
+      infoClinicSub: "الولادات والتدخلات الطبية",
+      infoLangLabel: "لغات الاستشارة",
       bannerTitle: "متابعة طبية لطيفة، من أول استشارة حتى الأمومة.",
       bannerText: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تستقبلكِ الدكتورة سناء ملايم بموعد في مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس.",
       bannerProfileCta: "التعرف على المسار الطبي",
@@ -1245,6 +1381,8 @@ window.I18N = {
       whatsappSub: "أرسلي تفاصيل موعدكِ بضغطة زر",
       locationTitle: "مكاتب منارة فاس — المدينة الجديدة",
       locationSub: "مكتب 2، الطابق الأول، شارع للا عائشة · عرض الاتجاهات",
+      instagramTitle: "تابعونا على إنستغرام",
+      instagramSub: "@sanae.melaim · نصائح وأخبار العيادة",
       noteFirstVisit: "نستقبل المريضات الجدد للاستشارات النسائية، متابعة الحمل، الفحص بالصدى، التنظير المهبلي، وتقييم الخصوبة.",
       formTitle: "طلب حجز موعد عبر الإنترنت",
       formSubtitle: "املئي هذه المعلومات المختصرة وستتواصل معكِ السكرتارية بسرعة لتأكيد الموعد.",
@@ -1477,14 +1615,23 @@ window.I18N = {
     },
 
     footer: {
-      tagline: "الدكتورة سناء ملايم — اختصاصية في أمراض النساء والتوليد، طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس. الفحص بالصدى، علاج العقم والمساعدة على الإنجاب، والتنظير المهبلي بمصحة الرياض – فاس.",
-      navTitle: "التنقل السريع",
-      contactTitle: "التواصل والموقع",
-      legalTitle: "الشهادات والسرية الطبية",
-      rpps: "خريجة كلية الطب والصيدلة فاس · دبلومات جامعة باريس سيتي – فرنسا وفاس.",
-      gdpr: "السر المهني وحماية البيانات: هذا الموقع لا يخزن أي معطيات صحية شخصية.",
-      rights: "جميع الحقوق محفوظة.",
-      demoNote: "مصحة الرياض – فاس · الهاتف: \u206605 35 65 65 65\u2069"
+      addressTitle: "العنوان",
+      contactTitle: "التواصل والطوارئ",
+      btnWhatsapp: "واتساب",
+      btnCabinetFixe: "ثابت العيادة",
+      btnPerso: "الهاتف النقال",
+      btnClinicUrgence: "طوارئ المصحة",
+      labelWhatsapp: "واتساب العيادة",
+      labelCabinetFixe: "الهاتف الثابت للعيادة",
+      labelPerso: "الهاتف الشخصي (GSM)",
+      labelClinicUrgence: "الهاتف الثابت لمصحة الرياض – الطوارئ",
+      actionCall: "اتصال",
+      actionWhatsapp: "فتح واتساب",
+      actionCopy: "نسخ",
+      actionCopied: "تم النسخ ✓",
+      qrTitle: "إنستغرام",
+      qrHint: "امسحوا الرمز لمتابعة @sanae.melaim",
+      rights: "جميع الحقوق محفوظة."
     },
 
     floatingCta: "حجز موعد"
