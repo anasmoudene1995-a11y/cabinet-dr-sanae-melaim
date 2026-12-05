@@ -147,7 +147,7 @@
                 </p>
                 <a class="contact-icon-btn" data-config-href="googleMapsUrl" href="https://www.google.com/maps/search/?api=1&amp;query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes" target="_blank" rel="noopener noreferrer">
                   <span class="contact-icon-btn__circle" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5v14.5l6-3 6 3 6-3V3.5l-6 3-6-3-6 3z"/><path d="M9 3.5V18M15 6.5V21"/></svg>
+                    <img src="assets/images/google-maps.svg" alt="" width="34" height="34" />
                   </span>
                   <span class="contact-icon-btn__label" data-i18n="footer.btnDirections">Itinéraire</span>
                 </a>
