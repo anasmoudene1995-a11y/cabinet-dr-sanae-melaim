@@ -187,7 +187,7 @@
                     <span class="contact-icon-btn__circle" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
                     </span>
-                    <span class="contact-icon-btn__label" data-i18n="footer.btnClinicUrgence">Urgences Clinique</span>
+                    <span class="contact-icon-btn__label" data-i18n="footer.btnClinicUrgence">Urgences</span>
                   </button>
                 </div>
 

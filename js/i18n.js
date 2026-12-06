@@ -8,7 +8,7 @@
 window.CLINIC_CONFIG = {
   practiceShortName: "Dr Sanae Melaim",
   doctorName: "Dr Sanae Melaim",
-  /* Numéro fixe de la Clinique RYAD – Urgences (carte de visite) */
+  /* Numéro fixe – Urgences (carte de visite) */
   phoneDisplay: "05 35 65 65 65",
   phoneHref: "tel:+212535656565",
   /* Numéro fixe du cabinet principal (Makatib Manarat Fès) — À RENSEIGNER.
@@ -134,11 +134,11 @@ window.I18N = {
       overviewTitle: "Trois pôles spécialisés pour vous accompagner sereinement.",
       overviewSubtitle: "Des examens de haute précision soutenus par des diplômes universitaires de Paris Cité et de Fès.",
       allSpecialtiesCta: "Voir toutes nos spécialités",
-      bannerEyebrow: "Clinique RYAD – Fès",
-      infoCabinetLabel: "Cabinet Principal",
-      infoClinicLabel: "Clinique Partenaire",
-      infoClinicValue: "Clinique RYAD – Fès",
-      infoClinicSub: "Accouchements & chirurgie",
+      bannerEyebrow: "Ville Nouvelle – Fès",
+      infoCabinetLabel: "Le Cabinet",
+      infoClinicLabel: "Horaires",
+      infoClinicValue: "Lun – Ven : 9h – 18h",
+      infoClinicSub: "Sam : 9h – 13h",
       infoLangLabel: "Consultations",
       bannerTitle: "Un suivi attentif, de la première consultation jusqu'à la maternité.",
       bannerText: "Ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous reçoit sur rendez-vous à Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès.",
@@ -161,16 +161,16 @@ window.I18N = {
       titleStart: "Dr Sanae Melaim",
       titleAccent: "Gynécologue Obstétricienne",
       titleEnd: "",
-      subtitle: "Ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous accueille dans son cabinet à Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) et assure également les accouchements et suivis cliniques à la Clinique RYAD – Fès.",
+      subtitle: "Ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous accueille dans son cabinet à Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) pour votre suivi gynécologique, obstétrical et échographique.",
       ctaPrimary: "Prendre rendez-vous",
       ctaSecondary: "Découvrir nos spécialités",
       trust1Title: "Écoute & Bienveillance",
       trust1Text: "Consultations sereines, respect total de votre intimité et de votre rythme.",
       trust2Title: "Diplômes Paris Cité & Fès",
       trust2Text: "Échographie gynécologique & obstétricale, Infertilité & AMP, Colposcopie.",
-      trust3Title: "Plateau Clinique RYAD – Fès",
-      trust3Text: "Suivi complet de grossesse, accouchement et urgences au sein de la clinique.",
-      floatingBadgeLabel: "Clinique RYAD – Fès",
+      trust3Title: "Suivi Grossesse & Maternité",
+      trust3Text: "Suivi complet de grossesse, accouchement et accompagnement post-natal.",
+      floatingBadgeLabel: "Ville Nouvelle – Fès",
       floatingBadgeValue: "Dr Sanae Melaim",
       floatingBadgeSub: "Tél. 05 35 65 65 65 · Consultations & Échographies",
       heroImgAlt: "Espace d'accueil lumineux et apaisant du cabinet du Dr Sanae Melaim à Fès"
@@ -184,12 +184,12 @@ window.I18N = {
       languagesLabel: "Langues de consultation :",
       languagesList: "العربية · Français · English",
       doctorImgAlt: "Illustration éditoriale du cabinet du Dr Sanae Melaim, Gynécologue Obstétricienne",
-      suiteImgAlt: "Espace moderne d'échographie gynécologique et obstétricale à la Clinique RYAD – Fès",
+      suiteImgAlt: "Espace moderne d'échographie gynécologique et obstétricale à Fès",
       team: [
         {
           role: "Gynécologue Obstétricienne · Ville Nouvelle, Fès",
           name: "Dr Sanae Melaim",
-          bio: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès et ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous reçoit à son cabinet principal (Makatib Manarat Fès, Avenue Lalla Aïcha) pour la gynécologie, l'obstétrique, l'échographie, l'infertilité (AMP) et la colposcopie.",
+          bio: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès et ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous reçoit à son cabinet (Makatib Manarat Fès, Avenue Lalla Aïcha) pour la gynécologie, l'obstétrique, l'échographie, l'infertilité (AMP) et la colposcopie.",
           credentials: [
             "Lauréate de la Faculté de Médecine et de Pharmacie de Fès",
             "Ancien médecin au CHU Hassan II – Fès",
@@ -199,13 +199,13 @@ window.I18N = {
           ]
         },
         {
-          role: "Lieux d'Exercice · Fès",
-          name: "Cabinet Principal & Clinique RYAD – Fès",
-          bio: "Les consultations programmées, échographies et examens spécialisés ont lieu au cabinet principal en Ville Nouvelle. Le Dr Sanae Melaim exerce également à la Clinique RYAD – Fès pour les accouchements, la chirurgie et la prise en charge en clinique.",
+          role: "Le Cabinet · Ville Nouvelle, Fès",
+          name: "Cabinet du Dr Sanae Melaim — Fès",
+          bio: "Les consultations programmées, échographies gynécologiques et obstétricales, bilans d'infertilité et examens de colposcopie ont lieu au cabinet en Ville Nouvelle, dans un cadre calme, moderne et confidentiel.",
           credentials: [
-            "Cabinet principal : Bureau 2, 1er étage, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès",
+            "Adresse : Bureau 2, 1er étage, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès",
             "Échographie gynécologique & obstétricale et colposcopie sur place",
-            "Accouchements, interventions et suivi hospitalier à la Clinique RYAD – Fès",
+            "Suivi complet de grossesse, accouchements et prise en charge chirurgicale",
             "Secrétariat & renseignements : 05 35 65 65 65"
           ]
         }
@@ -213,7 +213,7 @@ window.I18N = {
       highlights: [
         { number: "CHU", label: "Ancien médecin au CHU Hassan II – Fès" },
         { number: "3 DU", label: "Paris Cité (France) & Fès" },
-        { number: "24/7", label: "Continuité maternité Clinique RYAD" }
+        { number: "Fès", label: "Makatib Manarat Fès · Ville Nouvelle" }
       ]
     },
 
@@ -275,12 +275,12 @@ window.I18N = {
           category: "obstetrique",
           categoryLabel: "Grossesse & Obstétrique",
           title: "Suivi de Grossesse & Accouchement",
-          duration: "Clinique RYAD – Fès",
+          duration: "Suivi & Maternité",
           desc: "Accompagnement mensuel des grossesses physiologiques et à risque (diabète gestationnel, hypertension, grossesses multiples) jusqu'à la naissance et au post-partum.",
           points: [
             "Suivi mensuel complet et bilans prénataux",
             "Prise en charge des grossesses à risque",
-            "Accouchement et suivi post-natal à la Clinique RYAD – Fès"
+            "Préparation à l'accouchement et suivi post-natal"
           ]
         },
         {
@@ -437,7 +437,7 @@ window.I18N = {
           tag: "Grossesse",
           readTime: "4",
           title: "Suivi de grossesse mois par mois : examens clés et échographies",
-          excerpt: "De la première échographie de datation jusqu'à l'accouchement à la Clinique RYAD, retrouvez les grandes étapes de votre suivi.",
+          excerpt: "De la première échographie de datation jusqu'à l'accouchement, retrouvez les grandes étapes de votre suivi.",
           content: [
             {
               heading: "1er Trimestre (Semaines 1 à 14 d'aménorrhée)",
@@ -459,7 +459,7 @@ window.I18N = {
               heading: "3e Trimestre & Accouchement",
               bullets: [
                 "Échographie du 3e trimestre (entre 31 et 34 SA) : évaluation de la croissance fœtale, du placenta et de la présentation.",
-                "Bilan pré-anesthésique et préparation de votre dossier d'accouchement à la Clinique RYAD – Fès.",
+                "Bilan pré-anesthésique et préparation de votre dossier d'accouchement.",
                 "Visite post-natale après la naissance pour votre rétablissement et le choix d'une contraception adaptée."
               ]
             }
@@ -540,7 +540,7 @@ window.I18N = {
         {
           cat: "pratique",
           q: "Où se situe exactement le cabinet à Fès ?",
-          a: "Le cabinet principal du Dr Sanae Melaim se situe au Bureau 2, 1er étage, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. Le Dr Melaim exerce également à la Clinique RYAD – Fès pour les accouchements et actes cliniques. Tél. : 05 35 65 65 65."
+          a: "Le cabinet du Dr Sanae Melaim se situe au Bureau 2, 1er étage, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. Tél. : 05 35 65 65 65."
         }
       ]
     },
@@ -548,11 +548,11 @@ window.I18N = {
     practical: {
       eyebrow: "Infos Pratiques & Accès",
       title: "Accès au cabinet (Ville Nouvelle, Fès) & conduite en cas d'urgence.",
-      addressTitle: "Adresse du Cabinet Principal",
+      addressTitle: "Adresse du Cabinet",
       accessDetails: [
         "Bureau 2, 1er étage, Immeuble Makatib Manarat Fès — Avenue Lalla Aïcha, Ville Nouvelle, Fès",
         "Accès central en Ville Nouvelle (voiture, petit taxi) · Stationnement à proximité",
-        "Accouchements, chirurgie et urgences maternité assurés en lien avec la Clinique RYAD – Fès"
+        "Suivi de grossesse, échographies, colposcopie et urgences obstétricales"
       ],
       directionsBtn: "Itinéraire Google Maps",
       hoursTitle: "Horaires indicatifs de consultation",
@@ -563,13 +563,13 @@ window.I18N = {
         { day: "Jeudi", time: "09h00 – 18h00" },
         { day: "Vendredi", time: "09h00 – 18h00" },
         { day: "Samedi", time: "09h00 – 13h00" },
-        { day: "Dimanche", time: "Urgences Clinique RYAD 24h/24" }
+        { day: "Dimanche", time: "Fermé (Urgences 24h/24)" }
       ],
       feesTitle: "Couverture médicale & Remboursement",
       feesText: "Feuilles de soins et dossiers médicaux fournis pour AMO, CNSS, CNOPS, mutuelles et assurances privées. Renseignements tarifaires au 05 35 65 65 65.",
       emergencyBadge: "Conduite à tenir en cas d'urgence",
       emergencyTitle: "Quand consulter aux urgences sans attendre ?",
-      emergencyIntro: "En dehors des horaires de consultation ou devant tout signe d'alerte ci-dessous, présentez-vous immédiatement aux urgences de la Clinique RYAD – Fès ou au service d'urgences obstétricales le plus proche.",
+      emergencyIntro: "En dehors des horaires de consultation ou devant tout signe d'alerte ci-dessous, présentez-vous immédiatement au service d'urgences obstétricales le plus proche.",
       emergencySignsTitle: "Signes devant amener à consulter immédiatement :",
       emergencySigns: [
         "Saignements vaginaux abondants (en cours de grossesse ou hors grossesse)",
@@ -579,7 +579,7 @@ window.I18N = {
       ],
       callSamu: "SAMU Maroc (141)",
       callAmbulance: "Protection Civile (15)",
-      callMaternity: "Clinique RYAD – Fès"
+      callMaternity: "Urgences Maternité"
     },
 
     footer: {
@@ -588,12 +588,12 @@ window.I18N = {
       btnWhatsapp: "WhatsApp",
       btnCabinetFixe: "Fixe Cabinet",
       btnPerso: "GSM",
-      btnClinicUrgence: "Urgences Clinique",
+      btnClinicUrgence: "Urgences",
       btnDirections: "Maps",
       labelWhatsapp: "WhatsApp du cabinet",
       labelCabinetFixe: "Tél. fixe du cabinet",
       labelPerso: "N° personnel (GSM)",
-      labelClinicUrgence: "Fixe Clinique RYAD – Urgences",
+      labelClinicUrgence: "Téléphone – Urgences",
       actionCall: "Appeler",
       actionWhatsapp: "Ouvrir WhatsApp",
       actionCopy: "Copier",
@@ -654,11 +654,11 @@ window.I18N = {
       overviewTitle: "Three specialized pillars dedicated to your peace of mind.",
       overviewSubtitle: "High-precision diagnostics backed by specialized university diplomas from Université Paris Cité and Fès.",
       allSpecialtiesCta: "Explore all specialties",
-      bannerEyebrow: "Clinique RYAD – Fès",
-      infoCabinetLabel: "Main Practice",
-      infoClinicLabel: "Partner Clinic",
-      infoClinicValue: "Clinique RYAD – Fès",
-      infoClinicSub: "Deliveries & clinical care",
+      bannerEyebrow: "Ville Nouvelle – Fès",
+      infoCabinetLabel: "The Practice",
+      infoClinicLabel: "Hours",
+      infoClinicValue: "Mon – Fri: 9:00 AM – 6:00 PM",
+      infoClinicSub: "Sat: 9:00 AM – 1:00 PM",
       infoLangLabel: "Languages",
       bannerTitle: "Attentive care from your first consultation through motherhood.",
       bannerText: "Former physician at CHU Hassan II – Fès, Dr Sanae Melaim welcomes you by appointment at Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès.",
@@ -681,16 +681,16 @@ window.I18N = {
       titleStart: "Dr Sanae Melaim",
       titleAccent: "Gynecologist & Obstetrician",
       titleEnd: "",
-      subtitle: "Former physician at CHU Hassan II – Fès, Dr Sanae Melaim welcomes you at her private practice in Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) and also practices at Clinique RYAD – Fès for deliveries and clinical care.",
+      subtitle: "Former physician at CHU Hassan II – Fès, Dr Sanae Melaim welcomes you at her private practice in Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) for gynecology, obstetrics, and ultrasound care.",
       ctaPrimary: "Book an appointment",
       ctaSecondary: "Explore specialties",
       trust1Title: "Warmth & Listening",
       trust1Text: "Unhurried consultations with full respect for your privacy and comfort.",
       trust2Title: "Paris Cité & Fès Diplomas",
       trust2Text: "Specialized in Ultrasound, Infertility & ART, and Colposcopy.",
-      trust3Title: "Clinique RYAD – Fès",
-      trust3Text: "Seamless prenatal care, delivery, and 24/7 clinical support on site.",
-      floatingBadgeLabel: "Clinique RYAD – Fès",
+      trust3Title: "Pregnancy & Maternity Care",
+      trust3Text: "Seamless prenatal care, delivery coordination, and postnatal follow-up.",
+      floatingBadgeLabel: "Ville Nouvelle – Fès",
       floatingBadgeValue: "Dr Sanae Melaim",
       floatingBadgeSub: "Tel. 05 35 65 65 65 · Consultations & Ultrasound",
       heroImgAlt: "Bright and peaceful reception space at Dr Sanae Melaim's practice in Fès"
@@ -704,12 +704,12 @@ window.I18N = {
       languagesLabel: "Consultation languages:",
       languagesList: "العربية · Français · English",
       doctorImgAlt: "Editorial illustration for Dr Sanae Melaim, Gynecologist-Obstetrician",
-      suiteImgAlt: "Modern gynecological and obstetric ultrasound suite at Clinique RYAD – Fès",
+      suiteImgAlt: "Modern gynecological and obstetric ultrasound suite in Fès",
       team: [
         {
           role: "Gynecologist-Obstetrician · Ville Nouvelle, Fès",
           name: "Dr Sanae Melaim",
-          bio: "Graduate of the Faculty of Medicine and Pharmacy of Fès and former physician at CHU Hassan II – Fès, Dr Sanae Melaim receives patients at her main office (Makatib Manarat Fès, Avenue Lalla Aïcha) for gynecology, obstetrics, ultrasound, fertility (ART), and colposcopy.",
+          bio: "Graduate of the Faculty of Medicine and Pharmacy of Fès and former physician at CHU Hassan II – Fès, Dr Sanae Melaim receives patients at her office (Makatib Manarat Fès, Avenue Lalla Aïcha) for gynecology, obstetrics, ultrasound, fertility (ART), and colposcopy.",
           credentials: [
             "Graduate of the Faculty of Medicine and Pharmacy of Fès",
             "Former physician at CHU Hassan II University Hospital – Fès",
@@ -719,13 +719,13 @@ window.I18N = {
           ]
         },
         {
-          role: "Practice Locations · Fès",
-          name: "Private Office & Clinique RYAD – Fès",
-          bio: "Scheduled consultations, ultrasounds, and specialized screenings take place at the main office in Ville Nouvelle. Dr Sanae Melaim also practices at Clinique RYAD – Fès for deliveries, surgery, and inpatient care.",
+          role: "The Practice · Ville Nouvelle, Fès",
+          name: "Dr Sanae Melaim Practice — Fès",
+          bio: "Scheduled consultations, gynecological and obstetric ultrasounds, fertility workups, and colposcopy exams take place at our office in Ville Nouvelle in a calm, modern, and private setting.",
           credentials: [
-            "Main office: Office 2, 1st Floor, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès",
+            "Address: Office 2, 1st Floor, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès",
             "On-site gynecological & obstetric ultrasound and colposcopy",
-            "Deliveries and clinical procedures coordinated at Clinique RYAD – Fès",
+            "Comprehensive pregnancy care, deliveries, and surgical follow-up",
             "Appointments & inquiries — Tel. 05 35 65 65 65"
           ]
         }
@@ -733,7 +733,7 @@ window.I18N = {
       highlights: [
         { number: "CHU", label: "Former physician at CHU Hassan II – Fès" },
         { number: "3 DU", label: "Université Paris Cité (France) & Fès" },
-        { number: "24/7", label: "Clinique RYAD maternity continuity" }
+        { number: "Fès", label: "Makatib Manarat Fès · Ville Nouvelle" }
       ]
     },
 
@@ -795,12 +795,12 @@ window.I18N = {
           category: "obstetrique",
           categoryLabel: "Pregnancy & Obstetrics",
           title: "Pregnancy Care & Delivery",
-          duration: "Clinique RYAD – Fès",
+          duration: "Prenatal & Maternity",
           desc: "Monthly prenatal follow-up for routine and high-risk pregnancies (gestational diabetes, hypertension, multiples) through childbirth and postpartum recovery.",
           points: [
             "Monthly check-ups and prenatal lab panels",
             "High-risk pregnancy monitoring",
-            "Delivery and postnatal care at Clinique RYAD – Fès"
+            "Birth preparation, delivery, and postnatal care"
           ]
         },
         {
@@ -957,7 +957,7 @@ window.I18N = {
           tag: "Pregnancy",
           readTime: "4",
           title: "Month-by-month pregnancy care: key milestones & scans",
-          excerpt: "From your initial dating scan through delivery at Clinique RYAD – Fès, here are the essential check-ups.",
+          excerpt: "From your initial dating scan through delivery, here are the essential check-ups.",
           content: [
             {
               heading: "1st Trimester (Weeks 1 to 14)",
@@ -979,7 +979,7 @@ window.I18N = {
               heading: "3rd Trimester & Birth",
               bullets: [
                 "Third-trimester scan (31–34 weeks) evaluating fetal growth, placenta, and position.",
-                "Pre-anesthesia visit and maternity file preparation at Clinique RYAD – Fès.",
+                "Pre-anesthesia visit and maternity file preparation.",
                 "Postnatal check-up to support recovery and postpartum contraception."
               ]
             }
@@ -1060,7 +1060,7 @@ window.I18N = {
         {
           cat: "pratique",
           q: "Where is the practice located in Fès?",
-          a: "Dr Sanae Melaim's main practice is located at Office 2, 1st Floor, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. She also practices at Clinique RYAD – Fès for deliveries and clinical procedures. Phone: 05 35 65 65 65."
+          a: "Dr Sanae Melaim's practice is located at Office 2, 1st Floor, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. Phone: 05 35 65 65 65."
         }
       ]
     },
@@ -1068,11 +1068,11 @@ window.I18N = {
     practical: {
       eyebrow: "Practical Info & Access",
       title: "Practice access (Ville Nouvelle, Fès) & urgent care guidance.",
-      addressTitle: "Main Practice Address",
+      addressTitle: "Practice Address",
       accessDetails: [
         "Office 2, 1st Floor, Makatib Manarat Fès — Avenue Lalla Aïcha, Ville Nouvelle, Fès",
         "Central Ville Nouvelle access by car or petit taxi · Nearby parking",
-        "Deliveries, surgery, and 24/7 maternity care coordinated with Clinique RYAD – Fès"
+        "Pregnancy care, ultrasounds, colposcopy, and obstetric guidance"
       ],
       directionsBtn: "Open in Google Maps",
       hoursTitle: "Consultation Hours",
@@ -1083,13 +1083,13 @@ window.I18N = {
         { day: "Thursday", time: "9:00 AM – 6:00 PM" },
         { day: "Friday", time: "9:00 AM – 6:00 PM" },
         { day: "Saturday", time: "9:00 AM – 1:00 PM" },
-        { day: "Sunday", time: "Clinique RYAD 24/7 Emergencies" }
+        { day: "Sunday", time: "Closed (24/7 Emergencies)" }
       ],
       feesTitle: "Health Coverage & Reimbursement",
       feesText: "Medical claim forms provided for AMO, CNSS, CNOPS, and private health insurance. For fee inquiries, please call 05 35 65 65 65.",
       emergencyBadge: "Urgent Care Guidance",
       emergencyTitle: "When should you seek emergency care immediately?",
-      emergencyIntro: "Outside office hours or if you notice any warning sign below, go immediately to the Clinique RYAD – Fès emergency department or the nearest maternity emergency room.",
+      emergencyIntro: "Outside office hours or if you notice any warning sign below, go immediately to the nearest maternity emergency room.",
       emergencySignsTitle: "Warning signs requiring immediate medical attention:",
       emergencySigns: [
         "Heavy vaginal bleeding (pregnant or non-pregnant)",
@@ -1099,7 +1099,7 @@ window.I18N = {
       ],
       callSamu: "SAMU Morocco (141)",
       callAmbulance: "Civil Protection (15)",
-      callMaternity: "Clinique RYAD – Fès"
+      callMaternity: "Maternity Emergencies"
     },
 
     footer: {
@@ -1108,12 +1108,12 @@ window.I18N = {
       btnWhatsapp: "WhatsApp",
       btnCabinetFixe: "Office Line",
       btnPerso: "Mobile",
-      btnClinicUrgence: "Clinic ER",
+      btnClinicUrgence: "Urgent Care",
       btnDirections: "Maps",
       labelWhatsapp: "Practice WhatsApp",
       labelCabinetFixe: "Practice Landline",
       labelPerso: "Personal / Mobile",
-      labelClinicUrgence: "Clinique RYAD Landline – ER",
+      labelClinicUrgence: "Emergency Landline",
       actionCall: "Call",
       actionWhatsapp: "Open WhatsApp",
       actionCopy: "Copy",
@@ -1174,11 +1174,11 @@ window.I18N = {
       overviewTitle: "ثلاثة أقطاب متخصصة لمرافقتكِ بكل طمأنينة.",
       overviewSubtitle: "فحوصات دقيقة مدعومة بدبلومات جامعية متخصصة من جامعة باريس سيتي وفاس.",
       allSpecialtiesCta: "استعراض جميع التخصصات",
-      bannerEyebrow: "مصحة الرياض – فاس",
-      infoCabinetLabel: "العيادة الرئيسية",
-      infoClinicLabel: "المصحة الشريكة",
-      infoClinicValue: "مصحة الرياض – فاس",
-      infoClinicSub: "الولادات والتدخلات الطبية",
+      bannerEyebrow: "المدينة الجديدة – فاس",
+      infoCabinetLabel: "العيادة",
+      infoClinicLabel: "أوقات العمل",
+      infoClinicValue: "الإثنين – الجمعة: 09:00 – 18:00",
+      infoClinicSub: "السبت: 09:00 – 13:00",
       infoLangLabel: "لغات الاستشارة",
       bannerTitle: "متابعة طبية لطيفة، من أول استشارة حتى الأمومة.",
       bannerText: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تستقبلكِ الدكتورة سناء ملايم بموعد في مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس.",
@@ -1201,16 +1201,16 @@ window.I18N = {
       titleStart: "الدكتورة سناء ملايم",
       titleAccent: "اختصاصية في أمراض النساء و التوليد",
       titleEnd: "",
-      subtitle: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تستقبلكِ الدكتورة سناء ملايم بعيادتها في مكاتب منارة فاس (شارع للا عائشة، المدينة الجديدة) كما تزاول الولادات والتدخلات الطبية بمصحة الرياض – فاس.",
+      subtitle: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تستقبلكِ الدكتورة سناء ملايم بعيادتها في مكاتب منارة فاس (شارع للا عائشة، المدينة الجديدة) للمتابعة النسائية، التوليد والفحص بالصدى.",
       ctaPrimary: "احجزي موعدكِ الآن",
       ctaSecondary: "اكتشفي التخصصات",
       trust1Title: "إصغاء واحترام للخصوصية",
       trust1Text: "استشارات هادئة دون استعجال مع احترام تام لراحتكِ وخصوصيتكِ.",
       trust2Title: "دبلومات باريس سيتي وفاس",
       trust2Text: "الفحص بالصدى للمرأة والجنين، علاج العقم والمساعدة على الإنجاب، والتنظير المهبلي.",
-      trust3Title: "بمصحة الرياض – فاس",
-      trust3Text: "متابعة شاملة للحمل والولادة وتجهيزات طبية متكاملة داخل المصحة.",
-      floatingBadgeLabel: "مصحة الرياض – فاس",
+      trust3Title: "متابعة الحمل والأمومة",
+      trust3Text: "متابعة شاملة للحمل والولادة ورعاية ما بعد الولادة.",
+      floatingBadgeLabel: "المدينة الجديدة – فاس",
       floatingBadgeValue: "الدكتورة سناء ملايم",
       floatingBadgeSub: "الهاتف: \u206605 35 65 65 65\u2069 · استشارات وفحص بالصدى",
       heroImgAlt: "فضاء الاستقبال الهادئ والمشرق لعيادة الدكتورة سناء ملايم بفاس"
@@ -1224,12 +1224,12 @@ window.I18N = {
       languagesLabel: "لغات الاستشارة في العيادة:",
       languagesList: "العربية · Français · English",
       doctorImgAlt: "رسم تحريري لعيادة الدكتورة سناء ملايم، اختصاصية في أمراض النساء والتوليد",
-      suiteImgAlt: "قاعة الفحص بالصدى للمرأة والجنين بمصحة الرياض – فاس",
+      suiteImgAlt: "قاعة الفحص بالصدى للمرأة والجنين بفاس",
       team: [
         {
           role: "اختصاصية في أمراض النساء و التوليد · المدينة الجديدة، فاس",
           name: "الدكتورة سناء ملايم",
-          bio: "خريجة كلية الطب والصيدلة فاس وطبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس. تستقبل مريضاتها بعيادتها الرئيسية (مكاتب منارة فاس، شارع للا عائشة) لأمراض النساء والتوليد، الفحص بالصدى للمرأة والجنين، علاج العقم والمساعدة على الإنجاب، والتنظير المهبلي.",
+          bio: "خريجة كلية الطب والصيدلة فاس وطبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس. تستقبل مريضاتها بعيادتها (مكاتب منارة فاس، شارع للا عائشة) لأمراض النساء والتوليد، الفحص بالصدى للمرأة والجنين، علاج العقم والمساعدة على الإنجاب، والتنظير المهبلي.",
           credentials: [
             "خريجة كلية الطب و الصيدلة فاس",
             "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس",
@@ -1239,13 +1239,13 @@ window.I18N = {
           ]
         },
         {
-          role: "أماكن المزاولة · فاس",
-          name: "العيادة الرئيسية ومصحة الرياض – فاس",
-          bio: "تُجرى الاستشارات المبرمجة والفحوصات بالصدى والتنظير المهبلي في العيادة الرئيسية بالمدينة الجديدة، كما تزاول الدكتورة سناء ملايم بمصحة الرياض – فاس للولادات والعمليات والرعاية السريرية.",
+          role: "العيادة · المدينة الجديدة، فاس",
+          name: "عيادة الدكتورة سناء ملايم — فاس",
+          bio: "تُجرى الاستشارات المبرمجة، الفحوصات بالصدى، تقييمات الخصوبة والتنظير المهبلي في العيادة بالمدينة الجديدة، في فضاء هادئ وعصري يحترم خصوصيتكِ.",
           credentials: [
-            "العيادة الرئيسية: مكتب 2، الطابق الأول، مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس",
+            "العنوان: مكتب 2، الطابق الأول، مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس",
             "الفحص بالصدى للمرأة والجنين والتنظير المهبلي داخل العيادة",
-            "الولادات والتدخلات الطبية بالتنسيق مع مصحة الرياض – فاس",
+            "متابعة شاملة للحمل والولادة والتدخلات الجراحية",
             "للمواعيد والاستفسار — الهاتف: \u206605 35 65 65 65\u2069"
           ]
         }
@@ -1253,7 +1253,7 @@ window.I18N = {
       highlights: [
         { number: "CHU", label: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس" },
         { number: "3 دبلومات", label: "جامعة باريس سيتي (فرنسا) وفاس" },
-        { number: "24/7", label: "استمرارية رعاية الولادة بمصحة الرياض" }
+        { number: "فاس", label: "مكاتب منارة فاس · المدينة الجديدة" }
       ]
     },
 
@@ -1315,12 +1315,12 @@ window.I18N = {
           category: "obstetrique",
           categoryLabel: "الحمل والتوليد",
           title: "متابعة الحمل و التوليد",
-          duration: "مصحة الرياض – فاس",
+          duration: "متابعة الحمل والولادة",
           desc: "مواكبة شهرية للحمل الطبيعي والحمل عالي الخطورة (سكري الحمل، ارتفاع الضغط، حمل التوأم) حتى الولادة وفترة ما بعد الولادة.",
           points: [
             "فحص شهري ومتابعة التحاليل المخبرية",
             "رعاية دقيقة لحالات الحمل عالي الخطورة",
-            "الولادة ومتابعة ما بعد الولادة بمصحة الرياض – فاس"
+            "التحضير للولادة ومتابعة ما بعد الولادة"
           ]
         },
         {
@@ -1477,7 +1477,7 @@ window.I18N = {
           tag: "الحمل",
           readTime: "4",
           title: "متابعة الحمل شهراً بشهر: الفحوصات الأساسية والصدى",
-          excerpt: "من أول فحص لتحديد عمر الحمل حتى الولادة بمصحة الرياض – فاس، إليكِ أهم المحطات.",
+          excerpt: "من أول فحص لتحديد عمر الحمل حتى الولادة، إليكِ أهم المحطات.",
           content: [
             {
               heading: "الفصل الأول (من الأسبوع 1 إلى 14)",
@@ -1499,7 +1499,7 @@ window.I18N = {
               heading: "الفصل الثالث والولادة",
               bullets: [
                 "فحص الصدى للفصل الثالث (بين الأسبوع 31 و34) لتقييم نمو الجنين ووضعيته والمشيمة.",
-                "تقييم ما قبل التخدير وتحضير ملف الولادة بمصحة الرياض – فاس.",
+                "تقييم ما قبل التخدير وتحضير ملف الولادة.",
                 "استشارة ما بعد الولادة للاطمئنان على تعافيكِ واختيار وسيلة تنظيم أسرة مناسبة."
               ]
             }
@@ -1580,7 +1580,7 @@ window.I18N = {
         {
           cat: "pratique",
           q: "أين تقع عيادة الدكتورة سناء ملايم بالتحديد؟",
-          a: "تقع العيادة الرئيسية للدكتورة سناء ملايم في مكتب 2، الطابق الأول، مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس. كما تزاول الولادات والتدخلات الطبية بمصحة الرياض – فاس. الهاتف: \u206605 35 65 65 65\u2069."
+          a: "تقع عيادة الدكتورة سناء ملايم في مكتب 2، الطابق الأول، مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس. الهاتف: \u206605 35 65 65 65\u2069."
         }
       ]
     },
@@ -1588,11 +1588,11 @@ window.I18N = {
     practical: {
       eyebrow: "معلومات عملية والوصول",
       title: "موقع العيادة (المدينة الجديدة، فاس) وإرشادات الطوارئ.",
-      addressTitle: "عنوان العيادة الرئيسية",
+      addressTitle: "عنوان العيادة",
       accessDetails: [
         "مكتب 2، الطابق الأول، مكاتب منارة فاس — شارع للا عائشة، المدينة الجديدة، فاس",
         "موقع مركزي بالمدينة الجديدة سهل الولوج بالسيارة أو سيارة الأجرة الصغيرة",
-        "الولادات والجراحة ومستعجلات التوليد بالتنسيق مع مصحة الرياض – فاس"
+        "متابعة الحمل، الفحص بالصدى، التنظير المهبلي والتوجيه في حالات الطوارئ"
       ],
       directionsBtn: "الاتجاهات عبر خرائط Google",
       hoursTitle: "أوقات الاستشارة التقريبية",
@@ -1603,13 +1603,13 @@ window.I18N = {
         { day: "الخميس", time: "09:00 – 18:00" },
         { day: "الجمعة", time: "09:00 – 18:00" },
         { day: "السبت", time: "09:00 – 13:00" },
-        { day: "الأحد", time: "مستعجلات مصحة الرياض 24/24" }
+        { day: "الأحد", time: "مغلق (الطوارئ 24/24)" }
       ],
       feesTitle: "التغطية الصحية والتعويض",
       feesText: "تسليم أوراق العلاج والملفات الطبية لدى AMO، CNSS، CNOPS والتأمينات الخاصة. للاستفسار: \u206605 35 65 65 65\u2069.",
       emergencyBadge: "إرشادات حالات الطوارئ",
       emergencyTitle: "متى يجب التوجه إلى المستعجلات فوراً دون انتظار؟",
-      emergencyIntro: "خارج أوقات الاستشارة أو عند ملاحظة أي من علامات الإنذار التالية، يُرجى التوجه فوراً إلى مستعجلات مصحة الرياض – فاس أو أقرب قسم لمستعجلات الولادة.",
+      emergencyIntro: "خارج أوقات الاستشارة أو عند ملاحظة أي من علامات الإنذار التالية، يُرجى التوجه فوراً إلى أقرب قسم لمستعجلات الولادة.",
       emergencySignsTitle: "علامات تستدعي الفحص الطبي العاجل فوراً:",
       emergencySigns: [
         "نزيف مهبلي غزير (أثناء الحمل أو خارجه)",
@@ -1619,7 +1619,7 @@ window.I18N = {
       ],
       callSamu: "الإسعاف الطبي SAMU (141)",
       callAmbulance: "الوقاية المدنية (15)",
-      callMaternity: "مصحة الرياض – فاس"
+      callMaternity: "مستعجلات الولادة"
     },
 
     footer: {
@@ -1628,12 +1628,12 @@ window.I18N = {
       btnWhatsapp: "واتساب",
       btnCabinetFixe: "ثابت العيادة",
       btnPerso: "الهاتف النقال",
-      btnClinicUrgence: "طوارئ المصحة",
+      btnClinicUrgence: "الطوارئ",
       btnDirections: "Maps",
       labelWhatsapp: "واتساب العيادة",
       labelCabinetFixe: "الهاتف الثابت للعيادة",
       labelPerso: "الهاتف الشخصي (GSM)",
-      labelClinicUrgence: "الهاتف الثابت لمصحة الرياض – الطوارئ",
+      labelClinicUrgence: "الهاتف الثابت – الطوارئ",
       actionCall: "اتصال",
       actionWhatsapp: "فتح واتساب",
       actionCopy: "نسخ",
