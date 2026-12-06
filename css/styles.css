@@ -65,12 +65,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 150px;
+  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
-  background-color: var(--bg-cream);
+  background-color: var(--bg-white);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 15.5px;
@@ -2827,8 +2827,1478 @@ html[dir="rtl"] .footer-heading {
 }
 
 /* ============================================================================
-   RESPONSIVE BREAKPOINTS
+   GYNOLIFE-INSPIRED CLEAN ARCHITECTURE & DESIGN SYSTEM
+   (Palette prune / rose poudré / or champagne + galerie 3D conservées)
    ============================================================================ */
+.btn--solid-prune {
+  background: var(--sage-primary);
+  color: #ffffff;
+  border: 1px solid var(--sage-primary);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 22px rgba(78, 28, 58, 0.16);
+}
+.btn--solid-prune:hover {
+  background: var(--sage-hover);
+  border-color: var(--gold-primary);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+}
+
+.btn--terra-pill {
+  background: var(--terra-primary);
+  color: #ffffff;
+  border: 1px solid var(--terra-primary);
+  border-radius: var(--radius-pill);
+  padding: 11px 24px;
+}
+.btn--terra-pill:hover {
+  background: var(--terra-deep);
+  border-color: var(--terra-deep);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+}
+
+.btn--hero-pill {
+  background: #ffffff;
+  color: var(--sage-primary);
+  border: 1px solid rgba(111, 39, 76, 0.12);
+  border-radius: var(--radius-pill);
+  padding: 13px 28px;
+  box-shadow: 0 10px 26px rgba(78, 28, 58, 0.11);
+}
+.btn--hero-pill:hover {
+  background: #fdf6f9;
+  border-color: var(--gold-primary);
+  color: var(--sage-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(78, 28, 58, 0.16);
+}
+
+/* --- Sticky 3-Zone Header (Logo gauche · Pilule nav centrée · Contact/CTA/Lang droite) --- */
+.gyn-header {
+  position: sticky;
+  top: 0;
+  z-index: 140;
+  background: rgba(255, 253, 254, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--sage-primary);
+  border-bottom: 1px solid rgba(111, 39, 76, 0.08);
+  box-shadow: none;
+}
+
+.gyn-header.is-scrolled {
+  background: rgba(255, 253, 254, 0.98);
+  border-bottom-color: rgba(111, 39, 76, 0.14);
+  box-shadow: 0 10px 28px rgba(47, 14, 33, 0.07);
+}
+
+.gyn-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 11px;
+  min-height: 72px;
+}
+
+.gyn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.gyn-header .brand-lockup__emblem {
+  height: 44px;
+  width: auto;
+  filter: none;
+}
+
+.gyn-header .brand-lockup__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.gyn-header .brand-lockup__name {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sage-primary);
+  letter-spacing: -0.01em;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.gyn-header .brand-lockup__sub {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+  white-space: nowrap;
+}
+
+/* Center Navigation Pill */
+.gyn-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(111, 39, 76, 0.16);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.gyn-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+html[dir="rtl"] .gyn-nav-link {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.88rem;
+}
+
+.gyn-nav-link:hover,
+.gyn-nav-link.is-current {
+  color: var(--sage-primary);
+  background: var(--sage-soft);
+}
+
+/* Dropdown Nos Actes */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown__toggle {
+  border: 0;
+  background: transparent;
+  padding: 6px 8px 6px 2px;
+  margin-inline-start: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), transform var(--transition);
+}
+.nav-dropdown__toggle:hover {
+  color: var(--sage-primary);
+}
+.nav-dropdown.is-open .nav-dropdown__toggle,
+.nav-dropdown:hover .nav-dropdown__toggle {
+  color: var(--sage-primary);
+}
+.nav-dropdown.is-open .nav-dropdown__toggle svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-start: 0;
+  min-width: 310px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(111, 39, 76, 0.14);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 160;
+}
+
+.nav-dropdown:hover .nav-dropdown__menu,
+.nav-dropdown:focus-within .nav-dropdown__menu,
+.nav-dropdown.is-open .nav-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-dropdown__item {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+.nav-dropdown__item:hover,
+.nav-dropdown__item.is-current {
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  font-weight: 600;
+}
+
+/* Header Right Zone */
+.gyn-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.gyn-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.gyn-phone-link svg {
+  color: var(--sage-primary);
+}
+.gyn-phone-link:hover {
+  color: var(--sage-primary);
+}
+
+.btn--nav-outline {
+  border: 1.5px solid var(--sage-primary);
+  background: transparent;
+  color: var(--sage-primary);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn--nav-outline:hover {
+  background: var(--sage-primary);
+  color: #ffffff;
+}
+
+/* Highly Visible Globe + Language Pill */
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 5px 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-soft);
+  border: 1px solid rgba(111, 39, 76, 0.22);
+  flex-shrink: 0;
+}
+
+.lang-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage-primary);
+  margin-inline-end: 2px;
+}
+.lang-pill__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.lang-pill .lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--sage-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  line-height: 1.1;
+  transition: background-color var(--transition), color var(--transition);
+}
+.lang-pill .lang-btn:hover {
+  background: rgba(111, 39, 76, 0.12);
+}
+.lang-pill .lang-btn.is-active {
+  background: var(--sage-primary);
+  color: #ffffff;
+}
+
+/* Mobile Toggle on light header */
+.gyn-header .menu-toggle {
+  border: 1.5px solid rgba(111, 39, 76, 0.28);
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  flex-shrink: 0;
+}
+.gyn-header .menu-toggle__line {
+  background: var(--sage-primary);
+}
+
+/* Off-Canvas Mobile Drawer */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(38, 20, 31, 0.48);
+  backdrop-filter: blur(4px);
+}
+.mobile-drawer-backdrop[hidden] {
+  display: none;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(88vw, 380px);
+  z-index: 220;
+  background: #ffffff;
+  box-shadow: -16px 0 44px rgba(38, 20, 31, 0.18);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 28px;
+  overflow-y: auto;
+}
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.mobile-drawer__head .brand-lockup__emblem {
+  height: 40px;
+}
+.mobile-drawer__head .brand-lockup__name {
+  font-size: 1rem;
+  color: var(--sage-primary);
+}
+.mobile-drawer__head .brand-lockup__sub {
+  font-size: 0.5rem;
+  color: var(--terra-deep);
+}
+
+.mobile-drawer__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.mobile-drawer__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 18px;
+  flex: 1;
+}
+
+.mobile-drawer__nav .mobile-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  cursor: pointer;
+  text-align: start;
+}
+.mobile-drawer__nav .mobile-nav__link.is-current,
+.mobile-drawer__nav .mobile-nav__link:hover {
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+}
+
+.mobile-acts-list {
+  display: grid;
+  gap: 2px;
+  padding: 4px 0 8px 14px;
+}
+.mobile-acts-list[hidden] {
+  display: none;
+}
+
+.mobile-acts-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.mobile-acts-link:hover,
+.mobile-acts-link.is-current {
+  background: var(--bg-silk);
+  color: var(--sage-primary);
+  font-weight: 600;
+}
+
+.mobile-drawer__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.lang-pill--mobile {
+  justify-content: center;
+  padding: 6px 10px;
+}
+.lang-pill--mobile .lang-btn {
+  flex: 1;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+/* --- 1. HERO SPLIT (Style gynolife.ma + Palette prune/rose poudré) --- */
+.gyn-hero {
+  background: linear-gradient(125deg, #f5e2eb 0%, #fffdfe 52%, #efe4ef 100%);
+  padding-block: clamp(36px, 5vw, 72px);
+  border-bottom: 1px solid rgba(111, 39, 76, 0.06);
+}
+
+.gyn-hero__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.gyn-hero__title {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--sage-primary);
+}
+
+.gyn-hero__role {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1.15vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+}
+
+.gyn-hero__acts {
+  margin: 0 0 28px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-primary);
+  max-width: 58ch;
+}
+
+.gyn-hero__cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-visual {
+  margin: 0;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid var(--gold-hairline);
+  box-shadow: 0 22px 54px rgba(78, 28, 58, 0.14);
+  background: var(--bg-silk);
+}
+
+.hero-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-visual.hero-visual--cutout {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+}
+.hero-visual.hero-visual--cutout img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* --- 2. ABOUT SECTION (Centrée sur fond blanc) --- */
+.gyn-about {
+  background: var(--bg-white);
+  padding-block: clamp(54px, 7vw, 88px);
+}
+
+.gyn-about__inner {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gyn-about__title {
+  margin: 0 0 20px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+}
+
+.gyn-about__text {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.gyn-about__signature {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--terra-deep);
+}
+
+.gyn-about__rule {
+  width: 48px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--terra-primary);
+}
+
+/* --- 3 & 4 & 6. MACRO ROUNDED CONTAINERS (38px radius) --- */
+.gyn-macro-section {
+  padding-block: 16px 32px;
+}
+.gyn-macro-section--last {
+  padding-bottom: clamp(48px, 6vw, 78px);
+}
+
+.gyn-macro-box {
+  border-radius: 38px;
+  padding: clamp(34px, 4.5vw, 56px) clamp(20px, 4vw, 48px);
+}
+
+.gyn-macro-box--gallery {
+  background: linear-gradient(180deg, #f8edf2 0%, #fdf9fb 100%);
+  border: 1px solid rgba(111, 39, 76, 0.08);
+  overflow: hidden;
+}
+
+.gyn-macro-box--acts {
+  background: linear-gradient(180deg, #f3e4ec 0%, #faf5f8 100%);
+  border: 1px solid rgba(111, 39, 76, 0.08);
+}
+
+.gyn-macro-box--faq {
+  background: #f6eff3;
+  border: 1px solid rgba(111, 39, 76, 0.08);
+}
+
+.gyn-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: clamp(26px, 3.5vw, 38px);
+}
+
+.gyn-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sage-primary);
+}
+.gyn-eyebrow--terra {
+  color: var(--terra-deep);
+}
+
+.gyn-section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.gyn-section-sub {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+/* 4x2 Grid of 8 Acts */
+.gyn-acts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.gyn-act-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 30px 18px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #742a50 0%, #581d3c 100%);
+  border: 1px solid rgba(197, 162, 103, 0.3);
+  color: #ffffff;
+  min-height: 184px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.gyn-act-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 16px 36px rgba(78, 28, 58, 0.24);
+}
+
+.gyn-act-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+}
+.gyn-act-card__icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.gyn-act-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+/* --- 5. BOOKING & URGENCY SPLIT (50/50) --- */
+.gyn-booking-split {
+  padding-block: clamp(24px, 4vw, 44px);
+}
+
+.gyn-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gyn-split-media {
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(111, 39, 76, 0.1);
+  background: var(--bg-silk);
+  min-height: 360px;
+}
+.gyn-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gyn-split-card {
+  border-radius: 32px;
+  background: linear-gradient(180deg, #f5e6ee 0%, #fcf7fa 100%);
+  border: 1px solid rgba(111, 39, 76, 0.1);
+  padding: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.gyn-pin-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--sage-primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(111, 39, 76, 0.2);
+}
+.gyn-pin-badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+.gyn-split-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  max-width: 34ch;
+}
+
+.gyn-split-card__addr {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.gyn-split-emergency {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(111, 39, 76, 0.14);
+}
+
+.gyn-split-emergency__lead {
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--terra-deep);
+}
+
+.gyn-split-emergency__note {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.gyn-split-emergency__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sage-primary);
+}
+.gyn-split-emergency__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gyn-split-emergency__list a:hover {
+  text-decoration: underline;
+}
+
+/* --- 6. HOME FAQ ACCORDION (Style gynolife.ma: bordures 1px, +/- à gauche) --- */
+.gyn-faq-list {
+  max-width: 860px;
+  margin-inline: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.gyn-faq-item {
+  border: 1px solid rgba(111, 39, 76, 0.24);
+  background: transparent;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.gyn-faq-item.is-open {
+  background: #ffffff;
+  border-color: var(--sage-primary);
+}
+
+.gyn-faq-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: start;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.gyn-faq-symbol {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sage-primary);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gyn-faq-panel {
+  padding: 0 20px 18px 52px;
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+html[dir="rtl"] .gyn-faq-panel {
+  padding: 0 52px 18px 20px;
+}
+.gyn-faq-panel p {
+  margin: 0;
+}
+
+/* --- FOOTER 3 COLONNES + BARRE COPYRIGHT --- */
+.gyn-footer {
+  background: #ffffff;
+  border-top: 1px solid rgba(111, 39, 76, 0.14);
+  color: var(--ink-secondary);
+  padding-block: 44px 24px;
+}
+
+.gyn-footer__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.15fr;
+  gap: 32px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(111, 39, 76, 0.1);
+}
+
+.gyn-footer__heading {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.gyn-footer__address {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.gyn-footer__address strong {
+  color: var(--ink-primary);
+}
+
+.gyn-footer__hours {
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.gyn-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gyn-social-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+.gyn-social-circle svg {
+  width: 18px;
+  height: 18px;
+}
+.gyn-social-circle:hover {
+  background: var(--sage-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.gyn-footer__phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.gyn-footer__phone {
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--sage-primary);
+  direction: ltr;
+  unicode-bidi: isolate;
+  width: fit-content;
+}
+.gyn-footer__phone:hover {
+  color: var(--terra-deep);
+}
+
+.gyn-footer__wa-line {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.gyn-footer__wa-line:hover {
+  color: var(--sage-primary);
+}
+
+.gyn-footer__col--links {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gyn-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.gyn-footer__links a {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  transition: color var(--transition);
+}
+.gyn-footer__links a:hover {
+  color: var(--sage-primary);
+}
+
+.gyn-footer .footer-qr-img {
+  width: 108px;
+  background: var(--sage-primary);
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.gyn-footer__bottom {
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.gyn-footer__bottom p {
+  margin: 0;
+}
+
+/* --- FLOATING WHATSAPP BUTTON (En bas à droite, vert officiel) --- */
+.floating-wa {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  z-index: 170;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.36);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+.floating-wa svg {
+  width: 30px;
+  height: 30px;
+}
+.floating-wa:hover {
+  background: #20bd5a;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.48);
+}
+
+/* --- SUB-PAGES: LA GYNÉCOLOGUE (cabinet.html) --- */
+.doctor-hero {
+  background: linear-gradient(180deg, #f5e5ed 0%, #fcf7fa 100%);
+  padding-block: clamp(40px, 5vw, 70px);
+  text-align: center;
+}
+
+.doctor-hero__photo {
+  width: min(100%, 420px);
+  margin: 0 auto 28px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--gold-hairline);
+  box-shadow: var(--shadow-md);
+}
+.doctor-hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.doctor-hero__title {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  color: var(--sage-primary);
+  line-height: 1.15;
+}
+
+.doctor-hero__subtitle {
+  margin: 0 auto 18px;
+  max-width: 64ch;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.doctor-hero__quote {
+  margin: 0 auto 22px;
+  max-width: 58ch;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-style: italic;
+  color: var(--terra-deep);
+}
+
+.doctor-hero__actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.doctor-parcours {
+  background: var(--bg-white);
+  padding-block: clamp(46px, 6vw, 76px);
+}
+
+.practice__stats--wide {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 36px;
+}
+
+.doctor-parcours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.parcours-col {
+  background: #faf3f7;
+  border: 1px solid rgba(111, 39, 76, 0.1);
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.parcours-col__title {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  color: var(--terra-deep);
+}
+
+.parcours-col__bio {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.parcours-col__list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.doctor-parcours__cta {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* --- SUB-PAGE: ACTE ÉDITORIAL (acte.html) --- */
+.acte-section {
+  background: var(--bg-white);
+  padding-block: clamp(36px, 5vw, 68px);
+}
+
+.acte-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+.acte-breadcrumb a:hover {
+  color: var(--sage-primary);
+  text-decoration: underline;
+}
+
+.acte-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.acte-title {
+  margin: 14px 0 14px;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.acte-lead {
+  margin: 0 auto;
+  max-width: 64ch;
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+}
+
+.acte-block {
+  margin-bottom: 34px;
+}
+.acte-block h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--terra-deep);
+}
+.acte-block p {
+  margin: 0 0 10px;
+  color: var(--ink-secondary);
+}
+
+.acte-points {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 9px;
+  color: var(--ink-primary);
+}
+
+.acte-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.acte-steps li {
+  background: #faf3f7;
+  border: 1px solid rgba(111, 39, 76, 0.1);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.acte-steps strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sage-primary);
+}
+.acte-steps p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.acte-cta-box {
+  text-align: center;
+  padding-block: 18px 36px;
+}
+
+.acte-others {
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+.acte-others h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+.acte-others__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acte-other-pill {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(111, 39, 76, 0.18);
+  background: #faf3f7;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage-primary);
+  transition: background-color var(--transition), color var(--transition);
+}
+.acte-other-pill:hover {
+  background: var(--sage-primary);
+  color: #ffffff;
+}
+
+/* --- SUB-PAGE: CONTACT & RDV (rendez-vous.html) --- */
+.contact-hero-section {
+  background: linear-gradient(125deg, #f5e2eb 0%, #fffdfe 55%, #efe4ef 100%);
+  padding-block: clamp(36px, 5vw, 66px);
+}
+
+.contact-hero-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.contact-hero__title {
+  margin: 0 0 10px;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--sage-primary);
+}
+
+.contact-hero__subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+}
+
+.contact-hero-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-info-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(111, 39, 76, 0.12);
+  border-radius: 28px;
+  padding: clamp(24px, 3vw, 34px);
+}
+
+.contact-info__heading {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sage-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.contact-info__address {
+  margin: 0 0 20px;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+.contact-info__sub {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.hours-list--compact {
+  margin: 0 0 20px;
+}
+
+.contact-quick-links {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.contact-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(111, 39, 76, 0.12);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.contact-quick-item svg {
+  color: var(--sage-primary);
+  flex-shrink: 0;
+}
+.contact-quick-item__meta {
+  margin-inline-start: auto;
+  font-size: 0.82rem;
+  color: var(--sage-primary);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.contact-quick-item:hover {
+  border-color: var(--sage-primary);
+  transform: translateY(-1px);
+}
+
+.contact-info__cta-row {
+  margin-bottom: 18px;
+}
+
+.contact-fees-note {
+  padding-top: 14px;
+  border-top: 1px solid rgba(111, 39, 76, 0.12);
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+.contact-fees-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-primary);
+}
+.contact-fees-note p {
+  margin: 0;
+}
+
+.contact-form-card {
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid rgba(111, 39, 76, 0.12);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-map-block {
+  margin-bottom: 28px;
+}
+.access-list--inline {
+  margin-bottom: 16px;
+}
+.map-frame--wide {
+  height: 360px;
+  border-radius: 22px;
+}
+.map-frame--wide iframe {
+  height: 100%;
+}
+
+.specialty-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.specialty-card__details-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--terra-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.specialty-card__details-link:hover {
+  color: var(--sage-primary);
+}
+
+/* --- RESPONSIVE BREAKPOINTS FOR GYNOLIFE ARCHITECTURE --- */
+@media (max-width: 1120px) {
+  .gyn-nav-pill,
+  .gyn-phone-link,
+  .lang-pill--header {
+    display: none;
+  }
+  .gyn-header .menu-toggle {
+    display: inline-flex;
+  }
+  .gyn-acts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gyn-hero__grid,
+  .gyn-split-grid,
+  .doctor-parcours-grid,
+  .gyn-footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .practice__stats--wide,
+  .acte-steps {
+    grid-template-columns: 1fr;
+  }
+  .gyn-hero__content {
+    text-align: center;
+  }
+  .gyn-hero__acts {
+    margin-inline: auto;
+  }
+  .gyn-hero__cta-wrap {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .btn--nav-outline {
+    display: none;
+  }
+  .gyn-acts-grid {
+    grid-template-columns: 1fr;
+  }
+  .gyn-macro-box {
+    border-radius: 26px;
+    padding-inline: 16px;
+  }
+  .gyn-footer__col--links {
+    flex-direction: column;
+  }
+  .floating-wa {
+    width: 52px;
+    height: 52px;
+    bottom: 16px;
+    inset-inline-end: 16px;
+  }
+}
+
 @media (max-width: 1024px) {
   .main-nav--centered {
     display: none;

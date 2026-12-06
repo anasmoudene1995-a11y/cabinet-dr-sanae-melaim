@@ -3,66 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr Sanae Melaim — Le Cabinet &amp; Parcours · Ville Nouvelle, Fès</title>
+  <title>Dr Sanae Melaim — La Gynécologue &amp; Parcours · Ville Nouvelle, Fès</title>
   <meta name="description" content="Parcours universitaire et diplômes du Dr Sanae Melaim, Gynécologue Obstétricienne à Fès (Ville Nouvelle)." />
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body data-page="cabinet">
   <div id="site-chrome-header"></div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero__inner reveal">
-          <p class="eyebrow">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span data-i18n="practice.eyebrow">Le Médecin &amp; Le Cabinet</span>
-          </p>
-          <h1 class="page-hero__title" data-i18n="practice.title">Une expertise universitaire au service de la santé des femmes à Fès.</h1>
-          <p class="page-hero__subtitle" data-i18n="practice.lead"></p>
+    <!-- Bandeau présentation centré -->
+    <section class="doctor-hero">
+      <div class="container container--narrow">
+        <div class="doctor-hero__inner reveal">
+          <figure class="doctor-hero__photo">
+            <img
+              src="assets/images/cabinet-bureau.jpg"
+              alt="Bureau de consultation du Dr Sanae Melaim à Fès"
+              data-i18n-alt="hero.heroImgAlt"
+              width="900"
+              height="675"
+            />
+          </figure>
+
+          <h1 class="doctor-hero__title" data-i18n="practice.heroGreeting">Je suis Dr Sanae Melaim</h1>
+          <p class="doctor-hero__subtitle" data-i18n="practice.lead"></p>
+          <blockquote class="doctor-hero__quote" data-i18n="practice.philosophyQuote"></blockquote>
+
+          <div class="languages-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="practice.languagesLabel">Langues de consultation :</span>
+            <strong data-i18n="practice.languagesList">العربية · Français · English</strong>
+          </div>
+
+          <div class="doctor-hero__actions">
+            <a href="#parcours" class="btn btn--hero-pill">
+              <span data-i18n="practice.scrollCta">Mon Parcours</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Parcours & Diplômes en 2 colonnes -->
+    <section class="doctor-parcours" id="parcours">
       <div class="container">
-        <div class="practice__grid">
-          <div class="practice__media reveal">
-            <figure class="portrait-frame">
-              <img
-                src="assets/images/cabinet-bureau.jpg"
-                alt="Bureau de consultation du Dr Sanae Melaim, Gynécologue Obstétricienne à Fès"
-                data-i18n-alt="practice.doctorImgAlt"
-                style="aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% center;"
-              />
-            </figure>
+        <div class="practice__stats practice__stats--wide reveal" id="practice-stats">
+          <!-- Hydraté par JS -->
+        </div>
 
-            <div class="practice__stats" id="practice-stats">
-              <!-- Hydrated by JS -->
-            </div>
+        <div class="doctor-parcours-grid reveal">
+          <div class="parcours-col" id="parcours-diplomas">
+            <!-- Hydraté par JS -->
           </div>
-
-          <div class="practice__content reveal">
-            <blockquote class="editorial-quote" data-i18n="practice.philosophyQuote"></blockquote>
-
-            <div class="languages-pill">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span data-i18n="practice.languagesLabel">Langues de consultation :</span>
-              <strong data-i18n="practice.languagesList">العربية · Français · English</strong>
-            </div>
-
-            <div class="team-list" id="team-list">
-              <!-- Hydrated by JS -->
-            </div>
-
-            <div class="section__footer-cta" style="text-align: start;">
-              <a href="rendez-vous.html" class="btn btn--primary btn--lg" data-i18n="nav.bookCta">Prendre rendez-vous</a>
-            </div>
+          <div class="parcours-col" id="parcours-experience">
+            <!-- Hydraté par JS -->
           </div>
+        </div>
+
+        <div class="doctor-parcours__cta reveal">
+          <a href="rendez-vous.html" class="btn btn--solid-prune btn--lg" data-i18n="nav.bookCta">Consultation sur RDV</a>
+          <a href="specialites.html" class="btn btn--outline btn--lg" data-i18n="hero.ctaSecondary">Découvrir nos spécialités</a>
         </div>
       </div>
     </section>
@@ -70,7 +75,7 @@
 
   <div id="site-chrome-footer"></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

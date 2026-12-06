@@ -51,11 +51,21 @@
   }
 
   /* --------------------------------------------------------------------------
-   * Shared Layout Shell (Top Bar, Sticky Navbar, Footer, Floating CTA)
+   * Shared Layout Shell (Sticky 3-Zone Header, Off-Canvas Drawer, Footer, Floating WA)
    * -------------------------------------------------------------------------- */
+  function buildDefaultWhatsAppHref(lang) {
+    const msg =
+      lang === "ar"
+        ? "السلام عليكم، أرغب في حجز موعد بعيادة الدكتورة سناء ملايم."
+        : lang === "en"
+        ? "Hello, I would like to book an appointment with Dr Sanae Melaim."
+        : "Bonjour, je souhaite prendre rendez-vous au cabinet du Dr Sanae Melaim.";
+    return buildWhatsAppUrl(msg);
+  }
+
   function renderBrandLockup(variantClass = "") {
     return `
-      <span class="brand-lockup ${variantClass}">
+      <span class="brand-lockup gyn-brand ${variantClass}">
         <img
           src="assets/images/logo-emblem.png"
           alt=""
@@ -66,16 +76,22 @@
         />
         <span class="brand-lockup__text">
           <strong class="brand-lockup__name" data-i18n="nav.brandName">Dr Sanae Melaim</strong>
-          <span class="brand-lockup__divider" aria-hidden="true">
-            <svg class="brand-lockup__lotus" viewBox="0 0 28 18" fill="none">
-              <path d="M14 16C14 16 10 10.5 14 2C18 10.5 14 16 14 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M13 15.5C9.5 14.5 5 11.5 3.5 6.5C8 7 11.5 10.5 13 15.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="M15 15.5C18.5 14.5 23 11.5 24.5 6.5C20 7 16.5 10.5 15 15.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-            </svg>
-          </span>
           <span class="brand-lockup__sub" data-i18n="nav.logoSub">GYNÉCOLOGIE - OBSTÉTRIQUE</span>
         </span>
       </span>
+    `;
+  }
+
+  function renderLangPill(extraClass = "") {
+    return `
+      <div class="lang-pill ${extraClass}" role="group" aria-label="Langue">
+        <span class="lang-pill__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+      </div>
     `;
   }
 
@@ -83,139 +99,158 @@
     const headerMount = document.getElementById("site-chrome-header");
     if (headerMount) {
       const active = (id) => (state.page === id ? "is-current" : "");
+      const actsActive = state.page === "specialites" || state.page === "acte" ? "is-current" : "";
       headerMount.innerHTML = `
         <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
-        <header class="site-header" id="site-header">
-          <div class="container header__centered">
-            <div class="header__top-row">
-              <div class="header__side header__side--start" aria-hidden="true"></div>
+        <header class="site-header gyn-header" id="site-header">
+          <div class="container gyn-header__bar">
+            <a href="index.html" class="brand" aria-label="Accueil - Dr Sanae Melaim — Gynécologie - Obstétrique">
+              ${renderBrandLockup()}
+            </a>
 
-              <a href="index.html" class="brand brand--centered" aria-label="Accueil - Dr Sanae Melaim — Gynécologie - Obstétrique">
-                ${renderBrandLockup()}
+            <nav class="gyn-nav-pill" aria-label="Navigation principale">
+              <a href="index.html" class="gyn-nav-link ${active("home")}" data-i18n="nav.home">Accueil</a>
+              <a href="cabinet.html" class="gyn-nav-link ${active("cabinet")}" data-i18n="nav.practice">La Gynécologue</a>
+              <div class="nav-dropdown" id="nav-acts-dropdown">
+                <a href="specialites.html" class="gyn-nav-link ${actsActive}" data-i18n="nav.specialties">Nos Actes</a>
+                <button type="button" class="nav-dropdown__toggle" id="nav-acts-toggle" aria-expanded="false" aria-controls="nav-acts-menu" aria-label="Afficher la liste des actes">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="nav-dropdown__menu" id="nav-acts-menu" role="menu"></div>
+              </div>
+              <a href="rendez-vous.html" class="gyn-nav-link ${active("rendez-vous")}" data-i18n="nav.contact">Contact</a>
+            </nav>
+
+            <div class="gyn-header__actions">
+              <a class="gyn-phone-link" data-config-href="phoneHref" href="tel:+212535656565">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span data-config-text="phoneDisplay">05 35 65 65 65</span>
               </a>
 
-              <div class="header__side header__side--end">
-                <a href="rendez-vous.html" class="btn btn--primary btn--sm" data-i18n="nav.bookCta">Prendre rendez-vous</a>
-                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
-                  <span class="menu-toggle__line"></span>
-                  <span class="menu-toggle__line"></span>
-                  <span class="menu-toggle__line"></span>
-                </button>
-              </div>
-            </div>
+              <a href="rendez-vous.html" class="btn btn--nav-outline" data-i18n="nav.bookCta">Consultation sur RDV</a>
 
-            <nav class="main-nav main-nav--centered" aria-label="Navigation principale">
-              <a href="index.html" class="nav-link ${active("home")}" data-i18n="nav.home">Accueil</a>
-              <a href="cabinet.html" class="nav-link ${active("cabinet")}" data-i18n="nav.practice">Le Cabinet</a>
-              <a href="specialites.html" class="nav-link ${active("specialites")}" data-i18n="nav.specialties">Spécialités</a>
-              <a href="conseils.html" class="nav-link ${active("conseils")}" data-i18n="nav.articles">Conseils &amp; FAQ</a>
-              <a href="rendez-vous.html#infos" class="nav-link ${active("rendez-vous")}" data-i18n="nav.practical">Accès &amp; Urgences</a>
-            </nav>
-          </div>
+              ${renderLangPill("lang-pill--header")}
 
-          <div class="mobile-menu" id="mobile-menu" hidden>
-            <div class="container mobile-menu__inner">
-              <nav class="mobile-nav" aria-label="Navigation mobile">
-                <a href="index.html" class="mobile-nav__link" data-i18n="nav.home">Accueil</a>
-                <a href="cabinet.html" class="mobile-nav__link" data-i18n="nav.practice">Le Cabinet</a>
-                <a href="specialites.html" class="mobile-nav__link" data-i18n="nav.specialties">Spécialités</a>
-                <a href="conseils.html" class="mobile-nav__link" data-i18n="nav.articles">Conseils &amp; FAQ</a>
-                <a href="rendez-vous.html#urgences" class="mobile-nav__link" data-i18n="topBar.urgencyLink">Urgences</a>
-              </nav>
-              <div class="mobile-menu__footer">
-                <a href="rendez-vous.html" class="btn btn--primary btn--full" data-i18n="nav.bookCta">Prendre rendez-vous</a>
-              </div>
+              <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+                <span class="menu-toggle__line"></span>
+                <span class="menu-toggle__line"></span>
+                <span class="menu-toggle__line"></span>
+              </button>
             </div>
           </div>
         </header>
+
+        <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
+        <aside class="mobile-drawer" id="mobile-menu" aria-label="Navigation mobile" hidden>
+          <div class="mobile-drawer__head">
+            ${renderBrandLockup("brand-lockup--compact")}
+            <button type="button" class="mobile-drawer__close" id="mobile-menu-close" aria-label="Fermer le menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <nav class="mobile-drawer__nav">
+            <a href="index.html" class="mobile-nav__link ${active("home")}" data-i18n="nav.home">Accueil</a>
+            <a href="cabinet.html" class="mobile-nav__link ${active("cabinet")}" data-i18n="nav.practice">La Gynécologue</a>
+            <div class="mobile-acts-group">
+              <button type="button" class="mobile-nav__link mobile-acts-trigger" id="mobile-acts-toggle" aria-expanded="false" aria-controls="mobile-acts-list">
+                <span data-i18n="nav.specialties">Nos Actes</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <div class="mobile-acts-list" id="mobile-acts-list" hidden></div>
+            </div>
+            <a href="conseils.html" class="mobile-nav__link ${active("conseils")}" data-i18n="nav.articles">Conseils &amp; FAQ</a>
+            <a href="rendez-vous.html" class="mobile-nav__link ${active("rendez-vous")}" data-i18n="nav.contact">Contact</a>
+          </nav>
+
+          <div class="mobile-drawer__foot">
+            ${renderLangPill("lang-pill--mobile")}
+            <a href="rendez-vous.html" class="btn btn--solid-prune btn--full" data-i18n="nav.bookCta">Consultation sur RDV</a>
+          </div>
+        </aside>
       `;
     }
 
     const footerMount = document.getElementById("site-chrome-footer");
     if (footerMount) {
       footerMount.innerHTML = `
-        <footer class="site-footer site-footer--essential">
+        <footer class="site-footer gyn-footer">
           <div class="container">
-            <div class="footer-essential-grid">
-              <!-- 1. Adresse -->
-              <div class="footer-col">
-                <h4 class="footer-heading" data-i18n="footer.addressTitle">Adresse</h4>
-                <p class="footer-address">
+            <div class="gyn-footer__grid">
+              <!-- Colonne 1 : Adresse, horaires & réseaux -->
+              <div class="gyn-footer__col">
+                <h4 class="gyn-footer__heading" data-i18n="footer.addressTitle">Adresse</h4>
+                <p class="gyn-footer__address">
                   <strong data-config-text="addressLine1">Bureau 2, 1er étage, Makatib Manarat Fès</strong><br />
                   <span data-config-text="addressLine2">Avenue Lalla Aïcha, Ville Nouvelle, Fès</span>
                 </p>
-                <a class="contact-icon-btn" data-config-href="googleMapsUrl" href="https://www.google.com/maps/search/?api=1&amp;query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes" target="_blank" rel="noopener noreferrer">
-                  <span class="contact-icon-btn__circle" aria-hidden="true">
-                    <img src="assets/images/google-maps.svg" alt="" width="34" height="34" />
-                  </span>
-                  <span class="contact-icon-btn__label" data-i18n="footer.btnDirections">Itinéraire</span>
-                </a>
+                <p class="gyn-footer__hours" data-i18n="footer.hoursShort">Lun – Ven : 9h00 – 18h00 · Sam : 9h00 – 13h00</p>
+
+                <div class="gyn-footer__socials">
+                  <a class="gyn-social-circle" data-config-href="instagramUrl" href="https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sanae.melaim">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  </a>
+                  <a class="gyn-social-circle" id="footer-wa-icon" href="${escapeHtml(buildDefaultWhatsAppHref(state.lang))}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.44 1.33-2 1.42-.51.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.44 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+                  </a>
+                  <a class="gyn-social-circle" data-config-href="googleMapsUrl" href="https://www.google.com/maps/search/?api=1&amp;query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </a>
+                </div>
               </div>
 
-              <!-- 2. Contact interactif par icônes (WhatsApp, Fixe, GSM, Urgences) -->
-              <div class="footer-col">
-                <h4 class="footer-heading" data-i18n="footer.contactTitle">Contact &amp; Urgences</h4>
-                <div class="footer-contact-icons" role="group" aria-label="Moyens de contact">
-                  <button type="button" class="contact-icon-btn contact-icon-btn--wa" data-contact-key="whatsapp" aria-expanded="false">
-                    <span class="contact-icon-btn__circle" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.44 1.33-2 1.42-.51.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.44 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
-                    </span>
-                    <span class="contact-icon-btn__label" data-i18n="footer.btnWhatsapp">WhatsApp</span>
-                  </button>
+              <!-- Colonne 2 : Contact & RDV -->
+              <div class="gyn-footer__col">
+                <h4 class="gyn-footer__heading" data-i18n="footer.contactTitle">Contact &amp; Urgences</h4>
+                <div class="gyn-footer__phones">
+                  <a class="gyn-footer__phone" data-config-href="phoneHref" href="tel:+212535656565">
+                    <span data-config-text="phoneDisplay">05 35 65 65 65</span>
+                  </a>
+                  <a class="gyn-footer__wa-line" id="footer-wa-text" href="${escapeHtml(buildDefaultWhatsAppHref(state.lang))}" target="_blank" rel="noopener noreferrer">
+                    WhatsApp : <span data-config-text="whatsappDisplay">06 55 37 71 26</span>
+                  </a>
+                </div>
+                <a href="rendez-vous.html" class="btn btn--terra-pill" data-i18n="nav.bookCta">Consultation sur RDV</a>
+              </div>
 
-                  <!-- « Fixe Cabinet » et « GSM » : affichés seulement si le numéro est renseigné dans CLINIC_CONFIG -->
-                  ${CONFIG.cabinetFixeHref ? `
-                  <button type="button" class="contact-icon-btn" data-contact-key="fixe" aria-expanded="false">
-                    <span class="contact-icon-btn__circle" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </span>
-                    <span class="contact-icon-btn__label" data-i18n="footer.btnCabinetFixe">Fixe Cabinet</span>
-                  </button>
-                  ` : ""}
-
-                  ${CONFIG.phonePersoHref ? `
-                  <button type="button" class="contact-icon-btn" data-contact-key="gsm" aria-expanded="false">
-                    <span class="contact-icon-btn__circle" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.4" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="contact-icon-btn__label" data-i18n="footer.btnPerso">GSM</span>
-                  </button>
-                  ` : ""}
-
-                  <button type="button" class="contact-icon-btn contact-icon-btn--urgent" data-contact-key="urgence" aria-expanded="false">
-                    <span class="contact-icon-btn__circle" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
-                    </span>
-                    <span class="contact-icon-btn__label" data-i18n="footer.btnClinicUrgence">Urgences</span>
-                  </button>
+              <!-- Colonne 3 : Liens utiles + QR Instagram -->
+              <div class="gyn-footer__col gyn-footer__col--links">
+                <div>
+                  <h4 class="gyn-footer__heading" data-i18n="footer.linksTitle">Liens Utiles</h4>
+                  <ul class="gyn-footer__links">
+                    <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+                    <li><a href="cabinet.html" data-i18n="nav.practice">La Gynécologue</a></li>
+                    <li><a href="specialites.html" data-i18n="nav.specialties">Nos Actes</a></li>
+                    <li><a href="conseils.html" data-i18n="nav.articles">Conseils &amp; FAQ</a></li>
+                    <li><a href="rendez-vous.html" data-i18n="nav.contact">Contact</a></li>
+                  </ul>
                 </div>
 
-                <!-- Panneau qui révèle le numéro au clic -->
-                <div class="footer-contact-reveal" id="footer-contact-reveal" hidden></div>
-              </div>
-
-              <!-- 3. Code QR Instagram seul (vectoriel haute netteté 100% scannable) -->
-              <div class="footer-col footer-col--qr">
-                <h4 class="footer-heading" data-i18n="footer.qrTitle">Instagram</h4>
                 <a class="footer-qr-bare" data-config-href="instagramUrl" href="https://www.instagram.com/sanae.melaim?bqrl=MzU0eWZmOXo4N2xl" target="_blank" rel="noopener noreferrer" aria-label="Scanner ou ouvrir Instagram @sanae.melaim">
-                  <img src="assets/images/qr-instagram.svg" alt="Code QR Instagram @sanae.melaim" class="footer-qr-img" width="136" height="156" />
+                  <img src="assets/images/qr-instagram.svg" alt="Code QR Instagram @sanae.melaim" class="footer-qr-img" width="112" height="128" />
                 </a>
               </div>
             </div>
 
-            <div class="footer-essential-bottom">
-              <p>© <span id="current-year">2026</span> <span data-i18n="nav.brandName">Dr Sanae Melaim</span> — <span data-i18n="footer.rights">Tous droits réservés.</span></p>
-              <span class="lang-switcher lang-switcher--discreet" role="group" aria-label="Langue">
-                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-                <span aria-hidden="true">·</span>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-                <span aria-hidden="true">·</span>
-                <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
-              </span>
+            <div class="gyn-footer__bottom">
+              <p>© <span id="current-year">2026</span> <span data-i18n="nav.brandName">Dr Sanae Melaim</span> — <span data-i18n="nav.brandSub">Gynécologue Obstétricienne · Fès</span>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
             </div>
           </div>
         </footer>
+
+        <!-- Bouton flottant WhatsApp (présent sur toutes les pages) -->
+        <a
+          id="floating-wa"
+          class="floating-wa"
+          href="${escapeHtml(buildDefaultWhatsAppHref(state.lang))}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Écrire sur WhatsApp"
+          title="WhatsApp — 06 55 37 71 26"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.44 1.33-2 1.42-.51.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.44 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+        </a>
       `;
     }
   }
@@ -256,6 +291,7 @@
   function getPageTitle(dict) {
     if (state.page === "cabinet") return dict.pages.cabinetTitle;
     if (state.page === "specialites") return dict.pages.specialtiesTitle;
+    if (state.page === "acte") return dict.pages.acteTitle;
     if (state.page === "conseils") return dict.pages.conseilsTitle;
     if (state.page === "rendez-vous") return dict.pages.rdvTitle;
     return dict.metaTitle;
@@ -314,7 +350,8 @@
     if (emailInput) emailInput.placeholder = dict.booking.placeholderEmail;
     if (notesInput) notesInput.placeholder = dict.booking.placeholderNotes;
 
-    // Direct WhatsApp greeting link
+    // Direct & floating WhatsApp greeting links
+    const waHref = buildDefaultWhatsAppHref(lang);
     const directWa = document.getElementById("direct-whatsapp-link");
     if (directWa) {
       const greeting =
@@ -325,6 +362,15 @@
           : `Bonjour, je souhaite prendre rendez-vous au cabinet du Dr Sanae Melaim (Makatib Manarat Fès, Ville Nouvelle).`;
       directWa.href = buildWhatsAppUrl(greeting);
     }
+    const floatingWa = document.getElementById("floating-wa");
+    if (floatingWa) {
+      floatingWa.href = waHref;
+      floatingWa.setAttribute("aria-label", dict.footer?.whatsappTooltip || "WhatsApp");
+    }
+    const footerWaIcon = document.getElementById("footer-wa-icon");
+    if (footerWaIcon) footerWaIcon.href = waHref;
+    const footerWaText = document.getElementById("footer-wa-text");
+    if (footerWaText) footerWaText.href = waHref;
 
     // Localize address lines across FR / EN / AR
     document.querySelectorAll('[data-config-text="addressLine1"]').forEach((el) => {
@@ -343,12 +389,17 @@
     });
 
     // Dynamic page sections (each renders only if its mount exists on the current page)
+    renderNavActsMenu(dict);
     renderHomeGallery();
+    renderHomeActsGrid(dict);
+    renderHomeFaq(dict);
     renderDoctorCvCard(dict);
     renderHomeSpecialtiesPreview(dict);
     renderPractice(dict);
+    renderDoctorPage(dict);
     renderSpecialtyFilters(dict);
     renderSpecialties(dict);
+    renderActeDetail(dict);
     renderBookingOptions(dict);
     renderArticles(dict);
     renderFaqFilters(dict);
@@ -623,6 +674,236 @@
   }
 
   /* --------------------------------------------------------------------------
+   * Navigation Acts Dropdown, Home 4x2 Grid, Home FAQ, Doctor & Acte Pages
+   * -------------------------------------------------------------------------- */
+  const ACT_ICON_SVGS = {
+    "echographie-obs":
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="24" rx="4"/><path d="M13 24c3-5 7-7 11-7s8 2 11 7"/><circle cx="24" cy="24" r="3.5"/><path d="M18 39h12M24 34v5"/></svg>',
+    "fertilite-amp":
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40s-13-8.4-13-18a8 8 0 0 1 13-6.2A8 8 0 0 1 37 22c0 9.6-13 18-13 18z"/><circle cx="24" cy="23" r="3.5"/></svg>',
+    colposcopie:
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="21" r="10"/><path d="m29.5 28.5 9.5 9.5"/><path d="M18 21h8M22 17v8"/></svg>',
+    grossesse:
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23" cy="11" r="4"/><path d="M21 17c-4 2-6 7-5 13 1 5 4 9 9 11"/><path d="M25 17c5 3 8 8 8 14 0 5-3 9-8 10"/><circle cx="25" cy="29" r="3.5"/></svg>',
+    "suivi-gyneco":
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10v10a10 10 0 0 0 20 0V10"/><path d="M24 30v7a5 5 0 0 0 10 0v-4"/><circle cx="34" cy="30" r="3"/></svg>',
+    contraception:
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32"/><path d="M12 16c4-3 8-4 12-4s8 1 12 4"/><circle cx="24" cy="40" r="2.5"/></svg>',
+    endometriose:
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18c4-5 8-6 12-3 4-3 8-2 12 3"/><path d="M24 15v21"/><path d="M18 25c0 5 3 9 6 11 3-2 6-6 6-11"/><circle cx="11" cy="21" r="3"/><circle cx="37" cy="21" r="3"/></svg>',
+    menopause:
+      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5M13 13l3.5 3.5M31.5 31.5 35 35M35 13l-3.5 3.5M16.5 31.5 13 35"/></svg>'
+  };
+
+  function getActIconSvg(id) {
+    return ACT_ICON_SVGS[id] || ACT_ICON_SVGS["suivi-gyneco"];
+  }
+
+  function renderNavActsMenu(dict) {
+    const items = dict.specialties?.items || [];
+    const currentId = new URLSearchParams(window.location.search).get("id");
+
+    const desktopMenu = document.getElementById("nav-acts-menu");
+    if (desktopMenu) {
+      desktopMenu.innerHTML = items
+        .map(
+          (item) => `
+          <a href="acte.html?id=${encodeURIComponent(item.id)}" role="menuitem" class="nav-dropdown__item ${state.page === "acte" && currentId === item.id ? "is-current" : ""}">
+            ${escapeHtml(item.title)}
+          </a>`
+        )
+        .join("");
+    }
+
+    const mobileList = document.getElementById("mobile-acts-list");
+    if (mobileList) {
+      mobileList.innerHTML = items
+        .map(
+          (item) => `
+          <a href="acte.html?id=${encodeURIComponent(item.id)}" class="mobile-acts-link ${state.page === "acte" && currentId === item.id ? "is-current" : ""}">
+            ${escapeHtml(item.title)}
+          </a>`
+        )
+        .join("");
+    }
+  }
+
+  function renderHomeActsGrid(dict) {
+    const grid = document.getElementById("home-acts-grid");
+    if (!grid || !dict.specialties?.items) return;
+
+    grid.innerHTML = dict.specialties.items
+      .map(
+        (item) => `
+        <a href="acte.html?id=${encodeURIComponent(item.id)}" class="gyn-act-card">
+          <span class="gyn-act-card__icon">${getActIconSvg(item.id)}</span>
+          <h4 class="gyn-act-card__title">${escapeHtml(item.title)}</h4>
+        </a>`
+      )
+      .join("");
+  }
+
+  function renderHomeFaq(dict) {
+    const list = document.getElementById("home-faq-list");
+    if (!list || !dict.faq?.items) return;
+
+    const items = dict.faq.items.slice(0, 6);
+    list.innerHTML = items
+      .map((item, idx) => {
+        const isOpen = idx === state.openFaqIndex;
+        return `
+        <div class="gyn-faq-item ${isOpen ? "is-open" : ""}">
+          <button
+            type="button"
+            class="gyn-faq-trigger"
+            aria-expanded="${isOpen}"
+            aria-controls="home-faq-panel-${idx}"
+            data-faq-index="${idx}"
+          >
+            <span class="gyn-faq-symbol" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+            <span class="gyn-faq-question">${escapeHtml(item.q)}</span>
+          </button>
+          <div class="gyn-faq-panel" id="home-faq-panel-${idx}" ${isOpen ? "" : "hidden"}>
+            <p>${escapeHtml(item.a)}</p>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  function renderDoctorPage(dict) {
+    const dipCol = document.getElementById("parcours-diplomas");
+    const expCol = document.getElementById("parcours-experience");
+    if (!dipCol && !expCol) return;
+
+    const docMember = dict.practice?.team?.[0];
+    const cabMember = dict.practice?.team?.[1];
+
+    if (dipCol && docMember) {
+      dipCol.innerHTML = `
+        <h2 class="parcours-col__title">${escapeHtml(dict.practice.diplomasTitle)}</h2>
+        <p class="parcours-col__bio">${escapeHtml(docMember.bio)}</p>
+        <ul class="parcours-col__list">
+          ${docMember.credentials.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    if (expCol && cabMember) {
+      expCol.innerHTML = `
+        <h2 class="parcours-col__title">${escapeHtml(dict.practice.experienceTitle)}</h2>
+        <p class="parcours-col__bio">${escapeHtml(cabMember.bio)}</p>
+        <ul class="parcours-col__list">
+          ${cabMember.credentials.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+        </ul>
+      `;
+    }
+  }
+
+  function renderActeDetail(dict) {
+    const mount = document.getElementById("acte-detail-mount");
+    if (!mount || !dict.specialties?.items?.length) return;
+
+    const items = dict.specialties.items;
+    const requestedId = new URLSearchParams(window.location.search).get("id");
+    const act = items.find((i) => i.id === requestedId) || items[0];
+    const ap = dict.actePage;
+    const otherActs = items.filter((i) => i.id !== act.id);
+    const arrow = dict.dir === "rtl" ? "←" : "→";
+
+    if (dict.pages?.acteTitle) {
+      document.title = dict.pages.acteTitle.replace("{act}", act.title);
+    }
+
+    const relatedFaq = (dict.faq?.items || []).slice(0, 3);
+
+    mount.innerHTML = `
+      <nav class="acte-breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">${escapeHtml(ap.breadcrumbHome)}</a>
+        <span aria-hidden="true">/</span>
+        <a href="specialites.html">${escapeHtml(ap.breadcrumbActs)}</a>
+        <span aria-hidden="true">/</span>
+        <span>${escapeHtml(act.title)}</span>
+      </nav>
+
+      <header class="acte-header">
+        <span class="specialty-tag">${escapeHtml(act.categoryLabel)} · ${escapeHtml(act.duration)}</span>
+        <h1 class="acte-title">${escapeHtml(act.title)}</h1>
+        <p class="acte-lead">${escapeHtml(act.desc)}</p>
+      </header>
+
+      <section class="acte-block">
+        <h2>${escapeHtml(ap.whatHeading)}</h2>
+        <p>${escapeHtml(act.desc)}</p>
+      </section>
+
+      <section class="acte-block">
+        <h2>${escapeHtml(ap.pointsHeading)}</h2>
+        <ul class="acte-points">
+          ${act.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="acte-block">
+        <h2>${escapeHtml(ap.stepsHeading)}</h2>
+        <ol class="acte-steps">
+          ${ap.steps
+            .map(
+              (st) => `
+              <li>
+                <strong>${escapeHtml(st.title)}</strong>
+                <p>${escapeHtml(st.text)}</p>
+              </li>`
+            )
+            .join("")}
+        </ol>
+      </section>
+
+      <section class="acte-block">
+        <h2>${escapeHtml(ap.faqHeading)}</h2>
+        <div class="gyn-faq-list">
+          ${relatedFaq
+            .map((item, idx) => {
+              const isOpen = idx === state.openFaqIndex;
+              return `
+              <div class="gyn-faq-item ${isOpen ? "is-open" : ""}">
+                <button type="button" class="gyn-faq-trigger" aria-expanded="${isOpen}" aria-controls="acte-faq-${idx}" data-faq-index="${idx}">
+                  <span class="gyn-faq-symbol" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+                  <span class="gyn-faq-question">${escapeHtml(item.q)}</span>
+                </button>
+                <div class="gyn-faq-panel" id="acte-faq-${idx}" ${isOpen ? "" : "hidden"}>
+                  <p>${escapeHtml(item.a)}</p>
+                </div>
+              </div>`;
+            })
+            .join("")}
+        </div>
+      </section>
+
+      <div class="acte-cta-box">
+        <a href="rendez-vous.html?motif=${encodeURIComponent(act.title)}" class="btn btn--solid-prune btn--lg">
+          <span>${escapeHtml(ap.bookCta)}</span>
+          <span aria-hidden="true">${arrow}</span>
+        </a>
+      </div>
+
+      <aside class="acte-others">
+        <h3>${escapeHtml(ap.otherActsHeading)}</h3>
+        <div class="acte-others__grid">
+          ${otherActs
+            .map(
+              (other) => `
+              <a href="acte.html?id=${encodeURIComponent(other.id)}" class="acte-other-pill">
+                ${escapeHtml(other.title)}
+              </a>`
+            )
+            .join("")}
+        </div>
+      </aside>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
    * Home Page: Doctor Mini-CV Profile Card (index.html)
    * -------------------------------------------------------------------------- */
   function renderDoctorCvCard(dict) {
@@ -810,10 +1091,15 @@
               )
               .join("")}
           </ul>
-          <a href="rendez-vous.html?motif=${encodeURIComponent(item.title)}" class="specialty-card__cta">
-            <span>${escapeHtml(dict.specialties.bookThisCta)}</span>
-            <span aria-hidden="true">${arrow}</span>
-          </a>
+          <div class="specialty-card__actions">
+            <a href="rendez-vous.html?motif=${encodeURIComponent(item.title)}" class="specialty-card__cta">
+              <span>${escapeHtml(dict.specialties.bookThisCta)}</span>
+              <span aria-hidden="true">${arrow}</span>
+            </a>
+            <a href="acte.html?id=${encodeURIComponent(item.id)}" class="specialty-card__details-link">
+              ${escapeHtml(dict.homeSections?.aboutCta || "En Savoir Plus")}
+            </a>
+          </div>
         </article>`
       )
       .join("");
@@ -1242,25 +1528,67 @@
       if (faqTrigger) {
         const idx = Number(faqTrigger.getAttribute("data-faq-index"));
         state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+        renderHomeFaq(I18N[state.lang]);
+        renderActeDetail(I18N[state.lang]);
         renderFaqList(I18N[state.lang]);
+        return;
+      }
+
+      // Close desktop acts dropdown on outside click
+      const actsDropdown = document.getElementById("nav-acts-dropdown");
+      if (actsDropdown && !e.target.closest("#nav-acts-dropdown")) {
+        actsDropdown.classList.remove("is-open");
+        document.getElementById("nav-acts-toggle")?.setAttribute("aria-expanded", "false");
       }
     });
 
-    // Mobile menu toggle
+    // Desktop acts dropdown toggle
+    const actsToggle = document.getElementById("nav-acts-toggle");
+    const actsDropdown = document.getElementById("nav-acts-dropdown");
+    if (actsToggle && actsDropdown) {
+      actsToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nextOpen = !actsDropdown.classList.contains("is-open");
+        actsDropdown.classList.toggle("is-open", nextOpen);
+        actsToggle.setAttribute("aria-expanded", String(nextOpen));
+      });
+    }
+
+    // Mobile drawer & acts accordion
     const menuToggle = document.getElementById("menu-toggle");
     const mobileMenu = document.getElementById("mobile-menu");
+    const mobileClose = document.getElementById("mobile-menu-close");
+    const mobileBackdrop = document.getElementById("mobile-drawer-backdrop");
+    const mobileActsToggle = document.getElementById("mobile-acts-toggle");
+    const mobileActsList = document.getElementById("mobile-acts-list");
+
+    const setMobileDrawerOpen = (open) => {
+      if (!mobileMenu || !menuToggle) return;
+      menuToggle.setAttribute("aria-expanded", String(open));
+      mobileMenu.hidden = !open;
+      if (mobileBackdrop) mobileBackdrop.hidden = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
     if (menuToggle && mobileMenu) {
       menuToggle.addEventListener("click", () => {
         const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!expanded));
-        mobileMenu.hidden = expanded;
+        setMobileDrawerOpen(!expanded);
       });
 
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          menuToggle.setAttribute("aria-expanded", "false");
-          mobileMenu.hidden = true;
-        });
+      mobileClose?.addEventListener("click", () => setMobileDrawerOpen(false));
+      mobileBackdrop?.addEventListener("click", () => setMobileDrawerOpen(false));
+
+      mobileMenu.addEventListener("click", (e) => {
+        if (e.target.closest("a")) setMobileDrawerOpen(false);
+      });
+    }
+
+    if (mobileActsToggle && mobileActsList) {
+      mobileActsToggle.addEventListener("click", () => {
+        const expanded = mobileActsToggle.getAttribute("aria-expanded") === "true";
+        mobileActsToggle.setAttribute("aria-expanded", String(!expanded));
+        mobileActsList.hidden = expanded;
       });
     }
 
@@ -1329,7 +1657,16 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeArticleModal();
+      if (e.key === "Escape") {
+        closeArticleModal();
+        const dd = document.getElementById("nav-acts-dropdown");
+        if (dd) {
+          dd.classList.remove("is-open");
+          document.getElementById("nav-acts-toggle")?.setAttribute("aria-expanded", "false");
+        }
+        const mm = document.getElementById("mobile-menu");
+        if (mm && !mm.hidden) setMobileDrawerOpen(false);
+      }
     });
 
     // Header scroll shadow + smart floating CTA visibility

@@ -105,11 +105,12 @@ window.I18N = {
       brandSub: "Gynécologue Obstétricienne · Fès",
       logoSub: "GYNÉCOLOGIE - OBSTÉTRIQUE",
       home: "Accueil",
-      practice: "Le Cabinet",
-      specialties: "Spécialités",
+      practice: "La Gynécologue",
+      specialties: "Nos Actes",
       articles: "Conseils & FAQ",
       practical: "Accès & Urgences",
-      bookCta: "Prendre rendez-vous",
+      contact: "Contact",
+      bookCta: "Consultation sur RDV",
       menuOpen: "Ouvrir le menu",
       menuClose: "Fermer le menu"
     },
@@ -130,6 +131,21 @@ window.I18N = {
         "Colposcopie (Fès)"
       ],
       cvMoreCta: "Voir le parcours complet",
+      aboutTitle: "LE CABINET DR SANAE MELAIM",
+      aboutText: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès et ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim place l'écoute, le respect et la précision diagnostique au cœur de chaque consultation. Diplômée de l'Université Paris Cité en échographie et en infertilité (AMP) ainsi qu'en colposcopie à Fès, elle vous accompagne sereinement à chaque étape de votre santé.",
+      aboutSignature: "Dr Sanae Melaim",
+      aboutCta: "En Savoir Plus",
+      galleryEyebrow: "Le Cabinet en Images",
+      galleryTitle: "Un cadre moderne, calme et confidentiel à Fès",
+      actsEyebrow: "Nos Spécialités",
+      actsTitle: "Expertises et actes",
+      actsSubtitle: "Une prise en charge complète et bienveillante, soutenue par des diplômes universitaires spécialisés.",
+      bookingSplitTitle: "Réservez votre consultation en toute simplicité et bénéficiez d'un accompagnement personnalisé",
+      emergencyLead: "En cas d'urgence",
+      emergencyNote: "En dehors des horaires d'ouverture ou en cas d'urgence obstétricale, contactez le cabinet ou présentez-vous aux urgences :",
+      emergencyGuideLink: "Voir les signes d'alerte & conduite à tenir",
+      faqEyebrow: "FAQ",
+      faqTitle: "Questions Fréquentes",
       overviewEyebrow: "Domaines d'expertise",
       overviewTitle: "Trois pôles spécialisés pour vous accompagner sereinement.",
       overviewSubtitle: "Des examens de haute précision soutenus par des diplômes universitaires de Paris Cité et de Fès.",
@@ -150,19 +166,22 @@ window.I18N = {
     },
 
     pages: {
-      cabinetTitle: "Dr Sanae Melaim — Le Cabinet & Parcours · Ville Nouvelle, Fès",
-      specialtiesTitle: "Spécialités & Soins — Dr Sanae Melaim · Gynécologie & Obstétrique Fès",
+      cabinetTitle: "Dr Sanae Melaim — La Gynécologue & Parcours · Ville Nouvelle, Fès",
+      specialtiesTitle: "Nos Actes & Spécialités — Dr Sanae Melaim · Gynécologie & Obstétrique Fès",
+      acteTitle: "{act} — Dr Sanae Melaim · Fès",
       conseilsTitle: "Conseils & FAQ Patientes — Dr Sanae Melaim · Fès",
-      rdvTitle: "Prendre Rendez-vous, Accès & Urgences — Dr Sanae Melaim · Fès"
+      rdvTitle: "Contact & Rendez-vous — Dr Sanae Melaim · Fès"
     },
 
     hero: {
       eyebrow: "Ville Nouvelle, Fès · Échographie · Infertilité & AMP · Colposcopie",
       titleStart: "Dr Sanae Melaim",
       titleAccent: "Gynécologue Obstétricienne",
+      roleUpper: "GYNÉCOLOGUE OBSTÉTRICIENNE — VILLE NOUVELLE, FÈS",
       titleEnd: "",
+      actsSummary: "Échographie Gynécologique et Obstétricale — Infertilité & Aide Médicale à la Procréation — Colposcopie & Pathologies du Col — Suivi de Grossesse & Accouchement — Suivi Gynécologique & Prévention — Contraception & Planification Familiale — Endométriose, Fibromes & Douleurs Pelviennes — Périménopause & Ménopause",
       subtitle: "Ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim vous accueille dans son cabinet à Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) pour votre suivi gynécologique, obstétrical et échographique.",
-      ctaPrimary: "Prendre rendez-vous",
+      ctaPrimary: "Consultation sur RDV",
       ctaSecondary: "Découvrir nos spécialités",
       trust1Title: "Écoute & Bienveillance",
       trust1Text: "Consultations sereines, respect total de votre intimité et de votre rythme.",
@@ -173,11 +192,15 @@ window.I18N = {
       floatingBadgeLabel: "Ville Nouvelle – Fès",
       floatingBadgeValue: "Dr Sanae Melaim",
       floatingBadgeSub: "Tél. 05 35 65 65 65 · Consultations & Échographies",
-      heroImgAlt: "Espace d'accueil lumineux et apaisant du cabinet du Dr Sanae Melaim à Fès"
+      heroImgAlt: "Bureau de consultation du Dr Sanae Melaim à Makatib Manarat Fès, Ville Nouvelle"
     },
 
     practice: {
       eyebrow: "Le Médecin & Le Cabinet",
+      heroGreeting: "Je suis Dr Sanae Melaim",
+      scrollCta: "Mon Parcours",
+      diplomasTitle: "Parcours & Diplômes Universitaires",
+      experienceTitle: "Expérience & Le Cabinet",
       title: "Une expertise universitaire au service de la santé des femmes à Fès.",
       lead: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès et ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim associe rigueur scientifique internationale et écoute humaine à chaque consultation.",
       philosophyQuote: "« Accompagner chaque femme avec douceur, précision diagnostique et confiance, de la prévention à la maternité. »",
@@ -600,7 +623,39 @@ window.I18N = {
       actionCopied: "Copié ✓",
       qrTitle: "Instagram",
       qrHint: "Scannez pour suivre @sanae.melaim",
+      hoursShort: "Lun – Ven : 9h00 – 18h00 · Sam : 9h00 – 13h00",
+      linksTitle: "Liens Utiles",
+      whatsappTooltip: "Écrire sur WhatsApp",
       rights: "Tous droits réservés."
+    },
+
+    actePage: {
+      breadcrumbHome: "Accueil",
+      breadcrumbActs: "Nos Actes",
+      whatHeading: "En quoi consiste cette prise en charge ?",
+      pointsHeading: "Examens & soins réalisés au cabinet",
+      stepsHeading: "Comment se déroule votre consultation ?",
+      steps: [
+        {
+          title: "1. Accueil & échange confidentiel",
+          text: "La consultation débute par une écoute attentive de votre histoire médicale, de vos attentes et de vos questions."
+        },
+        {
+          title: "2. Examen clinique ou échographique ciblé",
+          text: "Chaque geste ou examen d'imagerie est réalisé avec douceur et expliqué clairement avant et pendant la séance."
+        },
+        {
+          title: "3. Compte-rendu & stratégie personnalisée",
+          text: "Vous repartez avec un diagnostic compréhensible, vos documents médicaux et un plan de traitement ou de suivi adapté."
+        },
+        {
+          title: "4. Accompagnement continu",
+          text: "Le secrétariat et le Dr Sanae Melaim restent joignables pour le suivi de vos résultats et l'organisation des prochains rendez-vous."
+        }
+      ],
+      faqHeading: "Vos questions fréquentes",
+      otherActsHeading: "Découvrir nos autres actes",
+      bookCta: "Prendre rendez-vous"
     },
 
     floatingCta: "Prendre RDV"
@@ -625,11 +680,12 @@ window.I18N = {
       brandSub: "Gynecologist & Obstetrician · Fès",
       logoSub: "GYNECOLOGY - OBSTETRICS",
       home: "Home",
-      practice: "The Practice",
-      specialties: "Specialties",
+      practice: "The Doctor",
+      specialties: "Our Procedures",
       articles: "Guides & FAQ",
       practical: "Access & Urgent Care",
-      bookCta: "Book Appointment",
+      contact: "Contact",
+      bookCta: "Book Consultation",
       menuOpen: "Open menu",
       menuClose: "Close menu"
     },
@@ -650,6 +706,21 @@ window.I18N = {
         "Colposcopy (Fès)"
       ],
       cvMoreCta: "View full profile",
+      aboutTitle: "DR SANAE MELAIM PRACTICE",
+      aboutText: "A graduate of the Faculty of Medicine and Pharmacy of Fès and former physician at CHU Hassan II University Hospital – Fès, Dr Sanae Melaim places attentive listening, privacy, and diagnostic accuracy at the heart of every visit. Holding specialized diplomas from Université Paris Cité and Fès, she supports women serenely through every stage of care.",
+      aboutSignature: "Dr Sanae Melaim",
+      aboutCta: "Learn More",
+      galleryEyebrow: "Inside the Practice",
+      galleryTitle: "A calm, modern, and private setting in Fès",
+      actsEyebrow: "Our Specialties",
+      actsTitle: "Expertise & Procedures",
+      actsSubtitle: "Comprehensive, attentive women's care backed by specialized university diplomas.",
+      bookingSplitTitle: "Book your consultation with ease and benefit from personalized care",
+      emergencyLead: "In case of emergency",
+      emergencyNote: "Outside consultation hours or in an obstetric emergency, contact the practice or go to the nearest emergency unit:",
+      emergencyGuideLink: "View warning signs & urgent care numbers",
+      faqEyebrow: "FAQ",
+      faqTitle: "Frequently Asked Questions",
       overviewEyebrow: "Core Specialties",
       overviewTitle: "Three specialized pillars dedicated to your peace of mind.",
       overviewSubtitle: "High-precision diagnostics backed by specialized university diplomas from Université Paris Cité and Fès.",
@@ -670,19 +741,22 @@ window.I18N = {
     },
 
     pages: {
-      cabinetTitle: "Dr Sanae Melaim — The Practice & Background · Ville Nouvelle, Fès",
-      specialtiesTitle: "Specialties & Care — Dr Sanae Melaim · Gynecology & Obstetrics Fès",
+      cabinetTitle: "Dr Sanae Melaim — The Doctor & Background · Ville Nouvelle, Fès",
+      specialtiesTitle: "Our Procedures & Care — Dr Sanae Melaim · Gynecology & Obstetrics Fès",
+      acteTitle: "{act} — Dr Sanae Melaim · Fès",
       conseilsTitle: "Patient Guides & FAQ — Dr Sanae Melaim · Fès",
-      rdvTitle: "Book Appointment, Access & Urgent Care — Dr Sanae Melaim · Fès"
+      rdvTitle: "Contact & Appointment — Dr Sanae Melaim · Fès"
     },
 
     hero: {
       eyebrow: "Ville Nouvelle, Fès · Ultrasound · Fertility & ART · Colposcopy",
       titleStart: "Dr Sanae Melaim",
       titleAccent: "Gynecologist & Obstetrician",
+      roleUpper: "GYNECOLOGIST & OBSTETRICIAN — VILLE NOUVELLE, FÈS",
       titleEnd: "",
+      actsSummary: "Gynecological & Obstetric Ultrasound — Infertility & Assisted Reproduction (ART) — Colposcopy & Cervical/Vaginal Care — Pregnancy Care & Delivery — Routine Gynecology & Prevention — Contraception & Family Planning — Endometriosis, Fibroids & Pelvic Pain — Perimenopause & Menopause",
       subtitle: "Former physician at CHU Hassan II – Fès, Dr Sanae Melaim welcomes you at her private practice in Makatib Manarat Fès (Avenue Lalla Aïcha, Ville Nouvelle) for gynecology, obstetrics, and ultrasound care.",
-      ctaPrimary: "Book an appointment",
+      ctaPrimary: "Book Consultation",
       ctaSecondary: "Explore specialties",
       trust1Title: "Warmth & Listening",
       trust1Text: "Unhurried consultations with full respect for your privacy and comfort.",
@@ -693,11 +767,15 @@ window.I18N = {
       floatingBadgeLabel: "Ville Nouvelle – Fès",
       floatingBadgeValue: "Dr Sanae Melaim",
       floatingBadgeSub: "Tel. 05 35 65 65 65 · Consultations & Ultrasound",
-      heroImgAlt: "Bright and peaceful reception space at Dr Sanae Melaim's practice in Fès"
+      heroImgAlt: "Consultation office of Dr Sanae Melaim at Makatib Manarat Fès, Ville Nouvelle"
     },
 
     practice: {
       eyebrow: "The Physician & Practice",
+      heroGreeting: "I am Dr Sanae Melaim",
+      scrollCta: "My Background",
+      diplomasTitle: "Education & University Diplomas",
+      experienceTitle: "Experience & The Practice",
       title: "University-trained expertise dedicated to women's health in Fès.",
       lead: "Graduate of the Faculty of Medicine and Pharmacy of Fès and former physician at CHU Hassan II – Fès, Dr Sanae Melaim combines international academic training with calm, empathetic care.",
       philosophyQuote: "“Supporting every woman with gentleness, diagnostic precision, and trust—from preventive care to motherhood.”",
@@ -1120,7 +1198,39 @@ window.I18N = {
       actionCopied: "Copied ✓",
       qrTitle: "Instagram",
       qrHint: "Scan to follow @sanae.melaim",
+      hoursShort: "Mon – Fri: 9:00 AM – 6:00 PM · Sat: 9:00 AM – 1:00 PM",
+      linksTitle: "Useful Links",
+      whatsappTooltip: "Chat on WhatsApp",
       rights: "All rights reserved."
+    },
+
+    actePage: {
+      breadcrumbHome: "Home",
+      breadcrumbActs: "Our Procedures",
+      whatHeading: "What does this care cover?",
+      pointsHeading: "Exams & care performed at the practice",
+      stepsHeading: "How your consultation unfolds",
+      steps: [
+        {
+          title: "1. Welcome & confidential discussion",
+          text: "Your visit starts with an unhurried review of your medical history, symptoms, and personal goals."
+        },
+        {
+          title: "2. Gentle clinical or ultrasound exam",
+          text: "Any physical exam or scan is performed gently and clearly explained beforehand."
+        },
+        {
+          title: "3. Written report & personalized plan",
+          text: "You receive clear explanations, reports, and a care plan tailored to your situation."
+        },
+        {
+          title: "4. Ongoing follow-up",
+          text: "Dr Sanae Melaim and our reception team remain available to track results and plan your next visit."
+        }
+      ],
+      faqHeading: "Frequently asked questions",
+      otherActsHeading: "Explore our other procedures",
+      bookCta: "Book Consultation"
     },
 
     floatingCta: "Book Visit"
@@ -1145,11 +1255,12 @@ window.I18N = {
       brandSub: "اختصاصية في أمراض النساء والتوليد · فاس",
       logoSub: "أمراض النساء و التوليد",
       home: "الرئيسية",
-      practice: "الطبيبة والعيادة",
-      specialties: "التخصصات",
+      practice: "الطبيبة",
+      specialties: "تخصصاتنا",
       articles: "نصائح وأسئلة",
       practical: "الوصول والطوارئ",
-      bookCta: "حجز موعد",
+      contact: "التواصل",
+      bookCta: "استشارة بموعد",
       menuOpen: "فتح القائمة",
       menuClose: "إغلاق القائمة"
     },
@@ -1170,6 +1281,21 @@ window.I18N = {
         "التنظير المهبلي و أمراض عنق الرحم و المهبل (فاس)"
       ],
       cvMoreCta: "عرض المسار الكامل",
+      aboutTitle: "عيادة الدكتورة سناء ملايم",
+      aboutText: "خريجة كلية الطب والصيدلة فاس وطبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تضع الدكتورة سناء ملايم الإصغاء، احترام الخصوصية والدقة التشخيصية في صميم كل استشارة. وبفضل دبلوماتها الجامعية المتخصصة من جامعة باريس سيتي وفاس، ترافقكِ بكل اطمئنان في مختلف مراحل صحتكِ.",
+      aboutSignature: "الدكتورة سناء ملايم",
+      aboutCta: "اكتشفي المزيد",
+      galleryEyebrow: "جولة داخل العيادة",
+      galleryTitle: "فضاء عصري وهادئ يحترم خصوصيتكِ بفاس",
+      actsEyebrow: "تخصصاتنا",
+      actsTitle: "الخبرات والعلاجات",
+      actsSubtitle: "رعاية شاملة ومتفهمة مدعومة بدبلومات جامعية متخصصة.",
+      bookingSplitTitle: "احجزي استشارتكِ بكل سهولة واستفيدي من مرافقة طبية مخصصة",
+      emergencyLead: "في حالة الطوارئ",
+      emergencyNote: "خارج أوقات العمل أو في الحالات الاستعجالية التوليدية، يرجى الاتصال بالعيادة أو التوجه إلى أقرب مستعجلات:",
+      emergencyGuideLink: "الاطلاع على علامات الإنذار وأرقام الطوارئ",
+      faqEyebrow: "الأسئلة الشائعة",
+      faqTitle: "الأسئلة الأكثر شيوعاً",
       overviewEyebrow: "مجالات التخصص الرئيسية",
       overviewTitle: "ثلاثة أقطاب متخصصة لمرافقتكِ بكل طمأنينة.",
       overviewSubtitle: "فحوصات دقيقة مدعومة بدبلومات جامعية متخصصة من جامعة باريس سيتي وفاس.",
@@ -1190,19 +1316,22 @@ window.I18N = {
     },
 
     pages: {
-      cabinetTitle: "الدكتورة سناء ملايم — الطبيبة والعيادة · المدينة الجديدة، فاس",
+      cabinetTitle: "الدكتورة سناء ملايم — الطبيبة والمسار المهني · المدينة الجديدة، فاس",
       specialtiesTitle: "التخصصات والعلاجات — الدكتورة سناء ملايم · فاس",
+      acteTitle: "{act} — الدكتورة سناء ملايم · فاس",
       conseilsTitle: "النصائح والأسئلة الشائعة — الدكتورة سناء ملايم · فاس",
-      rdvTitle: "حجز موعد، الموقع والطوارئ — الدكتورة سناء ملايم · فاس"
+      rdvTitle: "التواصل وحجز المواعيد — الدكتورة سناء ملايم · فاس"
     },
 
     hero: {
       eyebrow: "المدينة الجديدة، فاس · الفحص بالصدى · علاج العقم والإنجاب · التنظير المهبلي",
       titleStart: "الدكتورة سناء ملايم",
       titleAccent: "اختصاصية في أمراض النساء و التوليد",
+      roleUpper: "اختصاصية في أمراض النساء والتوليد — المدينة الجديدة، فاس",
       titleEnd: "",
+      actsSummary: "الفحص بالصدى للمرأة والجنين — علاج العقم والمساعدة على الإنجاب — التنظير المهبلي وأمراض عنق الرحم والمهبل — متابعة الحمل والولادة — الفحص النسائي الدوري والوقاية — تنظيم الأسرة ووسائل منع الحمل — البطانة المهاجرة والألياف وآلام الحوض — مرحلة ما قبل سن اليأس وانقطاع الطمث",
       subtitle: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تستقبلكِ الدكتورة سناء ملايم بعيادتها في مكاتب منارة فاس (شارع للا عائشة، المدينة الجديدة) للمتابعة النسائية، التوليد والفحص بالصدى.",
-      ctaPrimary: "احجزي موعدكِ الآن",
+      ctaPrimary: "استشارة بموعد",
       ctaSecondary: "اكتشفي التخصصات",
       trust1Title: "إصغاء واحترام للخصوصية",
       trust1Text: "استشارات هادئة دون استعجال مع احترام تام لراحتكِ وخصوصيتكِ.",
@@ -1213,11 +1342,15 @@ window.I18N = {
       floatingBadgeLabel: "المدينة الجديدة – فاس",
       floatingBadgeValue: "الدكتورة سناء ملايم",
       floatingBadgeSub: "الهاتف: \u206605 35 65 65 65\u2069 · استشارات وفحص بالصدى",
-      heroImgAlt: "فضاء الاستقبال الهادئ والمشرق لعيادة الدكتورة سناء ملايم بفاس"
+      heroImgAlt: "مكتب الاستشارة الطبية للدكتورة سناء ملايم في مكاتب منارة فاس، المدينة الجديدة"
     },
 
     practice: {
       eyebrow: "الطبيبة والعيادة",
+      heroGreeting: "الدكتورة سناء ملايم",
+      scrollCta: "مساري الطبي",
+      diplomasTitle: "التكوين والدبلومات الجامعية",
+      experienceTitle: "التجربة المهنية والعيادة",
       title: "خبرة جامعية متخصصة في خدمة صحة المرأة بمدينة فاس.",
       lead: "خريجة كلية الطب والصيدلة فاس وطبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تجمع الدكتورة سناء ملايم بين التكوين الأكاديمي المتخصص والإنصات الإنساني المطمئن في كل استشارة.",
       philosophyQuote: "« العناية بصحة المرأة تجمع بين الدقة العلمية واللطف الإنساني، من الوقاية إلى الأمومة. »",
@@ -1640,7 +1773,39 @@ window.I18N = {
       actionCopied: "تم النسخ ✓",
       qrTitle: "إنستغرام",
       qrHint: "امسحوا الرمز لمتابعة @sanae.melaim",
+      hoursShort: "الإثنين – الجمعة: 09:00 – 18:00 · السبت: 09:00 – 13:00",
+      linksTitle: "روابط مفيدة",
+      whatsappTooltip: "تواصلوا عبر واتساب",
       rights: "جميع الحقوق محفوظة."
+    },
+
+    actePage: {
+      breadcrumbHome: "الرئيسية",
+      breadcrumbActs: "تخصصاتنا",
+      whatHeading: "ما الذي تشمله هذه الرعاية الطبية؟",
+      pointsHeading: "الفحوصات والخدمات المقدمة في العيادة",
+      stepsHeading: "كيف تجري الاستشارة الطبية؟",
+      steps: [
+        {
+          title: "1. استقبال وإنصات في سرية تامة",
+          text: "تبدأ الاستشارة بالاستماع الهادئ لتاريخكِ الطبي وأعراضكِ وأسئلتكِ."
+        },
+        {
+          title: "2. فحص سريري أو بالصدى بدقة ولطف",
+          text: "يُشرح كل فحص أو كشف بالصدى بوضوح قبل إجرائه مع احترام راحتكِ."
+        },
+        {
+          title: "3. تقرير طبي وخطة متابعة مخصصة",
+          text: "تحصلين على شرح مبسط للنتائج وتقرير طبي وخطة علاج أو متابعة واضحة."
+        },
+        {
+          title: "4. مواكبة مستمرة",
+          text: "تظل الدكتورة سناء ملايم والسكرتارية رهن إشارتكِ لمتابعة النتائج وتنظيم المواعيد المقبلة."
+        }
+      ],
+      faqHeading: "الأسئلة الشائعة",
+      otherActsHeading: "اكتشفي باقي التخصصات",
+      bookCta: "استشارة بموعد"
     },
 
     floatingCta: "حجز موعد"
