@@ -180,7 +180,7 @@
             <div class="gyn-footer__grid">
               <!-- Colonne 1 : Adresse, horaires & réseaux -->
               <div class="gyn-footer__col">
-                <h4 class="gyn-footer__heading" data-i18n="footer.addressTitle">Adresse</h4>
+                <p class="gyn-footer__heading" data-i18n="footer.addressTitle">Adresse</p>
                 <p class="gyn-footer__address">
                   <strong data-config-text="addressLine1">Bureau 2, 1er étage, Makatib Manarat Fès</strong><br />
                   <span data-config-text="addressLine2">Avenue Lalla Aïcha, Ville Nouvelle, Fès</span>
@@ -202,7 +202,7 @@
 
               <!-- Colonne 2 : Contact & RDV -->
               <div class="gyn-footer__col">
-                <h4 class="gyn-footer__heading" data-i18n="footer.contactTitle">Contact &amp; Urgences</h4>
+                <p class="gyn-footer__heading" data-i18n="footer.contactTitle">Contact &amp; Urgences</p>
                 <div class="gyn-footer__phones">
                   <a class="gyn-footer__phone" data-config-href="phoneHref" href="tel:+212535656565">
                     <span data-config-text="phoneDisplay">05 35 65 65 65</span>
@@ -217,7 +217,7 @@
               <!-- Colonne 3 : Liens utiles + QR Instagram -->
               <div class="gyn-footer__col gyn-footer__col--links">
                 <div>
-                  <h4 class="gyn-footer__heading" data-i18n="footer.linksTitle">Liens Utiles</h4>
+                  <p class="gyn-footer__heading" data-i18n="footer.linksTitle">Liens Utiles</p>
                   <ul class="gyn-footer__links">
                     <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
                     <li><a href="cabinet.html" data-i18n="nav.practice">La Gynécologue</a></li>
@@ -526,12 +526,12 @@
     const nextSymbol = document.documentElement.dir === "rtl" ? "‹" : "›";
 
     root.innerHTML = `
-      <div class="coverflow-stage">
+      <div class="coverflow-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Galerie photos du cabinet">
         ${slides
           .map(
             (slide, idx) => `
           <figure class="gallery-card ${idx === galleryIndex ? "is-active" : ""}" data-gallery-goto="${idx}">
-            <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(getGalleryCaption(slide))}" class="gallery-card__img" style="object-position:${escapeHtml(slide.position || "center")}" draggable="false" />
+            <img src="${escapeHtml(slide.src)}" alt="${escapeHtml(getGalleryCaption(slide))}" class="gallery-card__img" style="object-position:${escapeHtml(slide.position || "center")}" draggable="false" loading="${idx === galleryIndex ? "eager" : "lazy"}" decoding="async" />
           </figure>`
           )
           .join("")}
@@ -592,6 +592,7 @@
     const root = document.getElementById("cabinet-gallery");
     if (!root || !CONFIG.gallery || CONFIG.gallery.length <= 1) return;
     stopGalleryAutoplay();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!root.classList.contains("is-paused")) {
       galleryTimer = setInterval(() => goToGallerySlide(galleryIndex + 1), 5400);
     }
@@ -609,6 +610,24 @@
     root.addEventListener("mouseleave", () => {
       root.classList.remove("is-paused");
       resetGalleryAutoplay();
+    });
+    root.addEventListener("focusin", () => {
+      root.classList.add("is-paused");
+      stopGalleryAutoplay();
+    });
+    root.addEventListener("focusout", () => {
+      root.classList.remove("is-paused");
+      resetGalleryAutoplay();
+    });
+    root.addEventListener("keydown", (e) => {
+      const isRtl = document.documentElement.dir === "rtl";
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToGallerySlide(galleryIndex + (isRtl ? -1 : 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToGallerySlide(galleryIndex + (isRtl ? 1 : -1));
+      }
     });
 
     // Smooth touch & pointer 3D swipe
@@ -739,7 +758,7 @@
         (item) => `
         <a href="acte.html?id=${encodeURIComponent(item.id)}" class="gyn-act-card">
           <span class="gyn-act-card__icon">${getActIconSvg(item.id)}</span>
-          <h4 class="gyn-act-card__title">${escapeHtml(item.title)}</h4>
+          <h3 class="gyn-act-card__title">${escapeHtml(item.title)}</h3>
         </a>`
       )
       .join("");
@@ -1809,34 +1828,47 @@
     window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
 
-    // Scroll reveal animations (also immediately reveals elements above/in viewport on anchor jumps)
+    // Gentle progressive scroll reveal (elements stay visible by default; never trapped invisible)
     const revealEls = Array.from(document.querySelectorAll(".reveal"));
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const markRevealed = (el) => {
+      el.classList.remove("reveal--pending");
+      el.classList.add("is-revealed");
+    };
     const revealVisibleOrPassed = () => {
       revealEls.forEach((el) => {
-        if (!el.classList.contains("is-revealed") && el.getBoundingClientRect().top <= window.innerHeight + 60) {
-          el.classList.add("is-revealed");
+        if (!el.classList.contains("is-revealed") && el.getBoundingClientRect().top <= window.innerHeight + 80) {
+          markRevealed(el);
         }
       });
     };
 
-    if ("IntersectionObserver" in window) {
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      revealEls.forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight + 40) {
+          el.classList.add("reveal--pending");
+        } else {
+          markRevealed(el);
+        }
+      });
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
+              markRevealed(entry.target);
               observer.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.05 }
+        { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
       );
-      revealEls.forEach((el) => observer.observe(el));
+      revealEls.forEach((el) => {
+        if (el.classList.contains("reveal--pending")) observer.observe(el);
+      });
       window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
       window.addEventListener("hashchange", revealVisibleOrPassed);
-      revealVisibleOrPassed();
     } else {
-      revealEls.forEach((el) => el.classList.add("is-revealed"));
+      revealEls.forEach(markRevealed);
     }
   }
 
