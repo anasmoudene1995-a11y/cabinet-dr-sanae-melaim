@@ -99,7 +99,7 @@
     const headerMount = document.getElementById("site-chrome-header");
     if (headerMount) {
       const active = (id) => (state.page === id ? "is-current" : "");
-      const actsActive = state.page === "specialites" || state.page === "acte" ? "is-current" : "";
+      const actsActive = state.page === "acte" ? "is-current" : "";
       headerMount.innerHTML = `
         <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
@@ -113,7 +113,7 @@
               <a href="index.html" class="gyn-nav-link ${active("home")}" data-i18n="nav.home">Accueil</a>
               <a href="cabinet.html" class="gyn-nav-link ${active("cabinet")}" data-i18n="nav.practice">La Gynécologue</a>
               <div class="nav-dropdown" id="nav-acts-dropdown">
-                <a href="specialites.html" class="gyn-nav-link ${actsActive}" data-i18n="nav.specialties">Nos Actes</a>
+                <a href="index.html#actes" class="gyn-nav-link ${actsActive}" data-i18n="nav.specialties">Nos Actes</a>
                 <button type="button" class="nav-dropdown__toggle" id="nav-acts-toggle" aria-expanded="false" aria-controls="nav-acts-menu" aria-label="Afficher la liste des actes">
                   <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -221,7 +221,7 @@
                   <ul class="gyn-footer__links">
                     <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
                     <li><a href="cabinet.html" data-i18n="nav.practice">La Gynécologue</a></li>
-                    <li><a href="specialites.html" data-i18n="nav.specialties">Nos Actes</a></li>
+                    <li><a href="index.html#actes" data-i18n="nav.specialties">Nos Actes</a></li>
                     <li><a href="conseils.html" data-i18n="nav.articles">Conseils &amp; FAQ</a></li>
                     <li><a href="rendez-vous.html" data-i18n="nav.contact">Contact</a></li>
                   </ul>
@@ -392,6 +392,7 @@
     renderNavActsMenu(dict);
     renderHomeGallery();
     renderHomeActsGrid(dict);
+    renderHomeReviews(dict);
     renderHomeFaq(dict);
     renderDoctorCvCard(dict);
     renderHomeSpecialtiesPreview(dict);
@@ -401,6 +402,7 @@
     renderSpecialties(dict);
     renderActeDetail(dict);
     renderBookingOptions(dict);
+    syncPatientTypeForm();
     renderArticles(dict);
     renderFaqFilters(dict);
     renderFaqList(dict);
@@ -743,6 +745,59 @@
       .join("");
   }
 
+  function renderHomeReviews(dict) {
+    const mount = document.getElementById("home-reviews-mount");
+    if (!mount || !dict.reviews?.items?.length) return;
+
+    const rev = dict.reviews;
+    const isRtl = dict.dir === "rtl";
+    const prevSymbol = isRtl ? "›" : "‹";
+    const nextSymbol = isRtl ? "‹" : "›";
+    const reviewHref = CONFIG.googleReviewsUrl || CONFIG.googleMapsUrl;
+    const fiveStars = Array.from({ length: 5 }, () =>
+      '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 0 0-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 0 0-.364-1.118L2.07 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.28-3.957Z"/></svg>'
+    ).join("");
+
+    mount.innerHTML = `
+      <div class="gyn-reviews-summary">
+        <div class="gyn-reviews-thumb">
+          <img src="assets/images/logo-emblem.png" alt="${escapeHtml(rev.clinicLabel)}" width="548" height="697" />
+        </div>
+        <h3 class="gyn-reviews-clinic">${escapeHtml(rev.clinicLabel)}</h3>
+        <div class="gyn-review-stars" aria-label="5 / 5">${fiveStars}</div>
+        <p class="gyn-reviews-note">${escapeHtml(rev.summaryNote)}</p>
+        <a href="${escapeHtml(reviewHref)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm gyn-reviews-write">
+          ${escapeHtml(rev.writeCta)}
+        </a>
+      </div>
+
+      <div class="gyn-reviews-slider">
+        <button type="button" class="gyn-reviews-nav gyn-reviews-nav--prev" data-reviews-dir="-1" aria-label="${escapeHtml(rev.prevLabel)}">${prevSymbol}</button>
+
+        <div class="gyn-reviews-track" id="gyn-reviews-track">
+          ${rev.items
+            .map(
+              (item) => `
+            <article class="gyn-review-card">
+              <div class="gyn-review-card__head">
+                <span class="gyn-review-avatar" aria-hidden="true">${escapeHtml(item.initials)}</span>
+                <div class="gyn-review-meta">
+                  <strong class="gyn-review-author">${escapeHtml(item.author)}</strong>
+                  <span class="gyn-review-context">${escapeHtml(item.context)}</span>
+                </div>
+              </div>
+              <div class="gyn-review-stars gyn-review-stars--sm" aria-label="5 / 5">${fiveStars}</div>
+              <p class="gyn-review-text">${escapeHtml(item.text)}</p>
+            </article>`
+            )
+            .join("")}
+        </div>
+
+        <button type="button" class="gyn-reviews-nav gyn-reviews-nav--next" data-reviews-dir="1" aria-label="${escapeHtml(rev.nextLabel)}">${nextSymbol}</button>
+      </div>
+    `;
+  }
+
   function renderHomeFaq(dict) {
     const list = document.getElementById("home-faq-list");
     if (!list || !dict.faq?.items) return;
@@ -821,7 +876,7 @@
       <nav class="acte-breadcrumb" aria-label="Fil d'Ariane">
         <a href="index.html">${escapeHtml(ap.breadcrumbHome)}</a>
         <span aria-hidden="true">/</span>
-        <a href="specialites.html">${escapeHtml(ap.breadcrumbActs)}</a>
+        <a href="index.html#actes">${escapeHtml(ap.breadcrumbActs)}</a>
         <span aria-hidden="true">/</span>
         <span>${escapeHtml(act.title)}</span>
       </nav>
@@ -976,7 +1031,7 @@
     grid.innerHTML = featured
       .map(
         (item, idx) => `
-        <a href="specialites.html" class="quick-pillar-card">
+        <a href="index.html#actes" class="quick-pillar-card">
           <div class="quick-pillar-card__top">
             <span class="specialty-tag">${escapeHtml(item.duration)}</span>
             <span class="quick-pillar-card__num" aria-hidden="true">0${idx + 1}</span>
@@ -997,10 +1052,19 @@
       statsEl.innerHTML = dict.practice.highlights
         .map(
           (item) => `
-          <div class="stat-card">
-            <strong class="stat-card__num">${escapeHtml(item.number)}</strong>
-            <span class="stat-card__label">${escapeHtml(item.label)}</span>
-          </div>`
+          <article class="stat-card ${item.image ? "stat-card--photo" : ""}">
+            ${
+              item.image
+                ? `<div class="stat-card__media ${item.mediaMode === "logo" ? "stat-card__media--logo" : ""}">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.number)}" ${item.position ? `style="object-position:${escapeHtml(item.position)}"` : ""} loading="lazy" />
+                  </div>`
+                : ""
+            }
+            <div class="stat-card__body">
+              <strong class="stat-card__num">${escapeHtml(item.number)}</strong>
+              <span class="stat-card__label">${escapeHtml(item.label)}</span>
+            </div>
+          </article>`
         )
         .join("");
     }
@@ -1174,6 +1238,33 @@
     }
   }
 
+  function syncPatientTypeForm() {
+    const form = document.getElementById("booking-form");
+    if (!form) return;
+
+    const dict = I18N[state.lang];
+    const isExisting = document.querySelector('input[name="patientType"]:checked')?.value === "existing";
+    form.classList.toggle("is-existing-patient", isExisting);
+
+    form.querySelectorAll("[data-new-only]").forEach((el) => {
+      el.hidden = isExisting;
+    });
+
+    const phoneInput = document.getElementById("patient-phone");
+    if (phoneInput) phoneInput.required = !isExisting;
+
+    const motifSelect = document.getElementById("booking-motif");
+    if (motifSelect) motifSelect.required = !isExisting;
+
+    const motifLabel = document.getElementById("booking-motif-label");
+    if (motifLabel && dict?.booking) {
+      motifLabel.textContent = isExisting ? dict.booking.fieldMotifOptional : dict.booking.fieldMotif;
+    }
+
+    const errorBox = document.getElementById("booking-error");
+    if (errorBox) errorBox.hidden = true;
+  }
+
   function collectBookingFormData() {
     const dict = I18N[state.lang];
     const name = (document.getElementById("patient-name")?.value || "").trim();
@@ -1184,28 +1275,35 @@
     const notes = (document.getElementById("booking-notes")?.value || "").trim();
     const consent = Boolean(document.getElementById("booking-consent")?.checked);
     const patientTypeEl = document.querySelector('input[name="patientType"]:checked');
-    const patientType =
-      patientTypeEl?.value === "existing" ? dict.booking.patientExisting : dict.booking.patientNew;
+    const isExisting = patientTypeEl?.value === "existing";
+    const patientType = isExisting ? dict.booking.patientExisting : dict.booking.patientNew;
     const slotEl = document.querySelector('input[name="slot"]:checked');
     const slotObj = dict.booking.slots.find((s) => s.id === slotEl?.value) || dict.booking.slots[0];
 
-    return { name, phone, email, date, motif, notes, consent, patientType, slotLabel: slotObj.label };
+    return { name, phone, email, date, motif, notes, consent, isExisting, patientType, slotLabel: slotObj.label };
   }
 
   function composeBookingWhatsAppMessage(data) {
     const lines = [
       `Demande de rendez-vous — ${CONFIG.practiceShortName} (${CONFIG.addressLine1})`,
-      `Patiente : ${data.name || "-"} (${data.patientType})`,
-      `Téléphone : ${data.phone || "-"}`,
-      `Motif : ${data.motif || "-"}`,
-      `Préférence : ${data.slotLabel}${data.date ? ` · Date souhaitée : ${data.date}` : ""}`
+      `Patiente : ${data.name || "-"} (${data.patientType})`
     ];
-    if (data.notes) lines.push(`Notes : ${data.notes}`);
+    if (data.phone) lines.push(`Téléphone : ${data.phone}`);
+    if (data.motif) lines.push(`Motif : ${data.motif}`);
+    const datePart = !data.isExisting && data.date ? ` · Date souhaitée : ${data.date}` : "";
+    lines.push(`Préférence : ${data.slotLabel}${datePart}`);
+    if (!data.isExisting && data.notes) lines.push(`Notes : ${data.notes}`);
     return lines.join("\n");
   }
 
   function validateBooking(data) {
     const dict = I18N[state.lang];
+    if (data.isExisting) {
+      if (!data.name || !data.consent) {
+        return dict.booking.errRequired;
+      }
+      return null;
+    }
     if (!data.name || !data.phone || !data.motif || !data.consent) {
       return dict.booking.errRequired;
     }
@@ -1485,6 +1583,19 @@
         return;
       }
 
+      const reviewsDirBtn = e.target.closest("[data-reviews-dir]");
+      if (reviewsDirBtn) {
+        const track = document.getElementById("gyn-reviews-track");
+        if (track) {
+          const dir = Number(reviewsDirBtn.getAttribute("data-reviews-dir")) || 1;
+          const rtlFactor = document.documentElement.dir === "rtl" ? -1 : 1;
+          const card = track.querySelector(".gyn-review-card");
+          const step = card ? card.getBoundingClientRect().width + 16 : 320;
+          track.scrollBy({ left: dir * rtlFactor * step, behavior: "smooth" });
+        }
+        return;
+      }
+
       const contactBtn = e.target.closest("[data-contact-key]");
       if (contactBtn) {
         handleFooterContactClick(contactBtn.getAttribute("data-contact-key"));
@@ -1600,6 +1711,12 @@
     const successWaLink = document.getElementById("success-whatsapp-link");
 
     if (form) {
+      form.addEventListener("change", (e) => {
+        if (e.target.matches('input[name="patientType"]')) {
+          syncPatientTypeForm();
+        }
+      });
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const data = collectBookingFormData();
@@ -1615,7 +1732,7 @@
         const dict = I18N[state.lang];
         successBody.textContent = dict.booking.successBody
           .replace("{name}", data.name)
-          .replace("{motif}", data.motif)
+          .replace("{motif}", data.motif || dict.booking.defaultExistingMotif)
           .replace("{slot}", data.slotLabel)
           .replace("{phone}", data.phone);
 
@@ -1641,6 +1758,7 @@
     if (resetBtn && form && successBox) {
       resetBtn.addEventListener("click", () => {
         form.reset();
+        syncPatientTypeForm();
         form.hidden = false;
         successBox.hidden = true;
         errorBox.hidden = true;

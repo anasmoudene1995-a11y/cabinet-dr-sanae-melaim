@@ -31,6 +31,8 @@ window.CLINIC_CONFIG = {
   addressLine2: "Avenue Lalla Aïcha, Ville Nouvelle, Fès",
   mapsUrl: "https://www.openstreetmap.org/?mlat=34.0406&mlon=-5.0142#map=16/34.0406/-5.0142",
   googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes",
+  /* Lien direct d'avis Google Business — remplace googleMapsUrl dès que la fiche Google est active */
+  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Makatib+Manarat+Fes+Avenue+Lalla+Aicha+Ville+Nouvelle+Fes",
   mapEmbedSrc: "https://www.openstreetmap.org/export/embed.html?bbox=-5.0220%2C34.0355%2C-5.0065%2C34.0455&layer=mapnik&marker=34.0406%2C-5.0142",
   emergencySamu: "141",
   emergencyAmbulance: "15",
@@ -199,7 +201,7 @@ window.I18N = {
       eyebrow: "Le Médecin & Le Cabinet",
       heroGreeting: "Je suis Dr Sanae Melaim",
       scrollCta: "Mon Parcours",
-      diplomasTitle: "Parcours & Diplômes Universitaires",
+      diplomasTitle: "Parcours & Diplômes Inter-Universitaires",
       experienceTitle: "Expérience & Le Cabinet",
       title: "Une expertise universitaire au service de la santé des femmes à Fès.",
       lead: "Lauréate de la Faculté de Médecine et de Pharmacie de Fès et ancien médecin au CHU Hassan II – Fès, le Dr Sanae Melaim associe rigueur scientifique internationale et écoute humaine à chaque consultation.",
@@ -234,9 +236,25 @@ window.I18N = {
         }
       ],
       highlights: [
-        { number: "CHU", label: "Ancien médecin au CHU Hassan II – Fès" },
-        { number: "3 DU", label: "Paris Cité (France) & Fès" },
-        { number: "Fès", label: "Makatib Manarat Fès · Ville Nouvelle" }
+        {
+          image: "assets/images/logo-chu-hassan-ii.png",
+          mediaMode: "logo",
+          number: "CHU Hassan II",
+          label: "Ancien médecin au CHU Hassan II – Fès"
+        },
+        {
+          image: "assets/images/logo-universite-paris-cite.png",
+          mediaMode: "logo",
+          number: "Diplômes Inter-Universitaires",
+          label: "Université Paris Cité (France) & Fès"
+        },
+        {
+          image: "assets/images/makatib-manarat-fes.jpg",
+          mediaMode: "photo",
+          position: "center 20%",
+          number: "Makatib Manarat Fès",
+          label: "Avenue Lalla Aïcha · Ville Nouvelle, Fès"
+        }
       ]
     },
 
@@ -387,6 +405,8 @@ window.I18N = {
       fieldEmail: "Adresse e-mail",
       placeholderEmail: "Ex. salma.benali@email.com",
       fieldMotif: "Motif de consultation *",
+      fieldMotifOptional: "Motif de consultation (facultatif)",
+      defaultExistingMotif: "Consultation de suivi",
       motifPlaceholder: "Sélectionnez un motif...",
       motifs: [
         "Consultation de suivi gynécologique",
@@ -658,6 +678,43 @@ window.I18N = {
       bookCta: "Prendre rendez-vous"
     },
 
+    reviews: {
+      eyebrow: "Avis patientes",
+      title: "Ce que disent nos patientes",
+      clinicLabel: "Cabinet Dr Sanae Melaim",
+      summaryNote: "Retours de nos patientes · Ville Nouvelle, Fès",
+      writeCta: "Écrire un avis",
+      prevLabel: "Avis précédent",
+      nextLabel: "Avis suivant",
+      /* Exemples de mise en page à remplacer par les vrais avis Google de vos patientes */
+      items: [
+        {
+          initials: "S.B",
+          author: "Salma B.",
+          context: "Suivi de grossesse",
+          text: "Médecin très à l'écoute, douce et rassurante tout au long de mon suivi de grossesse. Les explications lors de chaque échographie sont claires et le cabinet est apaisant."
+        },
+        {
+          initials: "M.E",
+          author: "Meryem E.",
+          context: "Échographie & Consultation",
+          text: "Accueil chaleureux dès le secrétariat et prise en charge très professionnelle. Le Dr Sanae Melaim prend vraiment le temps de répondre à toutes nos questions."
+        },
+        {
+          initials: "K.A",
+          author: "Kenza A.",
+          context: "Suivi gynécologique",
+          text: "Consultation sereine et ponctuelle à Ville Nouvelle. Hygiène irréprochable, équipement moderne et grande bienveillance à chaque visite."
+        },
+        {
+          initials: "N.H",
+          author: "Nadia H.",
+          context: "Colposcopie & Prévention",
+          text: "J'appréhendais mon examen de colposcopie, mais le Dr Melaim m'a mise en confiance dès la première minute par sa douceur et sa précision."
+        }
+      ]
+    },
+
     floatingCta: "Prendre RDV"
   },
 
@@ -774,7 +831,7 @@ window.I18N = {
       eyebrow: "The Physician & Practice",
       heroGreeting: "I am Dr Sanae Melaim",
       scrollCta: "My Background",
-      diplomasTitle: "Education & University Diplomas",
+      diplomasTitle: "Education & Inter-University Diplomas",
       experienceTitle: "Experience & The Practice",
       title: "University-trained expertise dedicated to women's health in Fès.",
       lead: "Graduate of the Faculty of Medicine and Pharmacy of Fès and former physician at CHU Hassan II – Fès, Dr Sanae Melaim combines international academic training with calm, empathetic care.",
@@ -809,9 +866,25 @@ window.I18N = {
         }
       ],
       highlights: [
-        { number: "CHU", label: "Former physician at CHU Hassan II – Fès" },
-        { number: "3 DU", label: "Université Paris Cité (France) & Fès" },
-        { number: "Fès", label: "Makatib Manarat Fès · Ville Nouvelle" }
+        {
+          image: "assets/images/logo-chu-hassan-ii.png",
+          mediaMode: "logo",
+          number: "CHU Hassan II",
+          label: "Former physician at CHU Hassan II – Fès"
+        },
+        {
+          image: "assets/images/logo-universite-paris-cite.png",
+          mediaMode: "logo",
+          number: "Inter-University Diplomas",
+          label: "Université Paris Cité (France) & Fès"
+        },
+        {
+          image: "assets/images/makatib-manarat-fes.jpg",
+          mediaMode: "photo",
+          position: "center 20%",
+          number: "Makatib Manarat Fès",
+          label: "Avenue Lalla Aïcha · Ville Nouvelle, Fès"
+        }
       ]
     },
 
@@ -962,6 +1035,8 @@ window.I18N = {
       fieldEmail: "Email address",
       placeholderEmail: "e.g., salma.benali@email.com",
       fieldMotif: "Reason for visit *",
+      fieldMotifOptional: "Reason for visit (optional)",
+      defaultExistingMotif: "Follow-up consultation",
       motifPlaceholder: "Select a consultation type...",
       motifs: [
         "Routine gynecological consultation",
@@ -1233,6 +1308,43 @@ window.I18N = {
       bookCta: "Book Consultation"
     },
 
+    reviews: {
+      eyebrow: "Patient Reviews",
+      title: "What our patients say",
+      clinicLabel: "Dr Sanae Melaim Practice",
+      summaryNote: "Patient feedback · Ville Nouvelle, Fès",
+      writeCta: "Write a review",
+      prevLabel: "Previous review",
+      nextLabel: "Next review",
+      /* Layout sample entries — replace with verified Google patient reviews */
+      items: [
+        {
+          initials: "S.B",
+          author: "Salma B.",
+          context: "Pregnancy care",
+          text: "Very attentive, gentle, and reassuring throughout my pregnancy follow-up. Every ultrasound is clearly explained and the practice feels calm and welcoming."
+        },
+        {
+          initials: "M.E",
+          author: "Meryem E.",
+          context: "Ultrasound & Visit",
+          text: "Warm welcome at reception and deeply professional medical care. Dr Sanae Melaim genuinely takes the time to answer every question."
+        },
+        {
+          initials: "K.A",
+          author: "Kenza A.",
+          context: "Gynecology visit",
+          text: "Punctual, serene consultation in Ville Nouvelle. Spotless hygiene, modern equipment, and kindness at every visit."
+        },
+        {
+          initials: "N.H",
+          author: "Nadia H.",
+          context: "Colposcopy & Care",
+          text: "I was anxious before my colposcopy, yet Dr Melaim immediately put me at ease with her gentleness and clear explanations."
+        }
+      ]
+    },
+
     floatingCta: "Book Visit"
   },
 
@@ -1349,7 +1461,7 @@ window.I18N = {
       eyebrow: "الطبيبة والعيادة",
       heroGreeting: "الدكتورة سناء ملايم",
       scrollCta: "مساري الطبي",
-      diplomasTitle: "التكوين والدبلومات الجامعية",
+      diplomasTitle: "التكوين والدبلومات البين جامعية",
       experienceTitle: "التجربة المهنية والعيادة",
       title: "خبرة جامعية متخصصة في خدمة صحة المرأة بمدينة فاس.",
       lead: "خريجة كلية الطب والصيدلة فاس وطبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس، تجمع الدكتورة سناء ملايم بين التكوين الأكاديمي المتخصص والإنصات الإنساني المطمئن في كل استشارة.",
@@ -1384,9 +1496,25 @@ window.I18N = {
         }
       ],
       highlights: [
-        { number: "CHU", label: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس" },
-        { number: "3 دبلومات", label: "جامعة باريس سيتي (فرنسا) وفاس" },
-        { number: "فاس", label: "مكاتب منارة فاس · المدينة الجديدة" }
+        {
+          image: "assets/images/logo-chu-hassan-ii.png",
+          mediaMode: "logo",
+          number: "المستشفى الجامعي الحسن الثاني",
+          label: "طبيبة سابقة بالمستشفى الجامعي الحسن الثاني – فاس"
+        },
+        {
+          image: "assets/images/logo-universite-paris-cite.png",
+          mediaMode: "logo",
+          number: "دبلومات بين جامعية",
+          label: "جامعة باريس سيتي (فرنسا) وفاس"
+        },
+        {
+          image: "assets/images/makatib-manarat-fes.jpg",
+          mediaMode: "photo",
+          position: "center 20%",
+          number: "مكاتب منارة فاس",
+          label: "شارع للا عائشة · المدينة الجديدة، فاس"
+        }
       ]
     },
 
@@ -1537,6 +1665,8 @@ window.I18N = {
       fieldEmail: "البريد الإلكتروني",
       placeholderEmail: "مثال: salma.benali@email.com",
       fieldMotif: "سبب الاستشارة *",
+      fieldMotifOptional: "سبب الاستشارة (اختياري)",
+      defaultExistingMotif: "استشارة متابعة",
       motifPlaceholder: "اختاري سبب الزيارة...",
       motifs: [
         "استشارة متابعة نسائية",
@@ -1806,6 +1936,43 @@ window.I18N = {
       faqHeading: "الأسئلة الشائعة",
       otherActsHeading: "اكتشفي باقي التخصصات",
       bookCta: "استشارة بموعد"
+    },
+
+    reviews: {
+      eyebrow: "آراء المريضات",
+      title: "انطباعات مريضات العيادة",
+      clinicLabel: "عيادة الدكتورة سناء ملايم",
+      summaryNote: "آراء وتجارب المريضات · المدينة الجديدة، فاس",
+      writeCta: "اكتبي تقييماً",
+      prevLabel: "الرأي السابق",
+      nextLabel: "الرأي التالي",
+      /* أمثلة للعرض تُستبدل لاحقاً بالتقييمات الحقيقية للمريضات على خرائط غوغل */
+      items: [
+        {
+          initials: "س.ب",
+          author: "سلمى ب.",
+          context: "متابعة الحمل",
+          text: "طبيبة منصتة ولطيفة ومطمئنة طوال فترة متابعة حملي. تشرح كل فحص بالصدى بوضوح وهدوء، والعيادة مريحة ونظيفة جداً."
+        },
+        {
+          initials: "م.أ",
+          author: "مريم أ.",
+          context: "الفحص بالصدى والاستشارة",
+          text: "استقبال ممتاز من السكرتارية ورعاية طبية مهنية عالية. الدكتورة سناء ملايم تمنح الوقت الكافي للإجابة عن كل التساؤلات."
+        },
+        {
+          initials: "ك.ع",
+          author: "كنزة ع.",
+          context: "متابعة نسائية",
+          text: "استشارة في الموعد المحدد بالمدينة الجديدة في أجواء هادئة تحترم الخصوصية، مع تجهيزات حديثة واهتمام كبير."
+        },
+        {
+          initials: "ن.ح",
+          author: "نادية ح.",
+          context: "التنظير المهبلي والوقاية",
+          text: "كنت متخوفة قبل فحص التنظير المهبلي، لكن الدكتورة ملايم طمأنتني منذ اللحظة الأولى بلطفها ودقتها."
+        }
+      ]
     },
 
     floatingCta: "حجز موعد"
