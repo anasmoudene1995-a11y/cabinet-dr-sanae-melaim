@@ -1,8 +1,11 @@
 /**
  * Build statique du site : génère dist/{fr,en,ar}/… à partir des pages source.
  *
- *   npm run build                         → dist/
+ *   npm run build                         → public/ (à commiter : Vercel le sert tel quel)
  *   SITE_URL=https://… npm run build      (sinon DEFAULT_SITE_URL)
+ *
+ * Chromium ne fonctionne pas dans l'environnement de build de Vercel : les pages
+ * sont donc générées en local puis commitées (voir vercel.json, sans build).
  *
  * Principe : chaque page source (index.html, cabinet.html, acte.html?id=…) est
  * ouverte dans Chromium (Playwright) avec window.__PRERENDER__ = { lang, actId }.
@@ -22,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, process.env.OUT_DIR || "dist");
+const OUT = join(ROOT, process.env.OUT_DIR || "public");
 
 /** URL publique du site (sans / final). À changer quand le domaine définitif sera acheté. */
 const DEFAULT_SITE_URL = "https://cabinet-dr-sanae-melaim.vercel.app";

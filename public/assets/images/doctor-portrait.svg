@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Portrait éditorial du Dr Sanae Melaim">
+  <defs>
+    <linearGradient id="bgPortrait" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF4F6"/>
+      <stop offset="100%" stop-color="#EFE0E7"/>
+    </linearGradient>
+    <linearGradient id="archHalo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3E2E9"/>
+      <stop offset="100%" stop-color="#FBF7F9"/>
+    </linearGradient>
+    <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1ECE4"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECC5AC"/>
+      <stop offset="100%" stop-color="#DFB195"/>
+    </linearGradient>
+    <linearGradient id="blouseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8DDD0"/>
+      <stop offset="100%" stop-color="#D7C7B5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="640" height="800" fill="url(#bgPortrait)"/>
+
+  <!-- Decorative soft organic arch behind portrait -->
+  <path d="M90 800 L90 290 C90 155 192 72 320 72 C448 72 550 155 550 290 L550 800 Z" fill="url(#archHalo)"/>
+
+  <!-- Soft sunlight orb -->
+  <circle cx="445" cy="215" r="88" fill="#F2D7C9" opacity="0.55"/>
+
+  <!-- Subtle plum botanical silhouette on left -->
+  <g opacity="0.5">
+    <path d="M126 520 C122 410 144 318 184 252" fill="none" stroke="#5A2243" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="145" cy="396" rx="18" ry="9" transform="rotate(-42 145 396)" fill="#B5657E"/>
+    <ellipse cx="164" cy="330" rx="16" ry="8" transform="rotate(-36 164 330)" fill="#5A2243"/>
+    <ellipse cx="128" cy="348" rx="15" ry="7.5" transform="rotate(28 128 348)" fill="#C6869C"/>
+    <ellipse cx="182" cy="272" rx="13" ry="6.5" transform="rotate(-48 182 272)" fill="#B5657E"/>
+  </g>
+
+  <!-- Subtle terracotta leaf stem on right -->
+  <g opacity="0.38">
+    <path d="M518 490 C512 405 495 340 468 292" fill="none" stroke="#C47A5E" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="496" cy="382" rx="15" ry="7.5" transform="rotate(32 496 382)" fill="#C47A5E"/>
+    <ellipse cx="476" cy="322" rx="13" ry="6.5" transform="rotate(42 476 322)" fill="#D8987F"/>
+  </g>
+
+  <!-- Stylized Warm Editorial Portrait for Dr Sanae Melaim -->
+  <!-- Back hair volume -->
+  <path d="M236 286 C228 214 272 172 324 172 C378 172 418 218 410 294 C406 346 418 394 402 426 L242 426 C228 392 242 340 236 286 Z" fill="#3B2E2A"/>
+
+  <!-- Neck & shoulders -->
+  <path d="M286 382 L354 382 L364 468 L276 468 Z" fill="url(#skinGrad)"/>
+  <path d="M286 394 C308 412 332 412 354 394" fill="none" stroke="#C69477" stroke-width="2" opacity="0.5"/>
+
+  <!-- Soft cream inner blouse -->
+  <path d="M242 464 C264 446 288 442 320 442 C352 442 376 446 398 464 L415 800 L225 800 Z" fill="url(#blouseGrad)"/>
+
+  <!-- Tailored white medical coat -->
+  <path d="M126 800 C134 622 162 522 224 476 C246 460 264 452 278 448 L320 584 L362 448 C376 452 394 460 416 476 C478 522 506 622 514 800 Z" fill="url(#coatGrad)" stroke="#DDD5C9" stroke-width="2"/>
+
+  <!-- Coat tailored lapels -->
+  <path d="M278 448 L244 504 L276 530 L320 584" fill="#FAF8F5" stroke="#D5CCC0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M362 448 L396 504 L364 530 L320 584" fill="#FAF8F5" stroke="#D5CCC0" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Subtle coat seam & pocket -->
+  <line x1="320" y1="584" x2="320" y2="800" stroke="#DDD5C9" stroke-width="1.8"/>
+  <path d="M376 628 L444 628 L444 696 C444 708 434 716 422 716 L398 716 C386 716 376 708 376 696 Z" fill="#FFFFFF" stroke="#E0D8CC" stroke-width="1.6"/>
+  <!-- Tiny sage emblem pin on lapel -->
+  <circle cx="384" cy="542" r="7" fill="#3F5E52"/>
+  <circle cx="384" cy="542" r="2.5" fill="#FAF7F2"/>
+
+  <!-- Stethoscope draped gently around neck -->
+  <path d="M268 456 C250 510 246 575 268 622 C282 652 310 662 320 662 C330 662 358 652 372 622 C394 575 390 510 372 456" fill="none" stroke="#5A2243" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M320 662 L320 726 C320 744 338 754 358 754 C378 754 396 742 396 722 L396 672" fill="none" stroke="#5A2243" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Stethoscope chest piece -->
+  <circle cx="396" cy="662" r="16" fill="#B96882" stroke="#FAF7F2" stroke-width="3"/>
+  <circle cx="396" cy="662" r="6" fill="#FAF7F2"/>
+
+  <!-- Head / Face -->
+  <path d="M254 294 C254 234 282 204 320 204 C358 204 386 234 386 294 C386 356 356 400 320 400 C284 400 254 356 254 294 Z" fill="url(#skinGrad)"/>
+
+  <!-- Warm hair sweep framing face -->
+  <path d="M250 288 C252 222 288 188 338 192 C376 196 398 228 394 288 C382 252 358 232 320 228 C288 226 264 252 250 288 Z" fill="#3B2E2A"/>
+  <path d="M274 226 C298 214 334 214 364 230" fill="none" stroke="#5A4741" stroke-width="2" opacity="0.45"/>
+
+  <!-- Subtle warm cheeks -->
+  <ellipse cx="282" cy="332" rx="16" ry="8" fill="#D98F78" opacity="0.22"/>
+  <ellipse cx="358" cy="332" rx="16" ry="8" fill="#D98F78" opacity="0.22"/>
+
+  <!-- Gentle editorial facial features (warm, serene, reassuring expression) -->
+  <!-- Eyebrows -->
+  <path d="M274 286 C284 280 296 280 306 285" fill="none" stroke="#3B2E2A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M334 285 C344 280 356 280 366 286" fill="none" stroke="#3B2E2A" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <path d="M279 304 C286 298 296 298 303 304" fill="none" stroke="#2C2320" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M337 304 C344 298 354 298 361 304" fill="none" stroke="#2C2320" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="291" cy="304" r="3" fill="#2C2320"/>
+  <circle cx="349" cy="304" r="3" fill="#2C2320"/>
+  <!-- Nose -->
+  <path d="M320 296 L317 328 C317 332 322 334 326 332" fill="none" stroke="#BA886B" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Empathetic gentle smile -->
+  <path d="M300 354 C312 365 328 365 340 354" fill="none" stroke="#A65E4D" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Minimalist gold stud earrings -->
+  <circle cx="252" cy="326" r="4" fill="#D4A373"/>
+  <circle cx="388" cy="326" r="4" fill="#D4A373"/>
+
+  <!-- Subtle architectural frame border -->
+  <rect x="24" y="24" width="592" height="752" rx="18" fill="none" stroke="#3F5E52" stroke-width="1.2" opacity="0.22"/>
+</svg>

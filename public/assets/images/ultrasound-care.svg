@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Espace d'échographie obstétricale et de suivi bienveillant">
+  <defs>
+    <linearGradient id="suiteBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5F7"/>
+      <stop offset="60%" stop-color="#F4E9EE"/>
+      <stop offset="100%" stop-color="#EDE0E6"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#431A32"/>
+      <stop offset="100%" stop-color="#2D1021"/>
+    </linearGradient>
+    <linearGradient id="pulseWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D99B84" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#E5A88F" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D99B84" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="cardDrop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#23332C" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Soft room backdrop -->
+  <rect width="800" height="600" fill="url(#suiteBg)"/>
+
+  <!-- Warm organic sunlit arcs in background -->
+  <circle cx="145" cy="145" r="170" fill="#F5E7D9" opacity="0.65"/>
+  <circle cx="670" cy="480" r="190" fill="#D9E5DD" opacity="0.65"/>
+
+  <!-- Subtle architectural wall molding -->
+  <rect x="44" y="44" width="712" height="512" rx="22" fill="none" stroke="#3F5E52" stroke-width="1" opacity="0.18"/>
+
+  <!-- Sleek modern ultrasound monitor card (center-left) -->
+  <g filter="url(#cardDrop)">
+    <!-- Stand base -->
+    <rect x="275" y="424" width="16" height="68" rx="6" fill="#C7BEB2"/>
+    <ellipse cx="283" cy="494" rx="74" ry="12" fill="#D6CEC2"/>
+    <!-- Monitor bezel -->
+    <rect x="116" y="128" width="334" height="296" rx="20" fill="#FAF8F4" stroke="#DDD4C7" stroke-width="2"/>
+    <!-- Dark serene diagnostic display -->
+    <rect x="134" y="146" width="298" height="218" rx="12" fill="url(#screenGlow)"/>
+
+    <!-- Stylized gentle ultrasound fan & soothing fetal/wave resonance -->
+    <path d="M283 166 L192 318 C222 338 252 346 283 346 C314 346 344 338 374 318 Z" fill="#7D3E60" opacity="0.45"/>
+    <path d="M283 174 L216 306 C238 320 260 326 283 326 C306 326 328 320 350 306 Z" fill="#9E567B" opacity="0.45"/>
+    <!-- Concentric acoustic rings -->
+    <path d="M234 260 C252 276 314 276 332 260" fill="none" stroke="#B6D0C4" stroke-width="1.6" opacity="0.55"/>
+    <path d="M214 290 C244 314 322 314 352 290" fill="none" stroke="#B6D0C4" stroke-width="1.4" opacity="0.4"/>
+    <!-- Soft poetic crescent inside scan -->
+    <path d="M276 232 C258 242 254 268 268 286 C280 300 302 300 314 288 C298 292 284 284 278 270 C272 256 278 240 292 234 C286 231 281 230 276 232 Z" fill="#F2DDD2" opacity="0.88"/>
+    <circle cx="298" cy="248" r="11" fill="#F5E5DC" opacity="0.82"/>
+
+    <!-- Gentle fetal heartbeat waveform line at bottom of screen -->
+    <path d="M152 344 L210 344 L222 330 L232 354 L244 318 L256 350 L268 344 L318 344 L330 332 L340 352 L352 322 L364 348 L376 344 L414 344" fill="none" stroke="url(#pulseWave)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Minimalist control panel dots below screen -->
+    <circle cx="164" cy="394" r="7" fill="#E3DACD"/>
+    <circle cx="190" cy="394" r="7" fill="#E3DACD"/>
+    <circle cx="216" cy="394" r="7" fill="#C47A5E"/>
+    <rect x="260" y="388" width="110" height="12" rx="6" fill="#EBE3D8"/>
+    <circle cx="396" cy="394" r="10" fill="#3F5E52" opacity="0.22"/>
+  </g>
+
+  <!-- Floating botanical & maternity wellness card (right side) -->
+  <g filter="url(#cardDrop)">
+    <rect x="488" y="168" width="218" height="278" rx="22" fill="#FFFFFF" stroke="#E5DDD1" stroke-width="1.5"/>
+    <!-- Soft terracotta arched header inside card -->
+    <path d="M514 328 L514 246 C514 210 546 190 597 190 C648 190 680 210 680 246 L680 328 Z" fill="#F6EAE4"/>
+
+    <!-- Delicate continuous-line maternity / care emblem -->
+    <circle cx="597" cy="238" r="16" fill="none" stroke="#B96882" stroke-width="2.4"/>
+    <path d="M578 260 C562 276 560 302 574 322 M614 260 C634 274 636 306 618 326 C600 344 568 338 564 316" fill="none" stroke="#5A2243" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Gentle heart leaf -->
+    <path d="M597 288 C597 278 585 276 585 286 C585 294 597 302 597 302 C597 302 609 294 609 286 C609 276 597 278 597 288 Z" fill="#B96882" opacity="0.78"/>
+
+    <!-- Decorative editorial lines on card footer -->
+    <rect x="526" y="356" width="142" height="10" rx="5" fill="#3F5E52" opacity="0.2"/>
+    <rect x="548" y="380" width="98" height="8" rx="4" fill="#3F5E52" opacity="0.12"/>
+    <rect x="536" y="406" width="122" height="20" rx="10" fill="#E8EFEA"/>
+  </g>
+
+  <!-- Botanical eucalyptus branch accent bottom-right -->
+  <g opacity="0.78">
+    <path d="M624 548 C658 518 692 486 734 456" fill="none" stroke="#3F5E52" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="668" cy="512" rx="15" ry="8" transform="rotate(-38 668 512)" fill="#6B8A7E"/>
+    <ellipse cx="702" cy="488" rx="14" ry="7.5" transform="rotate(-24 702 488)" fill="#3F5E52"/>
+    <ellipse cx="688" cy="470" rx="13" ry="7" transform="rotate(28 688 470)" fill="#7E9C8F"/>
+    <ellipse cx="732" cy="454" rx="11" ry="6" transform="rotate(-30 732 454)" fill="#6B8A7E"/>
+  </g>
+</svg>

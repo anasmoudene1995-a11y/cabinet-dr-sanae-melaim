@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "preview": "node scripts/build.mjs && npx --yes serve dist"
+    "setup": "npm install && npx playwright install chromium",
+    "preview": "npx --yes serve public"
   },
   "devDependencies": {
     "playwright": "1.66.0"
