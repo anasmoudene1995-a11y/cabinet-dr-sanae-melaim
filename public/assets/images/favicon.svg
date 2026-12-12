@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#3F5E52"/>
-  <!-- Stylized S & Maternity Ribbon echoing Dr Sanae Melaim's card -->
-  <path d="M41 16 C35 11 22 12 20 20 C18 27 28 30 35 33 C43 37 45 45 38 51 C31 56 20 53 18 46" fill="none" stroke="#FAF7F2" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="31" cy="21" r="4.2" fill="#E3A58E"/>
-  <path d="M27 39 C29 35 35 36 36 41 C37 45 33 48 29 47" fill="none" stroke="#E3A58E" stroke-width="2.4" stroke-linecap="round"/>
-</svg>

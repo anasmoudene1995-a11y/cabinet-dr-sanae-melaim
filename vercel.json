@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo 'Aucune installation : pages pré-générées dans public/'",
-  "buildCommand": "echo 'Aucun build : public/ est généré en local avec npm run build'",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
   "outputDirectory": "public",
   "trailingSlash": true,
   "redirects": [

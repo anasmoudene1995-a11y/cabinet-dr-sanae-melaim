@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://cabinet-dr-sanae-melaim.vercel.app/sitemap.xml

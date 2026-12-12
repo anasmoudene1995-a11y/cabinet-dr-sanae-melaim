@@ -1,15 +1,14 @@
 /**
- * Build statique du site : génère dist/{fr,en,ar}/… à partir des pages source.
+ * Build statique du site : génère public/{fr,en,ar}/… à partir des pages source.
+ * Vercel lance ce build lui-même à chaque push (vercel.json) : aucune commande à taper.
  *
- *   npm run build                         → public/ (à commiter : Vercel le sert tel quel)
+ *   npm run build                         → public/ (non commité)
  *   SITE_URL=https://… npm run build      (sinon DEFAULT_SITE_URL)
  *
- * Chromium ne fonctionne pas dans l'environnement de build de Vercel : les pages
- * sont donc générées en local puis commitées (voir vercel.json, sans build).
- *
  * Principe : chaque page source (index.html, cabinet.html, acte.html?id=…) est
- * ouverte dans Chromium (Playwright) avec window.__PRERENDER__ = { lang, actId }.
- * js/app.js construit alors la page exactement comme dans le navigateur, mais
+ * chargée dans jsdom (DOM en pur Node, sans navigateur) avec
+ * window.__PRERENDER__ = { lang, actId }, puis js/i18n.js et js/app.js y sont
+ * exécutés : la page est construite exactement comme dans le navigateur, mais
  * dans un état neutre (pas d'animations jouées, pas de jour courant surligné,
  * aucun menu ni panneau ouvert, aucun écouteur). Le HTML obtenu est enregistré,
  * puis l'en-tête <head> est complété : title, description, canonical, hreflang,
@@ -18,14 +17,13 @@
  *
  * Toutes les informations viennent de js/i18n.js : rien n'est inventé ici.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, statSync } from "node:fs";
-import { createServer } from "node:http";
-import { dirname, join, extname, normalize } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, process.env.OUT_DIR || "public");
+const OUT = resolve(ROOT, process.env.OUT_DIR || "public");
 
 /** URL publique du site (sans / final). À changer quand le domaine définitif sera acheté. */
 const DEFAULT_SITE_URL = "https://cabinet-dr-sanae-melaim.vercel.app";
@@ -305,78 +303,97 @@ function headFor(p) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Serveur local + capture Chromium                                           */
+/* Capture avec jsdom (pur Node, sans navigateur)                             */
 /* -------------------------------------------------------------------------- */
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".svg": "image/svg+xml",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon"
-};
+const SCRIPTS = ["js/i18n.js", "js/app.js"].map((f) => readFileSync(join(ROOT, f), "utf8"));
+const VIEWPORT = { width: 1440, height: 900 };
 
-function startServer() {
-  const server = createServer((req, res) => {
-    const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    const file = normalize(join(ROOT, urlPath === "/" ? "index.html" : urlPath));
-    if (!file.startsWith(ROOT) || !existsSync(file) || statSync(file).isDirectory()) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, { "Content-Type": MIME[extname(file)] || "application/octet-stream" });
-    res.end(readFileSync(file));
+/**
+ * Remplacements simples des API navigateur que jsdom n'implémente pas.
+ * En mode capture, app.js n'en a normalement pas besoin (ni écouteurs ni
+ * animations) : ces bouchons évitent seulement une erreur si cela change.
+ */
+function installBrowserStubs(window) {
+  window.innerWidth = VIEWPORT.width;
+  window.innerHeight = VIEWPORT.height;
+  window.matchMedia = (query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => false
   });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  };
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  window.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
+  window.cancelAnimationFrame = (id) => clearTimeout(id);
+  window.scrollTo = () => {};
+  window.scrollBy = () => {};
+  window.Element.prototype.scrollIntoView = function () {};
+  window.Element.prototype.scrollBy = function () {};
 }
 
-async function launchBrowser() {
-  const { chromium } = await import("playwright");
-  return chromium.launch();
-}
-
-async function capture(browser, origin, p) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: true });
-  // Polices Google inutiles pour la capture (et indisponibles hors ligne)
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
-  const page = await context.newPage();
+async function capture(p) {
+  const { JSDOM, VirtualConsole } = await import("jsdom");
   const errors = [];
-  page.on("pageerror", (err) => errors.push(err.message));
-  await page.addInitScript((data) => {
-    window.__PRERENDER__ = data;
-  }, { lang: p.lang, actId: p.actId || null });
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on("jsdomError", (err) => errors.push(err.message));
 
   const src = SOURCE_FILES[p.page] + (p.actId ? `?id=${encodeURIComponent(p.actId)}` : "");
-  await page.goto(`${origin}/${src}`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("html[data-prerendered]", { state: "attached", timeout: 15000 });
-  if (errors.length) throw new Error(`Erreur JS sur ${src} (${p.lang}) : ${errors.join(" | ")}`);
+  // Aucune ressource externe chargée (polices, images, scripts) : seuls i18n.js et app.js sont exécutés ci-dessous
+  const dom = new JSDOM(readFileSync(join(ROOT, SOURCE_FILES[p.page]), "utf8"), {
+    url: `http://localhost/${src}`,
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+    virtualConsole
+  });
+  const { window } = dom;
+  const { document } = window;
+  installBrowserStubs(window);
+  window.__PRERENDER__ = { lang: p.lang, actId: p.actId || null };
+  try {
+    for (const code of SCRIPTS) window.eval(code);
+    document.dispatchEvent(new window.Event("DOMContentLoaded", { bubbles: true }));
+  } catch (err) {
+    errors.push(err.message);
+  }
+  if (errors.length || !document.documentElement.hasAttribute("data-prerendered")) {
+    window.close();
+    throw new Error(`Erreur JS sur ${src} (${p.lang}) : ${errors.join(" | ") || "rendu incomplet"}`);
+  }
 
-  const html = await page.evaluate((headHtml) => {
-    const root = document.documentElement;
-    root.removeAttribute("data-prerendered");
-    const head = document.head;
-    head
-      .querySelectorAll(
-        'title, meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="canonical"], link[rel="alternate"], base'
-      )
-      .forEach((el) => el.remove());
-    // <base href="/"> : les chemins relatifs (assets/, css/, js/) fonctionnent à toutes les profondeurs
-    const charset = head.querySelector("meta[charset]");
-    const base = document.createElement("base");
-    base.setAttribute("href", "/");
-    charset.after(base);
-    head.querySelector('meta[name="viewport"]').insertAdjacentHTML("afterend", "\n  " + headHtml);
-    return "<!DOCTYPE html>\n" + root.outerHTML + "\n";
-  }, headFor(p));
+  const root = document.documentElement;
+  root.removeAttribute("data-prerendered");
+  const head = document.head;
+  head
+    .querySelectorAll(
+      'title, meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="canonical"], link[rel="alternate"], base'
+    )
+    .forEach((el) => el.remove());
+  // <base href="/"> : les chemins relatifs (assets/, css/, js/) fonctionnent à toutes les profondeurs
+  const base = document.createElement("base");
+  base.setAttribute("href", "/");
+  head.querySelector("meta[charset]").after(base);
+  head.querySelector('meta[name="viewport"]').insertAdjacentHTML("afterend", "\n  " + headFor(p));
+  const html = "<!DOCTYPE html>\n" + root.outerHTML + "\n";
+  window.close();
 
   // Lignes vides laissées dans <head> par les balises retirées
-  const tidy = html.replace(/<head>[\s\S]*?<\/head>/, (head) => head.replace(/\n(?:[ \t]*\n)+/g, "\n"));
-
-  await context.close();
-  return tidy;
+  return html.replace(/<head>[\s\S]*?<\/head>/, (h) => h.replace(/\n(?:[ \t]*\n)+/g, "\n"));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -464,19 +481,11 @@ async function main() {
   for (const dir of COPY_DIRS) cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true });
 
   const pages = pageList();
-  const server = await startServer();
-  const origin = `http://127.0.0.1:${server.address().port}`;
-  const browser = await launchBrowser();
-  try {
-    for (const p of pages) {
-      const html = await capture(browser, origin, p);
-      const file = join(OUT, pathFor(p.lang, p.page, p.actId), "index.html");
-      mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, html);
-    }
-  } finally {
-    await browser.close();
-    server.close();
+  for (const p of pages) {
+    const html = await capture(p);
+    const file = join(OUT, pathFor(p.lang, p.page, p.actId), "index.html");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
   }
 
   writeFileSync(join(OUT, "sitemap.xml"), sitemap(pages));

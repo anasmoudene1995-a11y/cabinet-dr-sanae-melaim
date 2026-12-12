@@ -5,14 +5,13 @@
   "description": "Site vitrine multilingue (FR / EN / AR) du cabinet du Dr Sanae Melaim, Fès : build statique SEO",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "setup": "npm install && npx playwright install chromium",
-    "preview": "npx --yes serve public"
+    "preview": "node scripts/build.mjs && npx --yes serve public"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "jsdom": "^31.2.0"
   }
 }
