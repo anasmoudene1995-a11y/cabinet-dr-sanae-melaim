@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npx playwright install chromium && npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/acte.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<id>[a-z0-9-]+)" }],
+      "destination": "/fr/actes/:id/",
+      "statusCode": 301
+    },
+    { "source": "/acte.html", "destination": "/fr/", "statusCode": 301 },
+    { "source": "/index.html", "destination": "/fr/", "statusCode": 301 },
+    { "source": "/cabinet.html", "destination": "/fr/cabinet/", "statusCode": 301 },
+    { "source": "/conseils.html", "destination": "/fr/conseils/", "statusCode": 301 },
+    { "source": "/rendez-vous.html", "destination": "/fr/rendez-vous/", "statusCode": 301 },
+    { "source": "/specialites.html", "destination": "/fr/", "statusCode": 301 },
+    { "source": "/", "destination": "/fr/", "statusCode": 302 }
+  ],
+  "headers": [
+    {
+      "source": "/assets/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

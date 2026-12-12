@@ -11,12 +11,41 @@
   const CONFIG = window.CLINIC_CONFIG;
   const I18N = window.I18N;
 
+  /* --------------------------------------------------------------------------
+   * Site statique (build) : chaque langue a ses propres URL (/fr/, /en/, /ar/).
+   * - PRERENDER : défini uniquement par scripts/build.mjs pendant la capture
+   *   (rendu neutre : pas d'animations, d'écouteurs, de jour courant…).
+   * - STATIC_LANG : langue imposée par la page générée (<html data-static-lang>).
+   * Ouverts directement (index.html, acte.html?id=…), les fichiers source
+   * gardent leur fonctionnement d'origine (langue mémorisée, liens .html).
+   * -------------------------------------------------------------------------- */
+  const PRERENDER = window.__PRERENDER__ || null;
+  if (PRERENDER) {
+    document.documentElement.setAttribute("data-static-lang", PRERENDER.lang);
+    if (PRERENDER.actId && document.body) document.body.setAttribute("data-act-id", PRERENDER.actId);
+  }
+  const STATIC_LANG = document.documentElement.getAttribute("data-static-lang");
+  const IS_STATIC = Boolean(STATIC_LANG && I18N[STATIC_LANG]);
+  const STATIC_PAGE_PATHS = {
+    home: "",
+    cabinet: "cabinet/",
+    conseils: "conseils/",
+    "rendez-vous": "rendez-vous/"
+  };
+  const STATIC_FILE_PAGES = {
+    "index.html": "home",
+    "cabinet.html": "cabinet",
+    "conseils.html": "conseils",
+    "rendez-vous.html": "rendez-vous"
+  };
+
   const state = {
     page: document.body?.dataset?.page || "home",
     lang: "fr",
     specialtyFilter: "all",
     faqFilter: "all",
-    openFaqIndex: 0,
+    // Capture statique : toutes les réponses fermées (le navigateur rouvre la première au chargement)
+    openFaqIndex: window.__PRERENDER__ ? -1 : 0,
     lastFocusedBeforeModal: null
   };
 
@@ -48,6 +77,47 @@
       // ignore storage errors
     }
     return "fr";
+  }
+
+  function getCurrentActId() {
+    return document.body?.dataset?.actId || new URLSearchParams(window.location.search).get("id");
+  }
+
+  /** Chemin public d'une page du site statique, ex. staticPath("ar", "acte", "colposcopie") → /ar/actes/colposcopie/ */
+  function staticPath(lang, page, actId) {
+    if (page === "acte") return `/${lang}/actes/${encodeURIComponent(actId || "")}/`;
+    return `/${lang}/${STATIC_PAGE_PATHS[page] || ""}`;
+  }
+
+  function toStaticHref(href) {
+    if (!href) return href;
+    if (href.startsWith("#")) {
+      // Avec <base href="/">, une ancre seule doit garder le chemin de la page courante
+      return staticPath(state.lang, state.page, getCurrentActId()) + href;
+    }
+    const m = href.match(/^([a-z-]+\.html)(\?[^#]*)?(#.*)?$/);
+    if (!m) return href;
+    const file = m[1];
+    const query = m[2] || "";
+    const hash = m[3] || "";
+    if (file === "acte.html") {
+      const id = new URLSearchParams(query).get("id");
+      return id ? staticPath(state.lang, "acte", id) + hash : `/${state.lang}/#actes`;
+    }
+    if (file === "specialites.html") return `/${state.lang}/#actes`;
+    const page = STATIC_FILE_PAGES[file];
+    if (!page) return href;
+    return staticPath(state.lang, page) + query + hash;
+  }
+
+  /** Réécrit les liens internes (index.html, acte.html?id=…) vers les URL du site statique. */
+  function localizeLinks(root = document) {
+    if (!IS_STATIC) return;
+    root.querySelectorAll("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      const next = toStaticHref(href);
+      if (next && next !== href) a.setAttribute("href", next);
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -301,19 +371,24 @@
     if (!I18N[lang]) return;
     state.lang = lang;
 
-    try {
-      localStorage.setItem("cabinet_lang", lang);
-    } catch (_) {
-      // ignore
+    if (!PRERENDER) {
+      try {
+        localStorage.setItem("cabinet_lang", lang);
+      } catch (_) {
+        // ignore
+      }
     }
 
     const dict = I18N[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = dict.dir;
-    document.title = getPageTitle(dict);
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+    // Site statique : titre et description sont écrits par le build, page par page
+    if (!IS_STATIC) {
+      document.title = getPageTitle(dict);
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+    }
 
     // Sync language buttons
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -407,6 +482,7 @@
     renderFaqFilters(dict);
     renderFaqList(dict);
     renderPracticalInfo(dict);
+    localizeLinks();
   }
 
   /* --------------------------------------------------------------------------
@@ -557,7 +633,7 @@
       }
     `;
 
-    requestAnimationFrame(() => updateGalleryTransform(0));
+    if (!PRERENDER) requestAnimationFrame(() => updateGalleryTransform(0));
   }
 
   function goToGallerySlide(nextIdx) {
@@ -722,7 +798,7 @@
 
   function renderNavActsMenu(dict) {
     const items = dict.specialties?.items || [];
-    const currentId = new URLSearchParams(window.location.search).get("id");
+    const currentId = getCurrentActId();
 
     const desktopMenu = document.getElementById("nav-acts-menu");
     if (desktopMenu) {
@@ -766,7 +842,15 @@
 
   function renderHomeReviews(dict) {
     const mount = document.getElementById("home-reviews-mount");
-    if (!mount || !dict.reviews?.items?.length) return;
+    // Section affichée uniquement si reviewsEnabled vaut true ET que de vrais avis existent
+    const enabled = CONFIG.reviewsEnabled === true && Boolean(dict.reviews?.items?.length);
+    const section = document.getElementById("avis");
+    if (section) section.hidden = !enabled;
+    if (!mount) return;
+    if (!enabled) {
+      mount.innerHTML = "";
+      return;
+    }
 
     const rev = dict.reviews;
     const isRtl = dict.dir === "rtl";
@@ -874,22 +958,57 @@
     }
   }
 
+  /** Questions de la FAQ liées à un acte (CONFIG.actFaq), suivies des questions pratiques. */
+  function getActFaq(dict, actId) {
+    const items = dict.faq?.items || [];
+    const ids = [...((CONFIG.actFaq || {})[actId] || []), ...(CONFIG.practicalFaq || [])];
+    const picked = ids.map((id) => items.find((it) => it.id === id)).filter(Boolean);
+    return picked.length ? picked : items.slice(0, 3);
+  }
+
+  function splitSentences(text) {
+    return String(text || "").split(/(?<=[.!?؟])\s+/).filter(Boolean);
+  }
+
+  /**
+   * Réponse courte en tête de page d'acte, composée uniquement de textes existants :
+   * description de l'acte, durée (phrase reprise de la FAQ si elle existe), examens réalisés.
+   */
+  function getActShortAnswer(dict, act) {
+    const parts = [act.desc];
+    const dur = (CONFIG.actDuration || {})[act.id];
+    if (dur) {
+      const faqItem = (dict.faq?.items || []).find((it) => it.id === dur.faq);
+      const sentence = faqItem ? splitSentences(faqItem.a)[dur.sentence] : "";
+      if (sentence) parts.push(sentence);
+    }
+    const heading = dict.actePage?.pointsHeading;
+    if (heading && act.points?.length) {
+      const isAr = dict.dir === "rtl";
+      const colon = state.lang === "fr" ? " : " : ": ";
+      const sep = isAr ? "؛ " : state.lang === "fr" ? " ; " : "; ";
+      parts.push(`${heading}${colon}${act.points.join(sep)}.`);
+    }
+    return parts.join(" ");
+  }
+
   function renderActeDetail(dict) {
     const mount = document.getElementById("acte-detail-mount");
     if (!mount || !dict.specialties?.items?.length) return;
 
     const items = dict.specialties.items;
-    const requestedId = new URLSearchParams(window.location.search).get("id");
+    const requestedId = getCurrentActId();
     const act = items.find((i) => i.id === requestedId) || items[0];
     const ap = dict.actePage;
     const otherActs = items.filter((i) => i.id !== act.id);
     const arrow = dict.dir === "rtl" ? "←" : "→";
 
-    if (dict.pages?.acteTitle) {
+    if (dict.pages?.acteTitle && !IS_STATIC) {
       document.title = dict.pages.acteTitle.replace("{act}", act.title);
     }
 
-    const relatedFaq = (dict.faq?.items || []).slice(0, 3);
+    const relatedFaq = getActFaq(dict, act.id);
+    const shortAnswer = getActShortAnswer(dict, act);
 
     mount.innerHTML = `
       <nav class="acte-breadcrumb" aria-label="Fil d'Ariane">
@@ -903,7 +1022,7 @@
       <header class="acte-header">
         <span class="specialty-tag">${escapeHtml(act.categoryLabel)} · ${escapeHtml(act.duration)}</span>
         <h1 class="acte-title">${escapeHtml(act.title)}</h1>
-        <p class="acte-lead">${escapeHtml(act.desc)}</p>
+        <p class="acte-lead" id="acte-reponse-courte">${escapeHtml(shortAnswer)}</p>
       </header>
 
       <section class="acte-block">
@@ -1252,7 +1371,7 @@
     }
 
     const dateInput = document.getElementById("booking-date");
-    if (dateInput) {
+    if (dateInput && !PRERENDER) {
       dateInput.min = new Date().toISOString().split("T")[0];
     }
   }
@@ -1474,7 +1593,8 @@
     const hoursEl = document.getElementById("hours-list");
     if (hoursEl) {
       const jsDay = new Date().getDay();
-      const todayIndex = jsDay === 0 ? 6 : jsDay - 1;
+      // Capture statique : aucun jour surligné (le navigateur le recalcule au chargement)
+      const todayIndex = PRERENDER ? -1 : jsDay === 0 ? 6 : jsDay - 1;
 
       hoursEl.innerHTML = dict.practical.hours
         .map(
@@ -1585,6 +1705,15 @@
       if (langBtn) {
         const newLang = langBtn.getAttribute("data-lang");
         if (newLang && newLang !== state.lang) {
+          if (IS_STATIC && I18N[newLang]) {
+            try {
+              localStorage.setItem("cabinet_lang", newLang);
+            } catch (_) {
+              // ignore
+            }
+            window.location.href = staticPath(newLang, state.page, getCurrentActId()) + window.location.hash;
+            return;
+          }
           setLanguage(newLang);
         }
         return;
@@ -1636,6 +1765,7 @@
         state.specialtyFilter = specFilterBtn.getAttribute("data-specialty-filter");
         renderSpecialtyFilters(I18N[state.lang]);
         renderSpecialties(I18N[state.lang]);
+        localizeLinks();
         return;
       }
 
@@ -1661,6 +1791,7 @@
         renderHomeFaq(I18N[state.lang]);
         renderActeDetail(I18N[state.lang]);
         renderFaqList(I18N[state.lang]);
+        localizeLinks();
         return;
       }
 
@@ -1878,7 +2009,12 @@
   document.addEventListener("DOMContentLoaded", () => {
     mountSharedLayout();
     applyClinicConfig();
-    setLanguage(getStoredLang());
+    setLanguage(IS_STATIC ? STATIC_LANG : getStoredLang());
+    if (PRERENDER) {
+      // Capture du build : HTML neutre, sans écouteurs ni animations jouées
+      document.documentElement.setAttribute("data-prerendered", "true");
+      return;
+    }
     bindEvents();
     startGalleryAutoplay();
   });

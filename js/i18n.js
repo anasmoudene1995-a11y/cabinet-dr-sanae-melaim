@@ -38,6 +38,26 @@ window.CLINIC_CONFIG = {
   emergencyAmbulance: "15",
   maternityEmergencyDisplay: "05 35 65 65 65",
   maternityEmergencyHref: "tel:+212535656565",
+  /* Section « Ce que disent nos patientes » : passer à true uniquement
+     lorsque de VRAIS avis vérifiés sont ajoutés dans reviews.items (FR/EN/AR). */
+  reviewsEnabled: false,
+  /* Questions de la FAQ (faq.items[].id) affichées sur chaque page d'acte :
+     d'abord celles qui concernent l'acte, puis les questions pratiques. */
+  actFaq: {
+    "echographie-obs": ["debut-grossesse", "regles"],
+    "fertilite-amp": ["infertilite", "regles"],
+    colposcopie: ["colposcopie", "regles"],
+    grossesse: ["debut-grossesse"],
+    "suivi-gyneco": ["regles"],
+    contraception: ["regles"],
+    endometriose: ["regles"],
+    menopause: []
+  },
+  practicalFaq: ["rdv", "mutuelles", "adresse"],
+  /* Durée d'un acte, reprise d'une phrase existante de la FAQ (index de la phrase dans la réponse). */
+  actDuration: {
+    colposcopie: { faq: "colposcopie", sentence: 1 }
+  },
   /* Galerie photos réelles du cabinet (6 espaces uniques) */
   gallery: [
     {
@@ -551,36 +571,50 @@ window.I18N = {
       ],
       items: [
         {
+          id: "rdv",
+
           cat: "consultation",
           q: "Comment prendre rendez-vous avec le Dr Sanae Melaim ?",
           a: "Vous pouvez appeler directement le secrétariat au 05 35 65 65 65, envoyer une demande via notre page Rendez-vous, ou contacter le cabinet par WhatsApp."
         },
         {
+          id: "regles",
+
           cat: "consultation",
           q: "Puis-je venir en consultation pendant mes règles ?",
           a: "Oui pour la plupart des motifs (douleurs, contraception, bilan de fertilité, échographie pelvienne en début de cycle). En revanche, le frottis cervico-utérin et la colposcopie sont préférablement programmés en dehors des saignements."
         },
         {
+          id: "colposcopie",
+
           cat: "consultation",
           q: "Qu'est-ce que la colposcopie et est-ce douloureux ?",
           a: "La colposcopie est un examen précis du col de l'utérus réalisé à l'aide d'une loupe binoculaire éclairée, généralement prescrit après un frottis anormal. Elle est réalisée en consultation au cabinet, dure une dizaine de minutes et est généralement indolore."
         },
         {
+          id: "debut-grossesse",
+
           cat: "grossesse",
           q: "À quel moment consulter dès le début d'une grossesse ?",
           a: "Dès que votre test de grossesse est positif, prenez rendez-vous autour de 6 à 8 semaines d'aménorrhée pour l'échographie de datation et le bilan initial (ou plus tôt en cas de douleurs ou saignements)."
         },
         {
+          id: "infertilite",
+
           cat: "grossesse",
           q: "Le Dr Sanae Melaim prend-elle en charge les bilans d'infertilité ?",
           a: "Oui. Diplômée en Infertilité et Aide Médicale à la Procréation (Université Paris Cité – France), le Dr Sanae Melaim réalise les bilans d'infertilité du couple, le monitorage de l'ovulation et l'accompagnement spécialisé en AMP."
         },
         {
+          id: "mutuelles",
+
           cat: "pratique",
           q: "Les feuilles de soins pour mutuelles et AMO (CNSS / CNOPS) sont-elles fournies ?",
           a: "Oui, une feuille de soins dûment remplie et cachetée vous est remise pour vos démarches de remboursement auprès de la CNSS, CNOPS, AMO ou de votre assurance/mutuelle privée."
         },
         {
+          id: "adresse",
+
           cat: "pratique",
           q: "Où se situe exactement le cabinet à Fès ?",
           a: "Le cabinet du Dr Sanae Melaim se situe au Bureau 2, 1er étage, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. Tél. : 05 35 65 65 65."
@@ -686,33 +720,7 @@ window.I18N = {
       writeCta: "Écrire un avis",
       prevLabel: "Avis précédent",
       nextLabel: "Avis suivant",
-      /* Exemples de mise en page à remplacer par les vrais avis Google de vos patientes */
-      items: [
-        {
-          initials: "S.B",
-          author: "Salma B.",
-          context: "Suivi de grossesse",
-          text: "Médecin très à l'écoute, douce et rassurante tout au long de mon suivi de grossesse. Les explications lors de chaque échographie sont claires et le cabinet est apaisant."
-        },
-        {
-          initials: "M.E",
-          author: "Meryem E.",
-          context: "Échographie & Consultation",
-          text: "Accueil chaleureux dès le secrétariat et prise en charge très professionnelle. Le Dr Sanae Melaim prend vraiment le temps de répondre à toutes nos questions."
-        },
-        {
-          initials: "K.A",
-          author: "Kenza A.",
-          context: "Suivi gynécologique",
-          text: "Consultation sereine et ponctuelle à Ville Nouvelle. Hygiène irréprochable, équipement moderne et grande bienveillance à chaque visite."
-        },
-        {
-          initials: "N.H",
-          author: "Nadia H.",
-          context: "Colposcopie & Prévention",
-          text: "J'appréhendais mon examen de colposcopie, mais le Dr Melaim m'a mise en confiance dès la première minute par sa douceur et sa précision."
-        }
-      ]
+      items: []
     },
 
     floatingCta: "Prendre RDV"
@@ -1181,36 +1189,50 @@ window.I18N = {
       ],
       items: [
         {
+          id: "rdv",
+
           cat: "consultation",
           q: "How do I book an appointment with Dr Sanae Melaim?",
           a: "You can call the practice reception directly at 05 35 65 65 65, submit an online request on our Book Appointment page, or send a WhatsApp message."
         },
         {
+          id: "regles",
+
           cat: "consultation",
           q: "Can I attend my appointment during my period?",
           a: "Yes for most visits (pelvic pain, contraception, fertility evaluation, early-cycle pelvic ultrasound). Only cervical smears and colposcopy are best scheduled outside bleeding days."
         },
         {
+          id: "colposcopie",
+
           cat: "consultation",
           q: "What is a colposcopy and is it painful?",
           a: "Colposcopy is a magnified visual exam of the cervix performed after an abnormal Pap smear or positive HPV test. It takes about 10 minutes in the office and is generally painless."
         },
         {
+          id: "debut-grossesse",
+
           cat: "grossesse",
           q: "When should I schedule my first pregnancy visit?",
           a: "As soon as your pregnancy test is positive, book a visit around 6 to 8 weeks from your last period for a dating scan and baseline labs (or earlier if you have pain or bleeding)."
         },
         {
+          id: "infertilite",
+
           cat: "grossesse",
           q: "Does Dr Sanae Melaim offer fertility and ART care?",
           a: "Yes. Holding a University Diploma in Infertility and Assisted Reproductive Technology from Université Paris Cité (France), Dr Sanae Melaim conducts fertility evaluations, ovulation monitoring, and ART care."
         },
         {
+          id: "mutuelles",
+
           cat: "pratique",
           q: "Are reimbursement forms provided for AMO, CNSS, CNOPS, and private insurers?",
           a: "Yes, stamped medical reimbursement forms are provided at the practice for AMO, CNSS, CNOPS, and private insurance claims."
         },
         {
+          id: "adresse",
+
           cat: "pratique",
           q: "Where is the practice located in Fès?",
           a: "Dr Sanae Melaim's practice is located at Office 2, 1st Floor, Makatib Manarat Fès, Avenue Lalla Aïcha, Ville Nouvelle, Fès. Phone: 05 35 65 65 65."
@@ -1316,33 +1338,7 @@ window.I18N = {
       writeCta: "Write a review",
       prevLabel: "Previous review",
       nextLabel: "Next review",
-      /* Layout sample entries — replace with verified Google patient reviews */
-      items: [
-        {
-          initials: "S.B",
-          author: "Salma B.",
-          context: "Pregnancy care",
-          text: "Very attentive, gentle, and reassuring throughout my pregnancy follow-up. Every ultrasound is clearly explained and the practice feels calm and welcoming."
-        },
-        {
-          initials: "M.E",
-          author: "Meryem E.",
-          context: "Ultrasound & Visit",
-          text: "Warm welcome at reception and deeply professional medical care. Dr Sanae Melaim genuinely takes the time to answer every question."
-        },
-        {
-          initials: "K.A",
-          author: "Kenza A.",
-          context: "Gynecology visit",
-          text: "Punctual, serene consultation in Ville Nouvelle. Spotless hygiene, modern equipment, and kindness at every visit."
-        },
-        {
-          initials: "N.H",
-          author: "Nadia H.",
-          context: "Colposcopy & Care",
-          text: "I was anxious before my colposcopy, yet Dr Melaim immediately put me at ease with her gentleness and clear explanations."
-        }
-      ]
+      items: []
     },
 
     floatingCta: "Book Visit"
@@ -1811,36 +1807,50 @@ window.I18N = {
       ],
       items: [
         {
+          id: "rdv",
+
           cat: "consultation",
           q: "كيف يمكنني حجز موعد مع الدكتورة سناء ملايم؟",
           a: "يمكنكِ الاتصال مباشرة بالسكرتارية على الرقم \u206605 35 65 65 65\u2069، أو ملء استمارة طلب الموعد في صفحة حجز المواعيد، أو التواصل عبر واتساب."
         },
         {
+          id: "regles",
+
           cat: "consultation",
           q: "هل يمكنني الحضور للاستشارة أثناء الدورة الشهرية؟",
           a: "نعم في أغلب الحالات (الآلام، تنظيم الأسرة، تقييم الخصوبة، أو صدى الحوض في بداية الدورة). فقط مسحة عنق الرحم والتنظير المهبلي يُفضل برمجتهما خارج أيام النزيف."
         },
         {
+          id: "colposcopie",
+
           cat: "consultation",
           q: "ما هو التنظير المهبلي وهل هو مؤلم؟",
           a: "التنظير المهبلي هو فحص دقيق ومكبر لعنق الرحم والمهبل يُجرى عادة بعد مسحة غير طبيعية أو فحص HPV إيجابي. يستغرق حوالي عشر دقائق في العيادة وهو في الغالب غير مؤلم."
         },
         {
+          id: "debut-grossesse",
+
           cat: "grossesse",
           q: "متى يجب حجز أول موعد عند اكتشاف الحمل؟",
           a: "بمجرد إيجابية اختبار الحمل يُنصح بحجز موعد حول الأسبوع 6 إلى 8 من انقطاع الطمث لتحديد عمر الحمل وإجراء التحاليل الأساسية (أو أبكر في حال وجود آلام أو نزيف)."
         },
         {
+          id: "infertilite",
+
           cat: "grossesse",
           q: "هل تعالج الدكتورة سناء ملايم حالات تأخر الإنجاب والعقم؟",
           a: "نعم، فالدكتورة سناء ملايم حاصلة على دبلوم جامعي في علاج العقم والمساعدة على الإنجاب من جامعة باريس سيتي – فرنسا، وتقوم بتقييم خصوبة الزوجين ومراقبة الإباضة والمرافقة في المساعدة الطبية على الإنجاب."
         },
         {
+          id: "mutuelles",
+
           cat: "pratique",
           q: "هل تُسلم أوراق العلاج للتعويض لدى CNSS و CNOPS و AMO؟",
           a: "نعم، تُسلم ورقة العلاج مملوءة ومختومة للاستفادة من التعويض لدى CNSS أو CNOPS أو AMO أو شركات التأمين والتعاضديات الخاصة."
         },
         {
+          id: "adresse",
+
           cat: "pratique",
           q: "أين تقع عيادة الدكتورة سناء ملايم بالتحديد؟",
           a: "تقع عيادة الدكتورة سناء ملايم في مكتب 2، الطابق الأول، مكاتب منارة فاس، شارع للا عائشة، المدينة الجديدة، فاس. الهاتف: \u206605 35 65 65 65\u2069."
@@ -1946,33 +1956,7 @@ window.I18N = {
       writeCta: "اكتبي تقييماً",
       prevLabel: "الرأي السابق",
       nextLabel: "الرأي التالي",
-      /* أمثلة للعرض تُستبدل لاحقاً بالتقييمات الحقيقية للمريضات على خرائط غوغل */
-      items: [
-        {
-          initials: "س.ب",
-          author: "سلمى ب.",
-          context: "متابعة الحمل",
-          text: "طبيبة منصتة ولطيفة ومطمئنة طوال فترة متابعة حملي. تشرح كل فحص بالصدى بوضوح وهدوء، والعيادة مريحة ونظيفة جداً."
-        },
-        {
-          initials: "م.أ",
-          author: "مريم أ.",
-          context: "الفحص بالصدى والاستشارة",
-          text: "استقبال ممتاز من السكرتارية ورعاية طبية مهنية عالية. الدكتورة سناء ملايم تمنح الوقت الكافي للإجابة عن كل التساؤلات."
-        },
-        {
-          initials: "ك.ع",
-          author: "كنزة ع.",
-          context: "متابعة نسائية",
-          text: "استشارة في الموعد المحدد بالمدينة الجديدة في أجواء هادئة تحترم الخصوصية، مع تجهيزات حديثة واهتمام كبير."
-        },
-        {
-          initials: "ن.ح",
-          author: "نادية ح.",
-          context: "التنظير المهبلي والوقاية",
-          text: "كنت متخوفة قبل فحص التنظير المهبلي، لكن الدكتورة ملايم طمأنتني منذ اللحظة الأولى بلطفها ودقتها."
-        }
-      ]
+      items: []
     },
 
     floatingCta: "حجز موعد"

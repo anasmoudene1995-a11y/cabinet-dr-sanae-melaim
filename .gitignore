@@ -5,3 +5,5 @@ desktop.ini
 .vscode/
 Nouveau dossier/
 graphify-out/
+node_modules/
+dist/
